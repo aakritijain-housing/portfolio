@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261203h">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261203j">
   <script>document.documentElement.classList.add('js')</script>
-  <script src="../assets/js/main.js?v=20261203h" defer></script>
+  <script src="../assets/js/main.js?v=20261203j" defer></script>
 </head>
 <body id="top">
 
@@ -320,8 +320,8 @@
       <section class="stop" id="stop-home">
         <div class="container">
           <div class="stop__head reveal">
-            <span class="stop__no">Touchpoint 01 · Home <span class="intent" data-lvl="1" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
-            <h2>Discovery before the search starts</h2>
+            <span class="stop__no">Home <span class="intent" data-lvl="1" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+            <div class="story__head"><span class="story__no">01</span><h3>Discovery before the search starts</h3></div>
             <dl class="stop__brief">
               <div><dt class="label">The buyer</dt><dd>Has opened the app with a city in mind, but no area yet.</dd></div>
               <div><dt class="label">Hotspots’ job</dt><dd>Put a few promising areas in view before the first search.</dd></div>
@@ -456,8 +456,8 @@
       <section class="stop" id="stop-search">
         <div class="container">
           <div class="stop__head reveal">
-            <span class="stop__no">Touchpoint 02 · Search <span class="intent" data-lvl="2" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
-            <h2>A nudge just before they type</h2>
+            <span class="stop__no">Search <span class="intent" data-lvl="2" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+            <div class="story__head"><span class="story__no">02</span><h3>A nudge just before they type</h3></div>
             <dl class="stop__brief">
               <div><dt class="label">The buyer</dt><dd>Is about to type a locality they already know.</dd></div>
               <div><dt class="label">Hotspots’ job</dt><dd>Offer an area they might be missing, before and while they type.</dd></div>
@@ -562,8 +562,8 @@
       <section class="stop" id="stop-city">
         <div class="container">
           <div class="stop__head reveal">
-            <span class="stop__no">Touchpoint 03 · City SRP <span class="intent" data-lvl="3" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
-            <h2>Exploring before the list narrows</h2>
+            <span class="stop__no">City SRP <span class="intent" data-lvl="3" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+            <div class="story__head"><span class="story__no">03</span><h3>Exploring before the list narrows</h3></div>
             <dl class="stop__brief">
               <div><dt class="label">The buyer</dt><dd>Has picked a city but not an area, so is still open to exploring.</dd></div>
               <div><dt class="label">Hotspots’ job</dt><dd>Show which areas to look at, and where they sit in the city.</dd></div>
@@ -572,11 +572,14 @@
           <div class="prob surface surface--home reveal">
             <div class="surface__intro">
               <span class="pill">City SRP</span>
-              <b>A row above the listings</b>
-              <p>Two entry points:</p>
+              <b>A row above the listings, then a map</b>
+              <p>Two entry points, then one hotspot at a time:</p>
               <ol class="surface__cues surface__cues--numbered">
                 <li><b>Map view.</b> Opens every hotspot on a map, one at a time.</li>
                 <li><b>First fold, above listings.</b> The same cards as Home, shown before the list narrows the buyer’s view.</li>
+                <li><b>One hotspot, outlined.</b> One colour, one area at a time, with the buyer’s location for scale.</li>
+                <li><b>Price and one action.</b> The card keeps to the name, price and ‘View properties’.</li>
+                <li><b>Swipe to move.</b> The next card peeks in. A swipe moves the map to that hotspot.</li>
               </ol>
             </div>
             <div class="surface__shots">
@@ -587,32 +590,11 @@
                     <span>Hotspots nearby, above the first listing.</span>
                   </figcaption>
                 </figure>
-            </div>
-          </div>
-          <div class="prob surface surface--home reveal">
-            <div class="surface__intro">
-              <span class="pill">Map view</span>
-              <b>One hotspot at a time</b>
-              <p>Buyers see where an area sits before they look at homes:</p>
-              <ol class="surface__cues surface__cues--numbered" start="3">
-                <li><b>One hotspot, outlined.</b> One colour, one area at a time, with the buyer’s location for scale.</li>
-                <li><b>Price and one action.</b> The card keeps to the name, price and ‘View properties’.</li>
-                <li><b>Swipe to move.</b> The next card peeks in. A swipe moves the map to that hotspot.</li>
-              </ol>
-            </div>
-            <div class="surface__shots">
                 <figure>
-                  <div class="callouts"><img class="shot__framed" src="../assets/img/hotspots/screens/map-peripheral.png" alt="Hotspots in Gurgaon map: S. Peripheral Road outlined in purple near the city, with its card at the bottom showing ₹30.2K per sq.ft. and View properties" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 75; --y: 27%" aria-hidden="true"><span class="callout__no">3</span></span><span class="callout" style="--x: 86; --y: 89.2%" aria-hidden="true"><span class="callout__no">4</span></span></div>
+                  <div class="callouts"><img class="shot__framed" src="../assets/img/hotspots/screens/map-peripheral.png" alt="Hotspots in Gurgaon map: S. Peripheral Road outlined in purple near the city, with its card at the bottom showing ₹30.2K per sq.ft. and View properties" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 75; --y: 27%" aria-hidden="true"><span class="callout__no">3</span></span><span class="callout" style="--x: 86; --y: 89.2%" aria-hidden="true"><span class="callout__no">4</span></span><span class="callout" style="--x: 99; --y: 82.8%" aria-hidden="true"><span class="callout__no">5</span></span></div>
                   <figcaption>
-                    <b><span class="ord">i.</span> S. Peripheral Road</b>
-                    <span>The first hotspot, outlined.</span>
-                  </figcaption>
-                </figure>
-                <figure>
-                  <div class="callouts"><img class="shot__framed" src="../assets/img/hotspots/screens/map-sohna.png" alt="The same map after a swipe: Sohna Road outlined, its card at the bottom with the next card peeking in" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 99; --y: 85.6%" aria-hidden="true"><span class="callout__no">5</span></span></div>
-                  <figcaption>
-                    <b><span class="ord">ii.</span> After a swipe</b>
-                    <span>The map moves to Sohna Road.</span>
+                    <b><span class="ord">ii.</span> Map view</b>
+                    <span>One hotspot outlined, the next card peeking in.</span>
                   </figcaption>
                 </figure>
             </div>
@@ -735,8 +717,8 @@
       <section class="stop" id="stop-locality">
         <div class="container">
           <div class="stop__head reveal">
-            <span class="stop__no">Touchpoint 04 · Locality SRP <span class="intent" data-lvl="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
-            <h2>A cheaper option, side by side</h2>
+            <span class="stop__no">Locality SRP <span class="intent" data-lvl="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+            <div class="story__head"><span class="story__no">04</span><h3>A cheaper option, side by side</h3></div>
             <dl class="stop__brief">
               <div><dt class="label">The buyer</dt><dd>Has chosen a locality, but it may cost too much or have little new supply.</dd></div>
               <div><dt class="label">Hotspots’ job</dt><dd>Show nearby hotspots against the locality, number for number.</dd></div>
@@ -834,8 +816,8 @@
       <section class="stop" id="stop-hotspot">
         <div class="container">
           <div class="stop__head reveal">
-            <span class="stop__no">Touchpoint 05 · Hotspot SRP <span class="label">Destination</span></span>
-            <h2>Why this area, then its homes</h2>
+            <span class="stop__no">Hotspot SRP <span class="label">Destination</span></span>
+            <div class="story__head"><span class="story__no">05</span><h3>Why this area, then its homes</h3></div>
             <dl class="stop__brief">
               <div><dt class="label">The buyer</dt><dd>Tapped a hotspot from any of the four touchpoints above.</dd></div>
               <div><dt class="label">Hotspots’ job</dt><dd>Explain the area in a glance, then get out of the way of the listings.</dd></div>
