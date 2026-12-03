@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261126g">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261203h">
   <script>document.documentElement.classList.add('js')</script>
-  <script src="../assets/js/main.js?v=20261126g" defer></script>
+  <script src="../assets/js/main.js?v=20261203h" defer></script>
 </head>
 <body id="top">
 
@@ -566,12 +566,13 @@
             </div>
             <div class="flip__meta">
               <span class="label">Home page popup</span>
-              <p class="flip__count" aria-live="polite"><b data-flip-current>01</b> / 09</p>
-              <p class="flip__status" data-flip-status>Iteration</p>
-              <div class="flip__dots" aria-hidden="true"><span class="flip__dot flip__dot--final"></span><span class="flip__dot"></span><span class="flip__dot"></span><span class="flip__dot"></span><span class="flip__dot"></span><span class="flip__dot"></span><span class="flip__dot"></span><span class="flip__dot"></span><span class="flip__dot"></span></div>
-              <div class="flip__nav">
-                <button class="flip__btn" type="button" data-flip-prev aria-label="Previous iteration"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg></button>
-                <button class="flip__btn" type="button" data-flip-next aria-label="Next iteration"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
+              <!-- Same parts as the hotspots iterations: text tabs, a status dot, count and arrows -->
+              <div class="iter__rail" role="tablist" aria-label="Iterations" data-flip-rail></div>
+              <span class="iter__tag" data-flip-status>Explored</span>
+              <div class="iter__nav">
+                <button class="iter__btn" type="button" data-flip-prev aria-label="Previous iteration"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg></button>
+                <span class="iter__count" aria-live="polite" data-flip-count>1 of 9</span>
+                <button class="iter__btn" type="button" data-flip-next aria-label="Next iteration"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
               </div>
               <p class="flip__hint">Plays on its own. Click the card to step through.</p>
             </div>
