@@ -1332,12 +1332,10 @@ ul {
   gap: var(--space-2xl);
 }
 
-/* Three case studies to a row on wide screens; a shorter last row sits
-   centred (below this the cards wrap, two to a row, so titles and footers
-   have room) */
-@media (min-width: 1200px) {
+/* Case studies in a 2 × 2 grid from tablet width up */
+@media (min-width: 768px) {
   .work__grid .folder {
-    flex: 0 0 calc((100% - 2 * var(--space-2xl)) / 3);
+    flex: 0 0 calc((100% - var(--space-2xl)) / 2);
     max-width: none;
   }
 }
@@ -6011,6 +6009,11 @@ a.upnext__card:hover {
   justify-items: start;
   margin: 0 0 var(--space-3xl);
   text-align: left;
+}
+
+/* Number badge + title, the same heading as the story sections */
+.stop__head .story__head {
+  margin-bottom: 0;
 }
 
 .stop__no {
