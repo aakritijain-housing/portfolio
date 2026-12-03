@@ -31,6 +31,8 @@
   --lavender-500: #6b3d97;
   --butter-500: #8c6900;
   --pistachio-500: #5e7d24;
+  --red-500: #d4544b;
+  --red-600: #be3f31;
   --green-500: #43945c;
   --lavender-300: #b58ad2;
   --purple-700: #4a16d9;
@@ -145,6 +147,10 @@
   --app-overlay-text: rgba(255, 255, 255, 0.8);
   --app-shadow-1: rgba(0, 0, 0, 0.07);
   --app-shadow-2: rgba(0, 0, 0, 0.1);
+  --app-shadow-3: rgba(0, 0, 0, 0.05);
+  --app-stroke-4: #ddd9ce;
+  --app-location: #2f6fea;
+  --app-location-halo: rgba(47, 111, 234, 0.2);
 }
 
 @media (min-width: 768px) {
@@ -363,6 +369,17 @@ ul {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-full);
   white-space: nowrap;
+}
+
+/* Slides up out of view while scrolling down (main.js toggles .is-hidden) */
+.nav {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.nav.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - var(--space-l) - var(--space-xs)));
+  pointer-events: none;
 }
 
 .nav a {
@@ -805,6 +822,281 @@ ul {
   border: 0;
 }
 
+/* Hotspots hero: a laptop screen (Hero1.png, 1440 x 900) in a thin dark
+   frame, with a phone overlapping its lower right, like the cage page hero.
+   Sizes are in % of the box so the pair scales as one */
+.hero__visual.hero-combo {
+  position: relative;
+  aspect-ratio: 1 / 0.7;
+}
+
+/* Both frames are centred on the box's middle; the phone, the taller one,
+   sets the box height */
+.hero-combo__laptop {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  translate: 0 -50%;
+  /* Nearly the full width: its right part sits behind the phone */
+  width: 97%;
+  /* Frame drawn at the same on-screen size as the cage hero tablet's: at
+     1440px that tablet shows a ~6px bezel, ~17px outer and ~9px screen
+     corners. This box is ~608px wide there, so 6/608 (padding is in % of the
+     box) and the corners in % of this frame */
+  padding: 1.01%;
+  border-radius: 2.93% / 4.64%;
+  background: var(--warm-900);
+  box-shadow: 0 var(--space-xl) var(--space-4xl) calc(var(--space-xl) * -1)
+    color-mix(in srgb, var(--grey-900) 35%, transparent);
+}
+
+.hero__visual.hero-combo .hero-combo__laptop img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.56% / 2.49%;
+}
+
+/* The phone sits in front of the laptop's right side */
+.hero-combo__phone {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: 0;
+  translate: 0 -50%;
+  width: 30%;
+  /* The cage phone shows a ~5px bezel at 1440px: 5/608 of this box */
+  padding: 0.81%;
+  border-radius: 9% / 4.2%;
+  background: var(--warm-900);
+  box-shadow: 0 var(--space-xl) var(--space-4xl) calc(var(--space-xl) * -1)
+    color-mix(in srgb, var(--grey-900) 45%, transparent);
+}
+
+/* In the wide-visual hero, reach half-way into the column gap like the
+   developer profile hero, so the screens read at a useful size */
+@media (min-width: 900px) {
+  .hero--wide-visual .hero__visual.hero-combo {
+    width: calc(100% + var(--space-5xl) / 2);
+    margin-left: calc(var(--space-5xl) / -2);
+  }
+}
+
+.hero-combo__screen {
+  position: relative;
+  aspect-ratio: 360 / 800;
+  overflow: hidden;
+  border-radius: 7.5% / 3.4%;
+  background: var(--app-white);
+}
+
+/* Hotspots map view on Android, rebuilt from Figma at its real 360 x 800
+   size and scaled to the frame (main.js sets --s) */
+.hsm {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 360px;
+  height: 800px;
+  overflow: hidden;
+  transform: scale(var(--s, 0.4));
+  transform-origin: 0 0;
+  background: var(--app-white);
+  font-family: "Google Sans Flex", system-ui, sans-serif;
+  text-align: left;
+  color: var(--app-ink-snack);
+  -webkit-font-smoothing: antialiased;
+}
+
+.hsm img,
+.hero__visual .hsm img {
+  display: block;
+  max-width: none;
+  width: auto;
+  height: auto;
+  object-fit: fill;
+}
+
+.hsm__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.25px;
+  color: var(--app-ink-sys);
+}
+
+.hsm__sys {
+  display: flex;
+  align-items: center;
+}
+
+.hsm .hsm__sys img,
+.hero__visual .hsm .hsm__sys img {
+  width: 16px;
+  height: 16px;
+}
+
+.hsm .hsm__sys img:first-child {
+  margin-right: -2px;
+}
+
+.hsm__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 61px;
+  padding: 0 24px 0 24px;
+  border-bottom: 1px solid var(--app-stroke);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.hsm .hsm__bar img,
+.hero__visual .hsm .hsm__bar img {
+  width: 24px;
+  height: 24px;
+}
+
+.hsm__view {
+  position: relative;
+  height: 699px;
+  overflow: hidden;
+}
+
+/* One layer per hotspot: its map, purple outline and location dot */
+.hsm__layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: 11.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.hsm__layer--1 { opacity: 1; animation-name: hsm-layer-1; }
+.hsm__layer--2 { animation-name: hsm-layer-2; }
+.hsm__layer--3 { animation-name: hsm-layer-3; }
+.hsm__layer--4 { animation-name: hsm-layer-4; }
+
+/* Listed with the hero prefix too, to beat the reset above inside the hero */
+.hsm .hsm__map,
+.hero__visual .hsm .hsm__map {
+  position: absolute;
+  top: -54px;
+  left: -19px;
+  width: 394px;
+  height: 779px;
+  object-fit: cover;
+}
+
+.hsm .hsm__area,
+.hero__visual .hsm .hsm__area {
+  position: absolute;
+}
+
+.hsm__dot {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--app-white);
+  border-radius: 50%;
+  background: var(--app-location);
+  box-shadow: 0 0 0 5px var(--app-location-halo);
+}
+
+/* Cards: 300px wide, 12px apart, so each swipe moves the row 312px */
+.hsm__track {
+  position: absolute;
+  bottom: 64px;
+  left: 0;
+  display: flex;
+  gap: 12px;
+  transform: translateX(16px);
+  animation: hsm-track 11.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.hsm__card {
+  display: grid;
+  gap: 8px;
+  flex: none;
+  width: 300px;
+  height: 74px;
+  padding: 12px;
+  border: 1px solid var(--app-stroke-4);
+  border-radius: 16px;
+  background: var(--app-white);
+  box-shadow: 0 2px 16px var(--app-shadow-3), 0 2px 4px -1px var(--app-shadow-3);
+}
+
+.hsm__card b {
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.hsm__card > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--app-ink-5);
+}
+
+.hsm__card em {
+  font-style: normal;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--app-brand-text);
+}
+
+/* Each hotspot holds 2.2s, then a 0.7s swipe to the next; after the last
+   the row swipes back to the first. One round is 11.6s */
+@keyframes hsm-track {
+  0%, 18.97% { transform: translateX(16px); }
+  25%, 43.97% { transform: translateX(-282px); }
+  50%, 68.97% { transform: translateX(-594px); }
+  75%, 93.97% { transform: translateX(-892px); }
+  100% { transform: translateX(16px); }
+}
+
+@keyframes hsm-layer-1 {
+  0%, 18.97% { opacity: 1; }
+  25%, 93.97% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes hsm-layer-2 {
+  0%, 18.97% { opacity: 0; }
+  25%, 43.97% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes hsm-layer-3 {
+  0%, 43.97% { opacity: 0; }
+  50%, 68.97% { opacity: 1; }
+  75%, 100% { opacity: 0; }
+}
+
+@keyframes hsm-layer-4 {
+  0%, 68.97% { opacity: 0; }
+  75%, 93.97% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hsm__layer,
+  .hsm__track {
+    animation: none;
+  }
+}
+
 /* Matches the hero PNG (1167 × 1269) so nothing is letterboxed */
 .hero__visual--device {
   aspect-ratio: 1167 / 1269;
@@ -1040,15 +1332,12 @@ ul {
   gap: var(--space-2xl);
 }
 
-/* Three case studies in one row on wide screens (below this the cards wrap,
-   two to a row, so titles and footers have room) */
+/* Three case studies to a row on wide screens; a shorter last row sits
+   centred (below this the cards wrap, two to a row, so titles and footers
+   have room) */
 @media (min-width: 1200px) {
-  .work__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .work__grid .folder {
+    flex: 0 0 calc((100% - 2 * var(--space-2xl)) / 3);
     max-width: none;
   }
 }
@@ -1106,6 +1395,10 @@ ul {
 
 .folder--pistachio .folder__media {
   --media-bg: var(--pistachio-500);
+}
+
+.folder--red .folder__media {
+  --media-bg: var(--red-600);
 }
 
 .folder__ph {
@@ -1190,6 +1483,17 @@ ul {
 
 .folder:hover .folder__media .folder__phone img {
   transform: none;
+}
+
+/* Phone screens whose frame is already in the image: same size, spacing
+   and shadow as the framed phones above */
+.folder__media .folder__duo > .folder__framed {
+  flex: 0 0 42%;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  object-fit: initial;
+  filter: drop-shadow(0 var(--space-m) var(--space-l) color-mix(in srgb, var(--grey-900) 30%, transparent));
 }
 
 /* Bottom panel, anchored to the bottom so it grows upward */
@@ -2387,6 +2691,34 @@ ul {
 .shot img.shot__framed {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-l);
+}
+
+/* The same page on a phone (left) and a laptop (right) */
+.shot-duo {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .shot-duo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+.shot-duo__phone {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* The phone keeps its 320px; the callout gets its room beside it */
+.callouts.shot-duo__phone {
+  max-width: calc(320px + var(--reach));
+}
+
+.shot-duo__laptop {
+  aspect-ratio: 16 / 10;
 }
 
 /* Small source files: show at native size at most, centred */
@@ -3894,6 +4226,13 @@ ul {
   content: ".";
 }
 
+/* Red callouts mark the problem on a "before" screen, like the annotations
+   baked into the other problem screenshots */
+.callouts--red .callout::before,
+.callouts--red .callout__no {
+  background: var(--red-500);
+}
+
 .surface__cues--numbered {
   list-style: decimal;
 }
@@ -3955,6 +4294,12 @@ ul {
   .surfaces__pair .surface > .pill {
     margin-top: var(--space-xs);
   }
+}
+
+/* Screens that already carry their phone frame: no extra outline */
+.surface__shots .callouts > img.surface__framed {
+  border: 0;
+  border-radius: 0;
 }
 
 /* Search card: the full screen on the left, two top-half crops stacked on
@@ -4748,9 +5093,16 @@ ul {
 
 /* Scene variant: the iterations sit over a homepage screenshot, just below
    the 'Invest beyond India' strip they open from. One card at a time. */
+/* Side by side only when the nine version tabs fit on one line beside it */
 @media (min-width: 900px) {
   .flip.flip--scene {
-    grid-template-columns: minmax(0, 720px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .flip.flip--scene {
+    grid-template-columns: minmax(0, 660px) minmax(0, 1fr);
   }
 }
 
@@ -4793,10 +5145,16 @@ ul {
   transform: translateX(calc(var(--space-xl) * -1)) scale(0.96);
 }
 
+/* Same spacing as the hotspots iterations panel; the tab line spans it */
 .flip__meta {
   display: grid;
-  gap: var(--space-s);
-  justify-items: start;
+  gap: var(--space-xl);
+  align-content: center;
+}
+
+.flip__meta > .label,
+.flip__meta > .flip__hint {
+  justify-self: start;
 }
 
 .flip__meta .label {
@@ -5364,3 +5722,1110 @@ a.upnext__card:hover {
   }
 }
 
+
+/* ── Hotspots: principles, journey map, touchpoint sections ─────────────── */
+
+/* Context: the "why now" cards sit between the quote and the audience */
+.section--context .insights {
+  margin-top: var(--space-3xl);
+}
+
+/* Principles: three rules, the first with its proof crop */
+.rules {
+  display: grid;
+  gap: var(--space-m);
+  align-items: stretch;
+}
+
+@media (min-width: 900px) {
+  .rules {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Equal-height cards: text at the top, the image pinned to the bottom so the
+   three images line up */
+.prob.rule {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Keeps a gap above the image in the tallest card too */
+.rule > p {
+  margin-bottom: var(--space-s);
+}
+
+.rule .rule__img {
+  align-self: stretch;
+  width: 100%;
+  height: auto;
+  margin-top: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-m);
+}
+
+/* Intent meter: four short horizontal lines, filled up to data-lvl */
+.intent {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.intent i {
+  width: 10px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--border-default);
+}
+
+.intent[data-lvl="1"] i:nth-child(-n+1),
+.intent[data-lvl="2"] i:nth-child(-n+2),
+.intent[data-lvl="3"] i:nth-child(-n+3),
+.intent[data-lvl="4"] i:nth-child(-n+4) {
+  background: var(--accent);
+}
+
+/* Journey map: five touchpoints in order of intent, each a link to its section */
+.jmap {
+  display: grid;
+  gap: var(--space-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .jmap {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-l);
+  }
+}
+
+.jmap li {
+  position: relative;
+}
+
+/* chevron between stops: down on mobile, right on desktop */
+.jmap li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--space-l) / -2 - 3px);
+  width: var(--space-xs);
+  height: var(--space-xs);
+  border-right: 2px solid var(--border-default);
+  border-bottom: 2px solid var(--border-default);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+@media (min-width: 900px) {
+  .jmap li:not(:last-child)::after {
+    left: auto;
+    right: calc(var(--space-l) / -2 - 3px);
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%) rotate(-45deg);
+  }
+}
+
+.jmap a {
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+  height: 100%;
+  padding: var(--space-xl);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-2xl);
+  background: var(--warm-0);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.jmap a:hover {
+  border-color: var(--accent);
+}
+
+.jmap__no {
+  font-size: var(--fs-14);
+  font-weight: var(--fw-bold);
+  color: var(--accent);
+}
+
+.jmap__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.jmap__name {
+  margin-top: var(--space-s);
+  font-size: var(--fs-12);
+  font-weight: var(--fw-medium);
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.jmap .jmap__hook {
+  font-size: var(--fs-20);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.jmap p {
+  margin-top: var(--space-xs);
+  font-size: var(--fs-14);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.jmap__dest {
+  font-size: var(--fs-12);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.jmap__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-s);
+  margin-top: var(--space-xl);
+  font-size: var(--fs-14);
+  line-height: 1.45;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.jmap__end a {
+  border-color: var(--brand-100);
+  background: var(--surface-brand);
+}
+
+/* Sticky touchpoint bar under the site nav, only while the touchpoints scroll */
+.stops {
+  position: relative;
+}
+
+/* Touchpoint bar: a full-width white strip with a hairline below and plain
+   text links. It sits at the top of the screen; while the site nav is
+   showing, the strip reaches up behind it so the two read as one header. */
+.jtrack {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  height: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.js .jtrack:not(.is-on) {
+  opacity: 0;
+}
+
+.jtrack ol {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2xl);
+  height: max-content;
+  margin: 0;
+  /* room for the floating nav above the links */
+  padding: calc(var(--space-5xl) + var(--space-m)) var(--space-l) 0;
+  overflow-x: auto;
+  list-style: none;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  scrollbar-width: none;
+  pointer-events: auto;
+  transition: padding-top 0.3s ease;
+}
+
+/* Nav hidden: just the strip of links */
+.nav-hidden .jtrack ol {
+  padding-top: 0;
+}
+
+.js .jtrack:not(.is-on) ol {
+  pointer-events: none;
+}
+
+.jtrack a {
+  display: block;
+  padding: var(--space-m) 0;
+  font-size: var(--fs-16);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* The reference shows names only, so the numbers are hidden */
+.jtrack a span {
+  display: none;
+}
+
+.jtrack em {
+  font-style: normal;
+}
+
+.jtrack a:hover {
+  color: var(--accent);
+}
+
+/* The touchpoint on screen: accent text with an underline on the hairline */
+.jtrack a[aria-current] {
+  color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+@media (max-width: 767px) {
+  .jtrack ol {
+    justify-content: flex-start;
+    gap: var(--space-xl);
+  }
+}
+
+/* One touchpoint: brief, screens with their points, then review changes */
+.stop {
+  padding: var(--section-y) 0;
+  border-top: 1px solid var(--border-subtle);
+  scroll-margin-top: calc(var(--space-5xl) * 2 - var(--space-3xl));
+}
+
+/* Left-aligned like the story sections in the other case studies */
+.stop__head {
+  display: grid;
+  gap: var(--space-m);
+  justify-items: start;
+  margin: 0 0 var(--space-3xl);
+  text-align: left;
+}
+
+.stop__no {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.stop__no .label {
+  font-weight: var(--fw-semibold);
+  color: var(--text-muted);
+}
+
+.stop__head h2 {
+  font-size: var(--fs-28);
+  font-weight: var(--fw-bold);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+@media (min-width: 768px) {
+  .stop__head h2 {
+    font-size: var(--fs-36);
+  }
+}
+
+.stop__brief {
+  display: grid;
+  gap: var(--space-s);
+  width: 100%;
+  margin: var(--space-s) 0 0;
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .stop__brief {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.stop__brief > div {
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+  padding: var(--space-l);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-l);
+  background: var(--surface-subtle);
+}
+
+.stop__brief dd {
+  margin: 0;
+  font-size: var(--fs-18);
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+/* Screens: each figure carries its own numbered points */
+.stop__shots {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3xl);
+  justify-content: start;
+}
+
+@media (min-width: 768px) {
+  .stop__shots {
+    grid-template-columns: repeat(2, minmax(0, 340px));
+    gap: var(--space-4xl);
+  }
+
+  .stop__shots.stop__shots--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .stop__shots.stop__shots--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2xl);
+  }
+}
+
+.stop__shots figure {
+  display: grid;
+  gap: var(--space-xl);
+  align-content: start;
+  margin: 0;
+}
+
+.stop__shots .callouts {
+  max-width: calc(260px + var(--reach));
+}
+
+.stop__shots .callouts > img,
+.stop__detail img,
+.stop__extra img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-l);
+}
+
+/* One screen: the screen left, its points right */
+@media (min-width: 768px) {
+  .stop__shots.stop__shots--one {
+    grid-template-columns: minmax(0, 860px);
+  }
+
+  .stop__shots--one figure {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-4xl);
+    align-items: start;
+  }
+
+  .stop__shots--one .callouts {
+    justify-self: start;
+    max-width: calc(260px + var(--reach));
+  }
+}
+
+.stop__points {
+  display: grid;
+  gap: var(--space-xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stop__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-m);
+}
+
+.stop__pno {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--space-xl) + var(--space-xs) / 2);
+  height: calc(var(--space-xl) + var(--space-xs) / 2);
+  border-radius: var(--radius-full);
+  background: var(--green-500);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  color: var(--warm-0);
+}
+
+.stop__points b,
+.stop__extra b {
+  display: block;
+  font-size: var(--fs-18);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.stop__points p,
+.stop__extra p {
+  margin-top: calc(var(--space-xs) / 2);
+  font-size: var(--fs-16);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* A detail crop under the numbered points, aligned with their text */
+.stop__points li.stop__detail {
+  display: grid;
+  gap: var(--space-s);
+  padding-left: calc(var(--space-xl) + var(--space-xs) / 2 + var(--space-m));
+}
+
+.stop__detail img {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+}
+
+/* A state of the screen, shown small beside its note */
+.stop__extra {
+  display: grid;
+  gap: var(--space-l);
+  align-items: center;
+  max-width: 720px;
+  margin: var(--space-4xl) auto 0;
+}
+
+@media (min-width: 768px) {
+  .stop__extra {
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: var(--space-2xl);
+  }
+}
+
+.stop__extra img {
+  width: 100%;
+  height: auto;
+}
+
+.stop__label {
+  display: grid;
+  gap: var(--space-xs);
+  justify-items: center;
+  margin: var(--space-5xl) 0 var(--space-2xl);
+  text-align: center;
+}
+
+.stop__label .label {
+  color: var(--accent);
+  font-weight: var(--fw-semibold);
+}
+
+.stop__sub {
+  font-size: var(--fs-16);
+  color: var(--text-muted);
+}
+
+/* A single review note: one centred card, not a row with empty slots */
+@media (min-width: 900px) {
+  .challenges:has(> .challenge:only-child) {
+    grid-template-columns: minmax(0, 560px);
+    justify-content: start;
+  }
+}
+
+/* Wide screens: no dead space beside the phones.
+   One screen: the phone on the left; its points, then the review notes,
+   fill the column beside it (the shots and figure step aside with
+   display: contents so their parts join the section's grid).
+   Two screens: each screen with its points beside it. */
+@media (min-width: 1000px) {
+  .stop .container:has(> .stop__shots--one) {
+    display: grid;
+    grid-template-columns: calc(260px + var(--space-xl) + var(--space-xs) / 2 + var(--space-m)) minmax(0, 1fr);
+    /* head, points, review label, review cards, then a spare row that
+       takes up whatever height the phone has left over */
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: var(--space-4xl);
+    align-items: start;
+  }
+
+  .stop .container:has(> .stop__shots--one) > .stop__head {
+    grid-column: 1 / -1;
+  }
+
+  .stop .container:has(> .stop__shots--one) > .stop__shots--one,
+  .stop__shots--one > figure {
+    display: contents;
+  }
+
+  .stop__shots--one .callouts {
+    grid-column: 1;
+    grid-row: 2 / span 4;
+    justify-self: start;
+  }
+
+  .stop__shots--one figcaption,
+  .stop .container:has(> .stop__shots--one) > .stop__label,
+  .stop .container:has(> .stop__shots--one) > .challenges {
+    grid-column: 2;
+  }
+
+  .stop .container:has(> .stop__shots--one) > .stop__label {
+    margin-top: var(--space-3xl);
+  }
+
+  .stop__shots:not(.stop__shots--one):not(.stop__shots--three) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2xl);
+  }
+
+  .stop__shots:not(.stop__shots--one):not(.stop__shots--three) figure {
+    grid-template-columns: calc(260px + var(--space-xl) + var(--space-xs) / 2 + var(--space-m)) minmax(0, 1fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+}
+
+/* Context cards that lead with a figure */
+.prob .prob__fig {
+  font-family: var(--font-accent);
+  font-size: var(--fs-40);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+
+/* Four principles: 2 × 2 on mid-size screens, one row of four when wide
+   (never three plus a lone fourth) */
+@media (min-width: 768px) {
+  .rules:has(> .rule:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .rules:has(> .rule:nth-child(4)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Iteration viewer: one version at a time. The screen scrolls inside a
+   phone; a rail of versions, notes and arrows sit beside it. */
+.iter {
+  display: grid;
+  gap: var(--space-2xl);
+  padding: var(--space-xl);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-2xl);
+  background: var(--surface-subtle);
+}
+
+@media (min-width: 900px) {
+  .iter {
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    gap: var(--space-4xl);
+    align-items: start;
+    padding: var(--space-3xl);
+  }
+}
+
+.iter__stage {
+  display: grid;
+  gap: var(--space-s);
+  justify-items: center;
+}
+
+.iter__phone {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 360 / 700;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--warm-0);
+}
+
+.iter__shot {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.iter__shot.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.25s ease;
+}
+
+.iter__shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.iter__shot--proto {
+  overflow: hidden;
+}
+
+.iter__proto {
+  display: grid;
+  gap: var(--space-s);
+  align-content: center;
+  justify-items: center;
+  height: 100%;
+  padding: var(--space-xl);
+  text-align: center;
+  background: var(--surface-brand);
+}
+
+.iter__proto b {
+  font-size: var(--fs-20);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.iter__proto .btn {
+  margin-top: var(--space-xs);
+}
+
+.iter__open {
+  font-size: var(--fs-14);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.iter__proto iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--warm-0);
+}
+
+.iter__hint {
+  font-size: var(--fs-12);
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.iter__panel {
+  display: grid;
+  gap: var(--space-xl);
+  align-content: start;
+}
+
+/* Version switcher: plain text tabs on a hairline (no chips). The selected
+   version is the accent with an underline; Final carries an accent dot. */
+.iter__rail {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-l);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.iter__rail button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: -1px;
+  padding: var(--space-s) 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.iter__rail button:hover {
+  color: var(--text-primary);
+}
+
+.iter__rail button[aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+.iter__rail button.is-final::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+}
+
+.iter__note {
+  display: none;
+  gap: var(--space-m);
+  align-content: start;
+  min-height: 15rem;
+}
+
+.iter__note.is-active {
+  display: grid;
+}
+
+.iter__note h4 {
+  font-size: var(--fs-24);
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.iter__note p {
+  display: grid;
+  gap: calc(var(--space-xs) / 2);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.iter__note p.iter__call {
+  padding: var(--space-m) var(--space-l);
+  border-radius: var(--radius-l);
+  background: var(--brand-100);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.iter__note .label {
+  font-weight: var(--fw-medium);
+}
+
+/* Status above each note: a coloured dot and a small label, no chip */
+.iter__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  justify-self: start;
+  font-size: var(--fs-12);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.iter__tag::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--border-default);
+}
+
+.iter__tag--prototype::before {
+  background: var(--green-500);
+}
+
+.iter__tag--final {
+  color: var(--accent);
+}
+
+.iter__tag--final::before {
+  background: var(--accent);
+}
+
+.iter__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+.iter__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-3xl);
+  height: var(--space-3xl);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-full);
+  background: var(--warm-0);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.iter__btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.iter__btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.iter__btn .icon {
+  width: var(--space-l);
+  height: var(--space-l);
+}
+
+.iter__count {
+  font-size: var(--fs-14);
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+}
+
+/* Headline lab: shuffle through the copy options, then reveal the pick */
+.lab {
+  display: grid;
+  gap: var(--space-2xl);
+  margin-top: var(--space-xl);
+  padding: var(--space-xl);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-2xl);
+  background: var(--warm-0);
+}
+
+@media (min-width: 900px) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-4xl);
+    align-items: center;
+    padding: var(--space-3xl);
+  }
+}
+
+.lab__intro {
+  display: grid;
+  gap: var(--space-s);
+  justify-items: start;
+}
+
+.lab__intro .label {
+  color: var(--accent);
+  font-weight: var(--fw-semibold);
+}
+
+.lab__intro b {
+  font-size: var(--fs-24);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.lab__intro p {
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.lab__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-xs);
+}
+
+/* The card is drawn in the app's own colours, like the screens */
+.lab__card {
+  display: grid;
+  gap: var(--space-xs);
+  min-height: 10rem;
+  align-content: center;
+  padding: var(--space-xl);
+  border: 1px solid var(--app-stroke);
+  border-radius: var(--radius-l);
+  background: var(--app-brand-mist);
+  font-family: var(--font-sans);
+  transition: background-color 0.2s ease;
+}
+
+.lab__card.is-pick {
+  border-color: var(--accent);
+  background: var(--surface-brand);
+}
+
+.lab__no {
+  font-size: var(--fs-12);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.lab__card.is-pick .lab__no {
+  color: var(--accent);
+}
+
+.lab__title {
+  font-size: var(--fs-20);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+  color: var(--app-ink);
+}
+
+.lab__sub {
+  font-size: var(--fs-16);
+  line-height: 1.45;
+  color: var(--app-ink-3);
+}
+
+.lab__why {
+  margin-top: var(--space-xs);
+  font-size: var(--fs-14);
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.lab__why:empty {
+  display: none;
+}
+
+/* Iterations span the full width under the screen and its points */
+@media (min-width: 1000px) {
+  .stop .container:has(> .stop__shots--one) > .stop__label,
+  .stop .container:has(> .stop__shots--one) > .iter,
+  .stop .container:has(> .stop__shots--one) > .lab {
+    grid-column: 1 / -1;
+  }
+
+  .stop .container:has(> .stop__shots--one) > .stop__label {
+    margin-top: var(--space-5xl);
+  }
+}
+
+/* Extra blocks under a touchpoint's main screen: the map view, desktop views */
+.stop__more {
+  display: grid;
+  gap: var(--space-3xl);
+  margin-top: var(--space-5xl);
+}
+
+.stop__sublead {
+  display: grid;
+  gap: var(--space-s);
+  justify-items: center;
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.stop__sublead .label {
+  color: var(--accent);
+  font-weight: var(--fw-semibold);
+}
+
+.stop__sublead p {
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.desk {
+  display: grid;
+  gap: var(--space-m);
+  width: 100%;
+  max-width: 960px;
+  margin: var(--space-3xl) 0 0;
+}
+
+.stop__more .desk {
+  margin-top: 0;
+}
+
+.desk img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-l);
+}
+
+/* Caption above the screen, left-aligned with it */
+.desk figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-s);
+  text-align: left;
+}
+
+.desk figcaption p {
+  font-size: var(--fs-16);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 1000px) {
+  .stop .container:has(> .stop__shots--one) > .stop__more,
+  .stop .container:has(> .stop__shots--one) > .desk {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Hotspots touchpoints use the shared surface card (text left, screens right) */
+.stop .surface + .surface {
+  margin-top: var(--space-m);
+}
+
+
+/* A full-width card: intro on top, then up to three screens in a row, each
+   with its own text above it */
+.surface--wide {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+.surface__shots.surface__shots--three {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3xl);
+}
+
+@media (min-width: 900px) {
+  .surface__shots.surface__shots--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2xl);
+  }
+}
+
+.surface__shots--three figure {
+  grid-template-rows: auto 1fr;
+  gap: var(--space-l);
+}
+
+.surface__shots--three figcaption .surface__cues {
+  margin-top: var(--space-xs);
+  font-size: var(--fs-16);
+}
+
+/* Screen first, its text below; the text stays packed at the top of its row
+   so the lists line up across the three columns */
+.surface__shots--three .callouts {
+  align-self: start;
+}
+
+.surface__shots--three figcaption {
+  align-self: start;
+  align-content: start;
+}

@@ -342,8 +342,8 @@ var restore = (function () {
   document.querySelectorAll('[data-flip]').forEach(function (root) {
     var stage = root.querySelector('.flip__stage');
     var cards = Array.prototype.slice.call(root.querySelectorAll('.flip__card'));
-    var dots = Array.prototype.slice.call(root.querySelectorAll('.flip__dot'));
-    var num = root.querySelector('[data-flip-current]');
+    var rail = root.querySelector('[data-flip-rail]');
+    var count = root.querySelector('[data-flip-count]');
     var status = root.querySelector('[data-flip-status]');
     var prev = root.querySelector('[data-flip-prev]');
     var next = root.querySelector('[data-flip-next]');
@@ -353,6 +353,22 @@ var restore = (function () {
     if (fin < 0) fin = last;
     var i = 0;
 
+    // Text tabs, as in the hotspots iterations: 'Final', then V1, V2… in order
+    var tabs = [];
+    if (rail) {
+      var v = 0;
+      cards.forEach(function (c, k) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('role', 'tab');
+        b.textContent = k === fin ? 'Final' : 'V' + (++v);
+        if (k === fin) b.classList.add('is-final');
+        b.addEventListener('click', function () { takeOver(); i = k; render(); });
+        rail.appendChild(b);
+        tabs.push(b);
+      });
+    }
+
     function render() {
       cards.forEach(function (c, k) {
         c.classList.toggle('is-current', k === i);
@@ -360,13 +376,13 @@ var restore = (function () {
         c.classList.toggle('is-next2', k === i + 2);
         c.classList.toggle('is-past', k < i);
       });
-      dots.forEach(function (d, k) {
-        d.classList.toggle('is-on', k < i);
-        d.classList.toggle('is-current', k === i);
+      tabs.forEach(function (b, k) {
+        b.setAttribute('aria-selected', k === i ? 'true' : 'false');
+        b.tabIndex = k === i ? 0 : -1;
       });
-      num.textContent = String(i + 1).padStart(2, '0');
-      status.textContent = i === fin ? 'Final: taken forward' : 'Iteration';
-      status.classList.toggle('is-final', i === fin);
+      if (count) count.textContent = (i + 1) + ' of ' + cards.length;
+      status.textContent = i === fin ? 'Final · taken forward' : 'Explored';
+      status.classList.toggle('iter__tag--final', i === fin);
       prev.disabled = i === 0;
       stage.setAttribute('aria-label', i === last ? 'Start again from the first card' : 'Show the next iteration');
     }
@@ -438,4 +454,154 @@ var restore = (function () {
     Array.prototype.forEach.call(frames, fit);
     window.addEventListener('resize', function () { Array.prototype.forEach.call(frames, fit); });
   }
+})();
+
+// Touchpoint bar: shown while the touchpoint sections scroll, with the
+// section in view marked as current
+(function () {
+  var track = document.querySelector('.jtrack');
+  if (!track) return;
+  var wrap = track.parentElement;
+  var links = Array.prototype.slice.call(track.querySelectorAll('a'));
+  var stops = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight;
+    var box = wrap.getBoundingClientRect();
+    track.classList.toggle('is-on', box.top < vh * 0.5 && box.bottom > vh * 0.4);
+    var current = -1;
+    stops.forEach(function (s, i) {
+      if (s && s.getBoundingClientRect().top < vh * 0.45) current = i;
+    });
+    links.forEach(function (a, i) {
+      if (i === current) a.setAttribute('aria-current', 'step');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+
+// Iteration viewer: one version at a time, picked from the rail or the arrows.
+// Each screen opens scrolled to the part that changed (data-focus, in points
+// of a 360-wide screen). Prototypes load only when asked.
+(function () {
+  document.querySelectorAll('[data-iter]').forEach(function (root) {
+    var shots = Array.prototype.slice.call(root.querySelectorAll('.iter__shot'));
+    var notes = Array.prototype.slice.call(root.querySelectorAll('.iter__note'));
+    var rail = root.querySelector('.iter__rail');
+    var count = root.querySelector('.iter__count');
+    var prev = root.querySelector('[data-step="-1"]');
+    var next = root.querySelector('[data-step="1"]');
+    var current = 0;
+    var buttons = notes.map(function (note, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.textContent = note.getAttribute('data-label');
+      if (i === notes.length - 1) b.classList.add('is-final');
+      b.addEventListener('click', function () { show(i); });
+      rail.appendChild(b);
+      return b;
+    });
+    function focus(shot) {
+      var f = parseFloat(shot.getAttribute('data-focus')) || 0;
+      shot.scrollTop = f * shot.clientWidth / 360;
+    }
+    function show(i) {
+      current = Math.max(0, Math.min(notes.length - 1, i));
+      shots.forEach(function (s, n) { s.classList.toggle('is-active', n === current); });
+      notes.forEach(function (s, n) { s.classList.toggle('is-active', n === current); });
+      buttons.forEach(function (b, n) { b.setAttribute('aria-selected', n === current ? 'true' : 'false'); });
+      count.textContent = (current + 1) + ' of ' + notes.length;
+      prev.disabled = current === 0;
+      next.disabled = current === notes.length - 1;
+      var img = shots[current].querySelector('img');
+      if (img && !img.complete) img.addEventListener('load', function () { focus(shots[current]); }, { once: true });
+      focus(shots[current]);
+    }
+    prev.addEventListener('click', function () { show(current - 1); });
+    next.addEventListener('click', function () { show(current + 1); });
+    rail.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { show(current + 1); buttons[current].focus(); }
+      if (e.key === 'ArrowLeft') { show(current - 1); buttons[current].focus(); }
+    });
+    root.querySelectorAll('.iter__load').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = btn.closest('.iter__proto');
+        var f = document.createElement('iframe');
+        f.src = box.getAttribute('data-src');
+        f.title = box.querySelector('b').textContent + ' prototype';
+        f.setAttribute('allowfullscreen', '');
+        f.loading = 'lazy';
+        box.appendChild(f);
+      });
+    });
+    show(current);
+  });
+})();
+
+// Headline lab: shuffle through the copy options, then show the one picked
+(function () {
+  document.querySelectorAll('[data-lab]').forEach(function (root) {
+    var items = Array.prototype.slice.call(root.querySelectorAll('.lab__list li'));
+    var card = root.querySelector('.lab__card');
+    var no = card.querySelector('.lab__no');
+    var title = card.querySelector('.lab__title');
+    var sub = card.querySelector('.lab__sub');
+    var why = card.querySelector('.lab__why');
+    var pick = items.findIndex(function (li) { return li.hasAttribute('data-pick'); });
+    var at = 0;
+    function render(i, isPick) {
+      var parts = items[i].textContent.split('|');
+      title.textContent = isPick ? 'Hotspots nearby' : parts[0];
+      sub.textContent = parts[1] || '';
+      no.textContent = isPick ? 'The pick · line from option ' + (i + 1)
+        : 'Option ' + (i + 1) + ' of ' + items.length + ' · ' + items[i].getAttribute('data-angle');
+      why.textContent = isPick ? 'A plain title that works in any city, over the calmest line: no hype, no number to defend.' : '';
+      card.classList.toggle('is-pick', !!isPick);
+    }
+    root.querySelector('[data-lab-shuffle]').addEventListener('click', function () {
+      var n;
+      do { n = Math.floor(Math.random() * items.length); } while (n === at || n === pick);
+      at = n; render(at, false);
+    });
+    root.querySelector('[data-lab-pick]').addEventListener('click', function () { at = pick; render(pick, true); });
+    render(0, false);
+  });
+})();
+
+// Nav: shown at the top of the page and while scrolling up; slides away
+// while scrolling down. Comes back if a link in it gets keyboard focus.
+(function () {
+  var nav = document.querySelector('.nav');
+  if (!nav) return;
+  var root = document.documentElement;
+  var lastY = window.scrollY;
+  var ticking = false;
+  var NUDGE = 8; // ignore tiny scroll jitter
+
+  function set(hidden) {
+    nav.classList.toggle('is-hidden', hidden);
+    root.classList.toggle('nav-hidden', hidden);
+  }
+
+  function update() {
+    ticking = false;
+    var y = window.scrollY;
+    if (y <= 0) { set(false); lastY = y; return; }
+    if (Math.abs(y - lastY) < NUDGE) return;
+    set(y > lastY); // scrolling down hides it, scrolling up shows it
+    lastY = y;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }, { passive: true });
+  nav.addEventListener('focusin', function () { set(false); });
 })();
