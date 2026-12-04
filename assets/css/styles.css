@@ -3325,7 +3325,7 @@ ul {
   display: grid;
   gap: var(--space-xs);
   margin: 0;
-  list-style: lower-roman;
+  list-style: disc;
   padding-left: var(--space-xl);
   font-size: var(--text-body);
   line-height: 1.6;
@@ -5763,27 +5763,6 @@ a.upnext__card:hover {
   border-radius: var(--radius-m);
 }
 
-/* Intent meter: four short horizontal lines, filled up to data-lvl */
-.intent {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-}
-
-.intent i {
-  width: 10px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--border-default);
-}
-
-.intent[data-lvl="1"] i:nth-child(-n+1),
-.intent[data-lvl="2"] i:nth-child(-n+2),
-.intent[data-lvl="3"] i:nth-child(-n+3),
-.intent[data-lvl="4"] i:nth-child(-n+4) {
-  background: var(--accent);
-}
-
 /* Journey map: five touchpoints in order of intent, each a link to its section */
 .jmap {
   display: grid;
@@ -5892,18 +5871,6 @@ a.upnext__card:hover {
   color: var(--accent);
 }
 
-.jmap__legend {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-s);
-  margin-top: var(--space-xl);
-  font-size: var(--fs-14);
-  line-height: 1.45;
-  color: var(--text-muted);
-  text-align: center;
-}
 
 .jmap__end a {
   border-color: var(--brand-100);
@@ -6011,9 +5978,53 @@ a.upnext__card:hover {
   text-align: left;
 }
 
-/* Number badge + title, the same heading as the story sections */
-.stop__head .story__head {
-  margin-bottom: 0;
+/* Big section number, in the same accent style as the journey cards'
+   numbers, so the start of each touchpoint is easy to spot */
+.stop__num {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--fs-56);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+
+/* Number beside the page name and title, so the three sit in one compact block */
+.stop__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-l);
+}
+
+.stop__heading > div {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+@media (min-width: 768px) {
+  .stop__num {
+    font-size: calc(var(--fs-56) * 1.25);
+  }
+
+  .stop__heading {
+    gap: var(--space-xl);
+  }
+}
+
+.stop__head .stop__title {
+  margin: 0;
+  font-size: var(--fs-28);
+  font-weight: var(--fw-bold);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+}
+
+@media (min-width: 768px) {
+  .stop__head .stop__title {
+    font-size: var(--fs-36);
+  }
 }
 
 .stop__no {
@@ -6346,9 +6357,53 @@ a.upnext__card:hover {
 }
 
 .iter__stage {
+  position: relative;
   display: grid;
   gap: var(--space-s);
   justify-items: center;
+}
+
+/* Hand-drawn arrow beside the phone (main.js places it). The line draws in,
+   then the head, each time a version loads. */
+.iter__arrow {
+  position: absolute;
+  z-index: 2;
+  width: 64px;
+  height: 44px;
+  color: var(--accent);
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.iter__arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.iter__arrow path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.iter__arrow.is-drawn .iter__arrow-line {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.55s ease-out;
+}
+
+.iter__arrow.is-drawn .iter__arrow-head {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.2s ease-out 0.5s;
+}
+
+.iter__arrow.is-off {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iter__arrow path {
+    stroke-dashoffset: 0;
+  }
 }
 
 .iter__phone {
@@ -6494,6 +6549,21 @@ a.upnext__card:hover {
   display: grid;
 }
 
+/* Title and its status read as one unit, and the title stays with the line
+   that explains it; the decision box sits a step further away */
+.iter__note.is-active {
+  gap: var(--space-l);
+}
+
+.iter__note h4 {
+  margin: 0;
+}
+
+.iter__note .iter__tag + h4,
+.iter__note h4 + p:not(.iter__call) {
+  margin-top: calc(var(--space-s) - var(--space-l));
+}
+
 .iter__note h4 {
   font-size: var(--fs-24);
   font-weight: var(--fw-bold);
@@ -6567,8 +6637,8 @@ a.upnext__card:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--space-3xl);
-  height: var(--space-3xl);
+  width: var(--space-4xl);
+  height: var(--space-4xl);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-full);
   background: var(--warm-0);
@@ -6588,8 +6658,8 @@ a.upnext__card:hover {
 }
 
 .iter__btn .icon {
-  width: var(--space-l);
-  height: var(--space-l);
+  width: var(--space-xl);
+  height: var(--space-xl);
 }
 
 .iter__count {
@@ -6598,117 +6668,11 @@ a.upnext__card:hover {
   color: var(--text-muted);
 }
 
-/* Headline lab: shuffle through the copy options, then reveal the pick */
-.lab {
-  display: grid;
-  gap: var(--space-2xl);
-  margin-top: var(--space-xl);
-  padding: var(--space-xl);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-2xl);
-  background: var(--warm-0);
-}
-
-@media (min-width: 900px) {
-  .lab {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--space-4xl);
-    align-items: center;
-    padding: var(--space-3xl);
-  }
-}
-
-.lab__intro {
-  display: grid;
-  gap: var(--space-s);
-  justify-items: start;
-}
-
-.lab__intro .label {
-  color: var(--accent);
-  font-weight: var(--fw-semibold);
-}
-
-.lab__intro b {
-  font-size: var(--fs-24);
-  font-weight: var(--fw-bold);
-  letter-spacing: -0.03em;
-  color: var(--text-primary);
-}
-
-.lab__intro p {
-  font-size: var(--text-body);
-  line-height: 1.55;
-  color: var(--text-secondary);
-}
-
-.lab__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-s);
-  margin-top: var(--space-xs);
-}
-
-/* The card is drawn in the app's own colours, like the screens */
-.lab__card {
-  display: grid;
-  gap: var(--space-xs);
-  min-height: 10rem;
-  align-content: center;
-  padding: var(--space-xl);
-  border: 1px solid var(--app-stroke);
-  border-radius: var(--radius-l);
-  background: var(--app-brand-mist);
-  font-family: var(--font-sans);
-  transition: background-color 0.2s ease;
-}
-
-.lab__card.is-pick {
-  border-color: var(--accent);
-  background: var(--surface-brand);
-}
-
-.lab__no {
-  font-size: var(--fs-12);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.lab__card.is-pick .lab__no {
-  color: var(--accent);
-}
-
-.lab__title {
-  font-size: var(--fs-20);
-  font-weight: var(--fw-semibold);
-  line-height: 1.3;
-  color: var(--app-ink);
-}
-
-.lab__sub {
-  font-size: var(--fs-16);
-  line-height: 1.45;
-  color: var(--app-ink-3);
-}
-
-.lab__why {
-  margin-top: var(--space-xs);
-  font-size: var(--fs-14);
-  line-height: 1.45;
-  color: var(--text-secondary);
-}
-
-.lab__why:empty {
-  display: none;
-}
 
 /* Iterations span the full width under the screen and its points */
 @media (min-width: 1000px) {
   .stop .container:has(> .stop__shots--one) > .stop__label,
-  .stop .container:has(> .stop__shots--one) > .iter,
-  .stop .container:has(> .stop__shots--one) > .lab {
+  .stop .container:has(> .stop__shots--one) > .iter {
     grid-column: 1 / -1;
   }
 
@@ -6831,4 +6795,227 @@ a.upnext__card:hover {
 .surface__shots--three figcaption {
   align-self: start;
   align-content: start;
+}
+
+/* Keep the arrows in one place: every note shares one grid cell, so the
+   cell is as tall as the longest note and the arrows never move between
+   versions. Inactive notes stay in the cell but hidden. */
+.iter__panel {
+  grid-template-rows: auto auto auto;
+}
+
+.iter__rail {
+  grid-row: 1;
+}
+
+.iter__note,
+.iter__note.is-active {
+  display: grid;
+  grid-row: 2;
+  grid-column: 1;
+  min-height: 0;
+  visibility: hidden;
+}
+
+.iter__note.is-active {
+  visibility: visible;
+}
+
+.iter__nav {
+  grid-row: 3;
+}
+
+/* Composed Home viewer: one static screen, only the hotspots band changes.
+   The band eases to each version's height and the versions cross-fade. */
+.iter__phone--compose {
+  overflow: hidden;
+  background: var(--warm-0);
+}
+
+.hc img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hc__slot {
+  position: relative;
+  overflow: hidden;
+  transition: height 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hc__slot .hc__band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.hc__slot .hc__band.is-active {
+  opacity: 1;
+}
+
+/* Everything below the band is built in code at app scale (1 unit = 1pt of
+   the 360-wide screen), so it moves with the band instead of breaking */
+.hc {
+  container-type: inline-size;
+  --u: calc(100cqw / 360);
+}
+
+.hc__rec {
+  padding: calc(var(--u) * 16) 0 0 calc(var(--u) * 16);
+  background: var(--app-white);
+  font-family: var(--font-sans);
+}
+
+.hc__rec-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-right: calc(var(--u) * 16);
+}
+
+.hc__rec-head div {
+  display: grid;
+  gap: calc(var(--u) * 4);
+}
+
+.hc__rec-head b {
+  font-size: calc(var(--u) * 16);
+  font-weight: var(--fw-semibold);
+  line-height: 1.25;
+  color: var(--app-ink);
+}
+
+.hc__rec-head .hc__rec-sub {
+  font-size: calc(var(--u) * 12);
+  line-height: 1.3;
+  color: var(--app-ink-3);
+}
+
+.hc__rec-head em {
+  font-style: normal;
+  font-size: calc(var(--u) * 13);
+  font-weight: var(--fw-semibold);
+  line-height: 1.5;
+  color: var(--app-brand-text);
+}
+
+.hc__rec-row {
+  display: flex;
+  gap: calc(var(--u) * 12);
+  margin-top: calc(var(--u) * 16);
+  overflow: hidden;
+}
+
+.hc .hc__rec-row img {
+  flex: none;
+  width: calc(var(--u) * 246);
+  height: calc(var(--u) * 320);
+  object-fit: cover;
+  border-radius: calc(var(--u) * 8);
+}
+
+/* The bottom navigation stays pinned to the screen's bottom edge */
+.iter__phone--compose .hc__nav {
+  position: absolute;
+  left: calc(100% * 12 / 360);
+  bottom: calc(100% * 9 / 800);
+  display: block;
+  width: calc(100% * 336 / 360);
+  height: auto;
+  border-radius: 999px;
+  box-shadow: 0 2px 12px var(--app-shadow-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc__slot,
+  .hc__slot .hc__band {
+    transition: none;
+  }
+}
+
+/* Mobile → desktop transition. The card pins while the page scrolls past;
+   the phones stack and shrink to the left, their labels fade, and the
+   desktop view slides in from the card's right edge. Scrolling back up
+   reverses it. Without JS, on narrow screens or with reduced motion, the
+   desktop view simply sits below the screens. */
+.surface > .morph__desk {
+  grid-column: 1 / -1;
+  margin-top: var(--space-xl);
+}
+
+.morph.is-on .morph__stage {
+  position: sticky;
+}
+
+.morph.is-on .surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.morph.is-on .morph__desk {
+  position: absolute;
+  /* placed against the card's padding box, not a grid area */
+  grid-column: auto;
+  grid-row: auto;
+  z-index: 2;
+  margin: 0;
+  max-width: none;
+  will-change: transform, opacity;
+}
+
+.morph.is-on .morph__desk figcaption {
+  order: -1;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.morph.is-on .surface__shots .callouts {
+  position: relative;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* SRP screens: the bottom navigation is a full-width bar, not a pill */
+.iter__phone--compose .hc__nav.hc__nav--bar {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* A prototype covers the composed screen */
+.iter__phone--compose .iter__shot--proto {
+  z-index: 3;
+}
+
+/* Prev / next sit at the right end of the title row (main.js keeps them
+   level with the active version's title); titles leave room for them */
+.iter__panel {
+  position: relative;
+}
+
+.iter__panel > .iter__nav {
+  position: absolute;
+  top: 0;
+  right: 0;
+  grid-row: auto;
+}
+
+.iter__note h4 {
+  padding-right: calc(var(--space-4xl) * 2 + var(--space-m) * 3 + var(--space-3xl));
+}
+
+/* Phones: too narrow to share the title row, so prev / next sit below */
+@media (max-width: 599px) {
+  .iter__panel > .iter__nav {
+    position: static;
+  }
+
+  .iter__note h4 {
+    padding-right: 0;
+  }
 }
