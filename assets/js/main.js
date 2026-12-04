@@ -53,7 +53,7 @@ var restore = (function () {
 (function () {
   var images = Array.prototype.filter.call(
     document.querySelectorAll('main img, main [data-screen]'),
-    function (img) { return !img.closest('a, [data-flip]') && !(img.tagName === 'IMG' && img.closest('[data-screen]')); }
+    function (img) { return !img.closest('a, [data-flip], [data-nozoom]') && !(img.tagName === 'IMG' && img.closest('[data-screen]')); }
   );
   if (!images.length) return;
 
@@ -490,12 +490,38 @@ var restore = (function () {
 // Iteration viewer: one version at a time, picked from the rail or the arrows.
 // Each screen opens scrolled to the part that changed (data-focus, in points
 // of a 360-wide screen). Prototypes load only when asked.
+// A composed viewer (.iter__phone--compose) keeps one static screen and swaps
+// only its hotspots band, easing the band's height between versions.
+// While a viewer is on screen and untouched it steps forward on its own,
+// slowly; any click, key or hover pauses it for a while.
 (function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var STEP = 5000;   // time on each version when playing on its own
+  var HOLD = 8000;   // extra time on the final version before starting over
+  var IDLE = 15000;  // how long a user action pauses the auto-play
+
   document.querySelectorAll('[data-iter]').forEach(function (root) {
-    var shots = Array.prototype.slice.call(root.querySelectorAll('.iter__shot'));
+    var compose = root.querySelector('.iter__phone--compose');
+    var slot = compose && compose.querySelector('.hc__slot');
+    // In a composed viewer each step is a band in the slot or a prototype
+    // overlay, ordered by data-i
+    var shots = compose
+      ? Array.prototype.slice.call(compose.querySelectorAll('[data-i]')).sort(function (a, b) { return a.getAttribute('data-i') - b.getAttribute('data-i'); })
+      : Array.prototype.slice.call(root.querySelectorAll('.iter__shot'));
+    function isBand(el) { return el.classList.contains('hc__band'); }
     var notes = Array.prototype.slice.call(root.querySelectorAll('.iter__note'));
     var rail = root.querySelector('.iter__rail');
     var count = root.querySelector('.iter__count');
+    var navBox = root.querySelector('.iter__nav');
+    var panel = root.querySelector('.iter__panel');
+    // Keep prev / next level with the active version's title
+    function placeNav() {
+      var h = notes[current] && notes[current].querySelector('h4');
+      if (!h || !navBox || !panel) return;
+      var t = h.getBoundingClientRect(), p = panel.getBoundingClientRect();
+      navBox.style.top = (t.top - p.top + (t.height - navBox.offsetHeight) / 2) + 'px';
+    }
+    window.addEventListener('resize', function () { placeNav(); });
     var prev = root.querySelector('[data-step="-1"]');
     var next = root.querySelector('[data-step="1"]');
     var current = 0;
@@ -513,18 +539,124 @@ var restore = (function () {
       var f = parseFloat(shot.getAttribute('data-focus')) || 0;
       shot.scrollTop = f * shot.clientWidth / 360;
     }
+
+    // Hand-drawn arrow beside the phone, pointing at the part that changed
+    // (data-arrow: y in points of a 360-wide screen; the Home deck points at
+    // its swapped band). It redraws on every version and follows the screen
+    // as it scrolls; it fades out when its target is out of view.
+    var stage = root.querySelector('.iter__stage');
+    var phone = root.querySelector('.iter__phone');
+    var arrow = document.createElement('span');
+    arrow.className = 'iter__arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.innerHTML =
+      '<svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path class="iter__arrow-line" pathLength="1" d="M61 6 C 48 3, 34 12, 38 21 C 41 28, 52 26, 49 19 C 45 11, 26 20, 6 27"/>' +
+      '<path class="iter__arrow-head" pathLength="1" d="M15 18.5 L 6 27 L 17.5 31"/></svg>';
+    stage.appendChild(arrow);
+    var TIP = 27; // the tip's y inside the 44-high drawing
+
+    function placeArrow() {
+      var shot = shots[current];
+      var y = null;
+      if (compose && !isBand(shot)) {
+        y = null;
+      } else if (compose) {
+        var b = slot.getBoundingClientRect();
+        y = b.top + Math.min(b.height / 2, 48);
+      } else if (shot.hasAttribute('data-arrow')) {
+        var p = parseFloat(shot.getAttribute('data-arrow'));
+        y = shot.getBoundingClientRect().top + p * shot.clientWidth / 360 - shot.scrollTop;
+      }
+      var ph = phone.getBoundingClientRect();
+      var st = stage.getBoundingClientRect();
+      var inView = y !== null && y > ph.top + 12 && y < ph.bottom - 12;
+      arrow.classList.toggle('is-off', !inView);
+      if (y === null) return;
+      var scale = arrow.offsetHeight / 44;
+      arrow.style.left = (ph.right - st.left + 2) + 'px';
+      arrow.style.top = (y - st.top - TIP * scale) + 'px';
+    }
+    function drawArrow() {
+      arrow.classList.remove('is-drawn');
+      void arrow.offsetWidth; // restart the drawing
+      placeArrow();
+      arrow.classList.add('is-drawn');
+    }
+    shots.forEach(function (sh) {
+      if (!compose) sh.addEventListener('scroll', placeArrow, { passive: true });
+    });
+    window.addEventListener('resize', placeArrow);
+    function fitBand() {
+      var img = shots[current];
+      if (!isBand(img) || !img.naturalWidth) return;
+      slot.style.height = (slot.clientWidth * img.naturalHeight / img.naturalWidth) + 'px';
+    }
     function show(i) {
-      current = Math.max(0, Math.min(notes.length - 1, i));
-      shots.forEach(function (s, n) { s.classList.toggle('is-active', n === current); });
+      current = (i + notes.length) % notes.length;
+      if (compose && !isBand(shots[current])) {
+        // A prototype covers the screen; the band underneath stays as it was
+        shots.forEach(function (s, n) { if (!isBand(s)) s.classList.toggle('is-active', n === current); });
+      } else {
+        shots.forEach(function (s, n) { s.classList.toggle('is-active', n === current); });
+      }
       notes.forEach(function (s, n) { s.classList.toggle('is-active', n === current); });
       buttons.forEach(function (b, n) { b.setAttribute('aria-selected', n === current ? 'true' : 'false'); });
       count.textContent = (current + 1) + ' of ' + notes.length;
+      placeNav();
       prev.disabled = current === 0;
       next.disabled = current === notes.length - 1;
+      if (compose) {
+        var band = shots[current];
+        if (isBand(band) && !band.complete) band.addEventListener('load', function () { fitBand(); placeArrow(); }, { once: true });
+        fitBand();
+        drawArrow();
+        // the band eases to its new height, so follow it
+        setTimeout(placeArrow, 400);
+        return;
+      }
       var img = shots[current].querySelector('img');
       if (img && !img.complete) img.addEventListener('load', function () { focus(shots[current]); }, { once: true });
       focus(shots[current]);
+      // The hint only shows when the screen is taller than the frame
+      var hint = root.querySelector('.iter__hint');
+      if (hint) {
+        var cur = shots[current];
+        var check = function () { hint.hidden = cur.scrollHeight <= cur.clientHeight + 2; };
+        var im = cur.querySelector('img');
+        if (im && !im.complete) im.addEventListener('load', check, { once: true });
+        check();
+      }
+      if (img && !img.complete) img.addEventListener('load', placeArrow, { once: true });
+      drawArrow();
     }
+
+    // Auto-play
+    var timer = null, visible = false, hovered = false, pausedUntil = 0, stopped = false;
+    function schedule() {
+      clearTimeout(timer);
+      if (reduce || stopped || !visible) return;
+      var wait = current === notes.length - 1 ? STEP + HOLD : STEP;
+      timer = setTimeout(tick, wait);
+    }
+    function tick() {
+      if (hovered || Date.now() < pausedUntil) { timer = setTimeout(tick, 1000); return; }
+      show(current + 1);
+      schedule();
+    }
+    function userAct() { pausedUntil = Date.now() + IDLE; schedule(); }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible) schedule(); else clearTimeout(timer);
+      }, { threshold: 0.4 }).observe(root);
+    }
+    root.addEventListener('mouseenter', function () { hovered = true; });
+    root.addEventListener('mouseleave', function () { hovered = false; });
+    root.addEventListener('click', userAct);
+    root.addEventListener('keydown', userAct);
+    root.addEventListener('touchstart', userAct, { passive: true });
+
     prev.addEventListener('click', function () { show(current - 1); });
     next.addEventListener('click', function () { show(current + 1); });
     rail.addEventListener('keydown', function (e) {
@@ -540,41 +672,15 @@ var restore = (function () {
         f.setAttribute('allowfullscreen', '');
         f.loading = 'lazy';
         box.appendChild(f);
+        stopped = true;
+        clearTimeout(timer);
       });
     });
+    if (compose) window.addEventListener('resize', fitBand);
     show(current);
   });
 })();
 
-// Headline lab: shuffle through the copy options, then show the one picked
-(function () {
-  document.querySelectorAll('[data-lab]').forEach(function (root) {
-    var items = Array.prototype.slice.call(root.querySelectorAll('.lab__list li'));
-    var card = root.querySelector('.lab__card');
-    var no = card.querySelector('.lab__no');
-    var title = card.querySelector('.lab__title');
-    var sub = card.querySelector('.lab__sub');
-    var why = card.querySelector('.lab__why');
-    var pick = items.findIndex(function (li) { return li.hasAttribute('data-pick'); });
-    var at = 0;
-    function render(i, isPick) {
-      var parts = items[i].textContent.split('|');
-      title.textContent = isPick ? 'Hotspots nearby' : parts[0];
-      sub.textContent = parts[1] || '';
-      no.textContent = isPick ? 'The pick · line from option ' + (i + 1)
-        : 'Option ' + (i + 1) + ' of ' + items.length + ' · ' + items[i].getAttribute('data-angle');
-      why.textContent = isPick ? 'A plain title that works in any city, over the calmest line: no hype, no number to defend.' : '';
-      card.classList.toggle('is-pick', !!isPick);
-    }
-    root.querySelector('[data-lab-shuffle]').addEventListener('click', function () {
-      var n;
-      do { n = Math.floor(Math.random() * items.length); } while (n === at || n === pick);
-      at = n; render(at, false);
-    });
-    root.querySelector('[data-lab-pick]').addEventListener('click', function () { at = pick; render(pick, true); });
-    render(0, false);
-  });
-})();
 
 // Nav: shown at the top of the page and while scrolling up; slides away
 // while scrolling down. Comes back if a link in it gets keyboard focus.
@@ -604,4 +710,129 @@ var restore = (function () {
     if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
   }, { passive: true });
   nav.addEventListener('focusin', function () { set(false); });
+})();
+
+// Mobile → desktop transition (see .morph in the CSS). Progress runs from 0
+// to 1 while the pinned card scrolls through a fixed distance.
+(function () {
+  var roots = document.querySelectorAll('[data-morph]');
+  if (!roots.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wide = window.matchMedia('(min-width: 1000px)');
+  var items = [];
+
+  function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+
+  Array.prototype.forEach.call(roots, function (root) {
+    var stage = root.querySelector('.morph__stage');
+    var card = stage.querySelector('.surface');
+    var desk = card.querySelector('.morph__desk');
+    var phones = Array.prototype.slice.call(card.querySelectorAll('.surface__shots .callouts'));
+    var fades = Array.prototype.slice.call(card.querySelectorAll('.surface__intro p, .surface__intro .surface__cues, .surface__shots figcaption'));
+    var labels = Array.prototype.slice.call(card.querySelectorAll('.callout'));
+    var it = { root: root, stage: stage, card: card, desk: desk, phones: phones, fades: fades, labels: labels, on: false };
+    items.push(it);
+  });
+
+  function off(it) {
+    it.on = false;
+    it.root.classList.remove('is-on');
+    it.root.style.height = '';
+    it.stage.style.top = '';
+    it.desk.removeAttribute('style');
+    it.phones.forEach(function (p) { p.style.transform = ''; p.style.zIndex = ''; });
+    it.fades.concat(it.labels).forEach(function (e) { e.style.opacity = ''; });
+  }
+
+  function measure(it) {
+    // Lay out at the start state to read positions
+    it.phones.forEach(function (p) { p.style.transform = ''; });
+    it.root.classList.add('is-on');
+    var c = it.card.getBoundingClientRect();
+    var cs = getComputedStyle(it.card);
+    var padL = parseFloat(cs.paddingLeft), padR = parseFloat(cs.paddingRight), padB = parseFloat(cs.paddingBottom);
+    var title = it.card.querySelector('.surface__intro b').getBoundingClientRect();
+    // Pin so the card's bottom sits just above the viewport's bottom edge
+    // (the whole card is visible before the change starts); if the card is
+    // taller than the viewport its top tucks under, so the end state is laid
+    // out inside the part that stays on screen.
+    var h0 = it.stage.offsetHeight;
+    it.stickTop = Math.min(120, window.innerHeight - h0 - 24);
+    var top = Math.max(title.bottom - c.top + 32, 140 - it.stickTop);
+    var scale = 0.5;
+    var step = 22;
+    it.starts = it.phones.map(function (p) {
+      var r = p.getBoundingClientRect();
+      return { x: r.left - c.left, y: r.top - c.top, w: p.querySelector('img').getBoundingClientRect().width };
+    });
+    var phoneW = it.starts[0].w * scale;
+    var phoneH = it.phones[0].querySelector('img').getBoundingClientRect().height * scale;
+    var stackRight = padL + phoneW + (it.phones.length - 1) * step;
+    var left = stackRight + 56;
+    var width = c.width - padR - left;
+    var img = it.desk.querySelector('img');
+    var ratio = img.naturalWidth ? img.naturalHeight / img.naturalWidth : 0.6;
+    var CAP = 64; // the desktop caption above the image
+    var bottom = c.height - padB;
+    width = Math.min(width, (bottom - top - CAP) / ratio);
+    // Centre the end state in the part of the card that stays on screen
+    var deskH = width * ratio + CAP;
+    var y = top + Math.max(0, (bottom - top - deskH) / 2);
+    var stackH = phoneH + (it.phones.length - 1) * step * 0.7;
+    var sy = Math.max(top, y + CAP + (deskH - CAP - stackH) / 2);
+    it.targets = it.starts.map(function (s, i) { return { x: padL + i * step, y: sy + i * step * 0.7 }; });
+    it.scale = scale;
+    // Positions above are in card coordinates; the desktop view is placed
+    // against its own containing block, which may be inset from the card
+    var op = (it.desk.offsetParent || it.card).getBoundingClientRect();
+    it.desk.style.left = (left - (op.left - c.left)) + 'px';
+    it.desk.style.top = (y - (op.top - c.top)) + 'px';
+    it.desk.style.width = width + 'px';
+    it.slide = c.width - left + 24;
+    it.run = Math.round(window.innerHeight * 0.9);
+    it.root.style.height = (h0 + it.run) + 'px';
+    it.stage.style.top = it.stickTop + 'px';
+    it.on = true;
+  }
+
+  function paint(it) {
+    var r = it.root.getBoundingClientRect();
+    var raw = clamp((it.stickTop - r.top) / it.run);
+    var p = ease(raw);
+    it.phones.forEach(function (ph, i) {
+      var s = it.starts[i], t = it.targets[i];
+      var sc = 1 - (1 - it.scale) * p;
+      ph.style.transform = 'translate(' + ((t.x - s.x) * p) + 'px,' + ((t.y - s.y) * p) + 'px) scale(' + sc + ')';
+      ph.style.zIndex = String(it.phones.length - i);
+    });
+    var fade = String(clamp(1 - p * 2.5));
+    it.fades.forEach(function (e) { e.style.opacity = fade; });
+    var lab = String(clamp(1 - p * 4));
+    it.labels.forEach(function (e) { e.style.opacity = lab; });
+    it.desk.style.transform = 'translateX(' + ((1 - p) * it.slide) + 'px)';
+    it.desk.style.opacity = String(clamp(p * 1.6));
+  }
+
+  function setupAll() {
+    var active = wide.matches && !reduce;
+    items.forEach(function (it) {
+      off(it);
+      if (active) { measure(it); paint(it); }
+    });
+  }
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      items.forEach(function (it) { if (it.on) paint(it); });
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(setupAll, 150); });
+  if (document.readyState === 'complete') setupAll();
+  else window.addEventListener('load', setupAll);
 })();
