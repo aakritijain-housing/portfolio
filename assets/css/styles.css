@@ -5969,6 +5969,12 @@ a.upnext__card:hover {
   scroll-margin-top: calc(var(--space-5xl) * 2 - var(--space-3xl));
 }
 
+/* The touchpoint bar isn't pinned yet at the first touchpoint, so it sits
+   over the top of that section: give its heading room to clear the bar */
+.stop#stop-home {
+  padding-top: calc(var(--section-y) + var(--space-3xl));
+}
+
 /* Left-aligned like the story sections in the other case studies */
 .stop__head {
   display: grid;
@@ -5991,9 +5997,10 @@ a.upnext__card:hover {
 }
 
 /* Number beside the page name and title, so the three sit in one compact block */
+/* The title sits on the number's baseline, the page name above it */
 .stop__heading {
   display: flex;
-  align-items: center;
+  align-items: last baseline;
   gap: var(--space-l);
 }
 
@@ -7018,4 +7025,14 @@ a.upnext__card:hover {
   .iter__note h4 {
     padding-right: 0;
   }
+}
+
+/* Screen-state names (Collapsed, Expanded…) use the same small label as
+   'Destination' in the touchpoint heading */
+.surface__shots figcaption > .label.surface__state {
+  font-size: var(--fs-12);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
 }
