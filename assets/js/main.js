@@ -787,8 +787,17 @@ var restore = (function () {
     // against its own containing block, which may be inset from the card
     var op = (it.desk.offsetParent || it.card).getBoundingClientRect();
     it.desk.style.left = (left - (op.left - c.left)) + 'px';
-    it.desk.style.top = (y - (op.top - c.top)) + 'px';
     it.desk.style.width = width + 'px';
+    // The caption can wrap, so fit the view to its real height: shrink until
+    // the whole desktop view sits inside the card's padding, then centre it
+    for (var k = 0; k < 4; k++) {
+      var dh = it.desk.offsetHeight;
+      if (dh <= bottom - top - 2) break;
+      width -= (dh - (bottom - top - 2)) / ratio + 1;
+      it.desk.style.width = width + 'px';
+    }
+    y = top + Math.max(0, (bottom - top - it.desk.offsetHeight) / 2);
+    it.desk.style.top = (y - (op.top - c.top)) + 'px';
     it.slide = c.width - left + 24;
     it.run = Math.round(window.innerHeight * 0.9);
     it.root.style.height = (h0 + it.run) + 'px';
@@ -836,3 +845,284 @@ var restore = (function () {
   if (document.readyState === 'complete') setupAll();
   else window.addEventListener('load', setupAll);
 })();
+
+// Iteration reel: a filmstrip of every version that glides right to left at
+// one steady speed and loops (copies of the versions sit on both sides). The
+// phone passing the middle is the active one: it grows, its note shows, and a
+// hand-drawn arrow points at the part that changed. Drag to scroll; click a
+// phone to bring it to the middle; hovering pauses the glide. It only runs
+// while on screen, and not at all with reduced motion.
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SPEED = 32; // px per second
+
+  document.querySelectorAll('[data-reel]').forEach(function (root) {
+    var view = root.querySelector('.reel__view');
+    var track = root.querySelector('.reel__track');
+    var real = Array.prototype.slice.call(track.querySelectorAll('.reel__slide'));
+    var notes = Array.prototype.slice.call(root.querySelectorAll('.iter__note'));
+    var n = real.length;
+
+    function copy(s) {
+      var c = s.cloneNode(true);
+      c.classList.remove('is-active');
+      c.classList.add('reel__slide--copy');
+      c.setAttribute('aria-hidden', 'true');
+      c.setAttribute('inert', '');
+      return c;
+    }
+    var before = real.map(copy), after = real.map(copy);
+    before.forEach(function (c) { track.insertBefore(c, real[0]); });
+    after.forEach(function (c) { track.appendChild(c); });
+    var all = before.concat(real, after);
+    all.forEach(function (s) { s.querySelectorAll('img').forEach(function (i) { i.setAttribute('draggable', 'false'); }); });
+    track.style.transition = 'none';
+
+    // Arrow
+    var arrow = document.createElement('span');
+    arrow.className = 'iter__arrow is-off';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.innerHTML =
+      '<svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path class="iter__arrow-line" pathLength="1" d="M61 6 C 48 3, 34 12, 38 21 C 41 28, 52 26, 49 19 C 45 11, 26 20, 6 27"/>' +
+      '<path class="iter__arrow-head" pathLength="1" d="M15 18.5 L 6 27 L 17.5 31"/></svg>';
+    view.appendChild(arrow);
+    var arrowY = null; // offset of the arrow tip from the active phone's top
+    function measureArrow() {
+      var slide = all[active], phone = slide.querySelector('.reel__phone');
+      var band = phone.querySelector('.hc__band-fixed');
+      var pb = phone.getBoundingClientRect();
+      var y = null;
+      if (band) {
+        var bb = band.getBoundingClientRect();
+        y = bb.top - pb.top + Math.min(bb.height / 2, 40);
+      } else if (slide.hasAttribute('data-arrow')) {
+        var img = phone.querySelector('img');
+        var f = img ? parseFloat(img.style.getPropertyValue('--f')) || 0 : 0;
+        y = (parseFloat(slide.getAttribute('data-arrow')) - f) * pb.width / 360;
+      }
+      // measured on the grown phone, so scale back to its resting size
+      if (y !== null && (y < 10 || y > pb.height - 10)) y = null;
+      return y === null ? null : y / pb.height;
+    }
+    function placeArrow() {
+      if (arrowY === null) return;
+      var phone = all[active].querySelector('.reel__phone');
+      var vb = view.getBoundingClientRect(), pb = phone.getBoundingClientRect();
+      var scale = arrow.offsetHeight / 44;
+      arrow.style.left = (pb.right - vb.left + 2) + 'px';
+      arrow.style.top = (pb.top - vb.top + arrowY * pb.height - 27 * scale) + 'px';
+    }
+    var arrowTimer;
+    function showArrow() {
+      clearTimeout(arrowTimer);
+      arrow.classList.remove('is-drawn');
+      arrow.classList.add('is-off');
+      // wait for the phone to finish growing, then measure and draw
+      arrowTimer = setTimeout(function () {
+        arrowY = measureArrow();
+        if (arrowY === null) return;
+        placeArrow();
+        arrow.classList.remove('is-off');
+        void arrow.offsetWidth;
+        arrow.classList.add('is-drawn');
+      }, reduce ? 0 : 650);
+    }
+
+    // Position: P is how far the strip has moved left; the phone whose centre
+    // is nearest the middle of the view is active.
+    var P = 0, setW = 0, centreOf = [], active = -1, current = -1;
+    function layout() {
+      var half = view.clientWidth / 2;
+      centreOf = all.map(function (s) { return s.offsetLeft + s.offsetWidth / 2 - half; });
+      setW = centreOf[n] - centreOf[0];
+    }
+    function wrap() {
+      var home = centreOf[n];
+      if (P > home + setW / 2) P -= setW;
+      if (P < home - setW / 2) P += setW;
+    }
+    function nearest() {
+      var best = 0, d = Infinity;
+      centreOf.forEach(function (c, k) { var e = Math.abs(c - P); if (e < d) { d = e; best = k; } });
+      return best;
+    }
+    function setActive(k) {
+      if (k === active) return;
+      var sameVersion = active >= 0 && (k - active) % n === 0;
+      if (sameVersion) {
+        // the loop jumped a whole set: swap to the matching phone unseen
+        [all[active], all[k]].forEach(function (s) { s.style.transition = 'none'; });
+      }
+      if (active >= 0) all[active].classList.remove('is-active');
+      all[k].classList.add('is-active');
+      if (sameVersion) {
+        void track.offsetWidth;
+        [all[active], all[k]].forEach(function (s) { s.style.transition = ''; });
+      }
+      active = k;
+      var v = k % n;
+      if (v !== current) {
+        current = v;
+        notes.forEach(function (s, i) { s.classList.toggle('is-active', i === v); });
+        real.forEach(function (s, i) { s.setAttribute('aria-hidden', i === v ? 'false' : 'true'); });
+        showArrow();
+      }
+    }
+    function render() {
+      wrap();
+      track.style.transform = 'translateX(' + (-P) + 'px)';
+      setActive(nearest());
+      if (!arrow.classList.contains('is-off')) placeArrow();
+    }
+
+    // Glide
+    var visible = false, hovered = false, dragging = false, tween = null, last = 0, raf = 0;
+    function frame(t) {
+      raf = 0;
+      var dt = last ? Math.min(t - last, 64) / 1000 : 0;
+      last = t;
+      if (tween) {
+        var k = Math.min(1, (t - tween.t0) / tween.dur);
+        var e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        P = tween.from + (tween.to - tween.from) * e;
+        if (k === 1) tween = null;
+      } else if (!hovered && !dragging && !reduce) {
+        P += SPEED * dt;
+      }
+      render();
+      loop();
+    }
+    function loop() {
+      if (!raf && visible) raf = requestAnimationFrame(frame);
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        last = 0;
+        loop();
+      }, { threshold: 0.1 }).observe(root);
+    }
+    view.addEventListener('mouseenter', function () { hovered = true; });
+    view.addEventListener('mouseleave', function () { hovered = false; });
+
+    // Click a phone to bring it to the middle
+    all.forEach(function (s, k) {
+      s.addEventListener('click', function () {
+        if (k === active || moved) return;
+        tween = { from: P, to: centreOf[k], t0: performance.now(), dur: 650 };
+        loop();
+      });
+    });
+
+    // Drag to scroll
+    var drag = null, moved = false;
+    view.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 || e.target.closest('button, a, iframe')) return;
+      drag = { x0: e.clientX, y0: e.clientY, p0: P, id: e.pointerId, live: false };
+      moved = false;
+    });
+    view.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x0;
+      if (!drag.live) {
+        if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(e.clientY - drag.y0)) return;
+        drag.live = true;
+        moved = true;
+        dragging = true;
+        tween = null;
+        try { view.setPointerCapture(e.pointerId); } catch (err) { /* drag without capture */ }
+        view.classList.add('is-dragging');
+      }
+      P = drag.p0 - dx;
+      render();
+      // the loop may have shifted P by a whole set: carry that into the drag
+      drag.p0 = P + dx;
+    });
+    function endDrag(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var live = drag.live;
+      drag = null;
+      dragging = false;
+      if (!live) return;
+      view.classList.remove('is-dragging');
+      last = 0;
+      loop();
+    }
+    view.addEventListener('pointerup', endDrag);
+    view.addEventListener('pointercancel', endDrag);
+    view.addEventListener('click', function (e) {
+      if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; }
+    }, true);
+
+    root.querySelectorAll('.iter__load').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var box = btn.closest('.iter__proto');
+        var f = document.createElement('iframe');
+        f.src = box.getAttribute('data-src');
+        f.title = box.querySelector('b').textContent + ' prototype';
+        f.setAttribute('allowfullscreen', '');
+        box.appendChild(f);
+      });
+    });
+
+    function reset() {
+      layout();
+      if (active < 0) P = centreOf[n];
+      render();
+    }
+    var rt;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(reset, 100); });
+    window.addEventListener('load', function () { layout(); render(); });
+    reset();
+  });
+})();
+
+// SRP mock: the entry point's cycle (icon → Abu Dhabi → Dubai) starts only
+// once the mock is in view, so the first change is seen, not missed
+(function () {
+  var mocks = document.querySelectorAll('.srp');
+  if (!mocks.length) return;
+  if (!('IntersectionObserver' in window)) {
+    Array.prototype.forEach.call(mocks, function (m) { m.classList.add('is-playing'); });
+    return;
+  }
+  // Watch the phone's visible frame, not the mock: the frame crops the mock,
+  // so the mock itself never reads as mostly in view
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target._srp.classList.add('is-playing'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.4 });
+  Array.prototype.forEach.call(mocks, function (m) {
+    var box = m.closest('figure') || m.parentElement;
+    box._srp = m;
+    io.observe(box);
+  });
+})();
+
+// Live prototypes: load the iframe once it is mostly in view, so whatever
+// plays on load (the snackbar's entrance) is seen. Replay reloads it.
+(function () {
+  var boxes = document.querySelectorAll('[data-live]');
+  if (!boxes.length) return;
+  function load(box) {
+    var f = box.querySelector('iframe');
+    if (!f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src'));
+  }
+  Array.prototype.forEach.call(boxes, function (box) {
+    box.querySelector('[data-live-replay]').addEventListener('click', function () {
+      var f = box.querySelector('iframe');
+      f.setAttribute('src', 'about:blank');
+      setTimeout(function () { f.setAttribute('src', f.getAttribute('data-src')); }, 50);
+    });
+  });
+  if (!('IntersectionObserver' in window)) { Array.prototype.forEach.call(boxes, load); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { load(e.target); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.5 });
+  Array.prototype.forEach.call(boxes, function (b) { io.observe(b); });
+})();
+

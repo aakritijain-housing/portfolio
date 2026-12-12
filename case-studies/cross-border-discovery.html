@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261207b">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261212t">
   <script>document.documentElement.classList.add('js')</script>
-  <script src="../assets/js/main.js?v=20261207b" defer></script>
+  <script src="../assets/js/main.js?v=20261212t" defer></script>
 </head>
 <body id="top">
 
@@ -238,6 +238,9 @@
           <p class="story__lede reveal">Three surfaces, each with its own rule, so the hook informs without getting in the way.</p>
           <p class="note reveal"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></svg><span><b>Note:</b> Housing.com’s UI is still in transition. This task covered only the hooks, so they sit on top of the existing UI.</span></p>
           <div class="surfaces">
+            <!-- Mobile → desktop: the phones step aside and the desktop home slides in as you scroll -->
+            <div class="morph" data-morph>
+            <div class="morph__stage">
             <div class="prob surface surface--home reveal">
               <div class="surface__intro">
                 <span class="pill">Home page</span>
@@ -260,6 +263,12 @@
                   </figcaption>
                 </figure>
               </div>
+              <figure class="desk morph__desk">
+                <figcaption><span class="pill">Desktop</span><p>The card opens from the city menu, and the strip sits under the search bar. Both lead to Dubai and Abu Dhabi.</p></figcaption>
+                <div class="desk__frame"><img class="shot__framed" src="../assets/img/Intnl-Inventory/P1.png" alt="Housing.com desktop home page: the ‘Invest beyond India’ card with a Palm Jumeirah photo opens from the city menu, and the ‘Invest beyond India in Dubai &amp; Abu Dhabi’ strip sits under the search bar" width="1456" height="884" loading="lazy" decoding="async"><span class="desk__mark" style="--l: 24.3%; --t: 37.1%; --w: 51.2%; --h: 3.6%" aria-hidden="true"></span><img class="desk__pop" data-nozoom src="../assets/img/Intnl-Inventory/i9.png" alt="" style="--l: 6.51%; --t: 3.83%; --w: 18.62%" width="804" height="764" loading="lazy" decoding="async"></div>
+              </figure>
+            </div>
+            </div>
             </div>
             <div class="prob surface surface--home reveal">
               <div class="surface__intro">
@@ -324,6 +333,7 @@
                               <span class="srp__cycle-item srp__cycle-item--abu">Abu Dhabi</span>
                               <span class="srp__cycle-item srp__cycle-item--dubai">Dubai</span>
                             </span>
+                            <span class="srp__point" aria-hidden="true"><svg viewBox="0 0 44 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 36 C 7 26, 14 20, 21 22 C 27 24, 25 31, 20 29 C 15 27, 22 12, 37 7"/><path d="M27 5.5 L 37 7 L 33.5 16"/></svg></span>
                           </div>
                         </div>
                         <div class="srp__tabs">
@@ -429,6 +439,17 @@
                   </figcaption>
                 </figure>
               </div>
+              <!-- Live prototype (Aakriti's GitHub Pages build): loads once in view so the snackbar's entrance is seen -->
+              <figure class="desk surface__desk live" data-live>
+                <figcaption><span class="pill">Desktop</span><p>A snackbar slides in above Ask Houzy a moment after the results load. Try it: open Dubai, or dismiss it.</p></figcaption>
+                <div class="live__frame">
+                  <iframe data-src="https://aakritijain-housing.github.io/snackbar-international-inventory/" title="Live prototype: desktop search results where the ‘Invest beyond India’ snackbar slides in above Ask Houzy"></iframe>
+                </div>
+                <div class="live__bar">
+                  <button class="live__btn live__btn--primary" type="button" data-live-replay>Replay</button>
+                  <a class="live__btn live__btn--secondary" href="https://aakritijain-housing.github.io/snackbar-international-inventory/" target="_blank" rel="noopener">Full screen</a>
+                </div>
+              </figure>
             </div>
           </div>
         </div>
@@ -551,10 +572,9 @@
             <h3>Explorations along the way</h3>
           </div>
           <p class="story__lede reveal">It took several rounds of shapes, sizes and placements to land on the lightest hook that still gets seen.</p>
-          <!-- Home page popup iterations over the homepage (P1): the final (i9) first, then the explorations -->
+          <!-- Home page popup iterations over the homepage (P1): the explorations in order, ending on the final (i9) -->
           <div class="flip flip--scene reveal" data-flip>
             <div class="flip__stage" role="button" tabindex="0" aria-label="Show the next iteration">
-                <img class="flip__card" style="--w: 268; --px: 49.9%; --py: 6.3%" data-final src="../assets/img/Intnl-Inventory/i9.png" alt="Iteration 9, final: a white card with a Palm Jumeirah photo, ‘Invest beyond India’, ‘200+ properties now in’ and links to Dubai and Abu Dhabi" width="804" height="764" loading="lazy" decoding="async">
                 <img class="flip__card" style="--w: 344; --px: 24.4%; --py: 0%" src="../assets/img/Intnl-Inventory/i1.png" alt="Iteration 1: a wide banner with the Dubai skyline as background, ‘Invest beyond India’ in large white text and links to Dubai and Abu Dhabi" width="1032" height="510" loading="lazy" decoding="async">
                 <img class="flip__card" style="--w: 332; --px: 24.4%; --py: 1.1%" src="../assets/img/Intnl-Inventory/i2.png" alt="Iteration 2: the skyline banner as a tooltip with a pointer, links on a dark strip" width="996" height="561" loading="lazy" decoding="async">
                 <img class="flip__card" style="--w: 332; --px: 24.4%; --py: 1.1%" src="../assets/img/Intnl-Inventory/i3.png" alt="Iteration 3: a smaller skyline tooltip with tighter text" width="332" height="187" loading="lazy" decoding="async">
@@ -563,6 +583,7 @@
                 <img class="flip__card" style="--w: 320; --px: 23.4%; --py: 0%" src="../assets/img/Intnl-Inventory/i6.png" alt="Iteration 6: a blue-tinted skyline tooltip" width="320" height="174" loading="lazy" decoding="async">
                 <img class="flip__card" style="--w: 320; --px: 23.4%; --py: 0%" src="../assets/img/Intnl-Inventory/i7.png" alt="Iteration 7: a purple-tinted skyline tooltip" width="320" height="178" loading="lazy" decoding="async">
                 <img class="flip__card" style="--w: 273; --px: 49.8%; --py: 6.6%" src="../assets/img/Intnl-Inventory/i8.png" alt="Iteration 8: a white card with a skyline photo on top and dark text below" width="273" height="243" loading="lazy" decoding="async">
+                <img class="flip__card" style="--w: 268; --px: 49.9%; --py: 6.3%" data-final src="../assets/img/Intnl-Inventory/i9.png" alt="Iteration 9, final: a white card with a Palm Jumeirah photo, ‘Invest beyond India’, ‘200+ properties now in’ and links to Dubai and Abu Dhabi" width="804" height="764" loading="lazy" decoding="async">
             </div>
             <div class="flip__meta">
               <span class="label">Home page popup</span>
@@ -805,11 +826,13 @@
 
           <a class="folder folder--lavender reveal" href="./developer-profile-redesign.html" aria-label="Developer profile redesign case study">
               <div class="folder__media">
-                <div class="folder__phones">
-                  <img src="../assets/img/developer-profile/hero-projects.png" alt="Developer profile on mobile, Projects tab" width="560" height="1049" loading="lazy" decoding="async">
-                  <img src="../assets/img/developer-profile/hero-insights.png" alt="Developer profile on mobile, Insights tab" width="560" height="1049" loading="lazy" decoding="async">
-                </div>
+              <!-- The two tabs: Projects on the profile, Insights scrolled to its updates -->
+              <div class="folder__scene folder__tabs">
+                <div class="folder__phone"><img src="../assets/img/developer-profile/cover-projects.png" alt="Developer profile on mobile, Projects tab" width="346" height="769" loading="lazy" decoding="async"></div>
+                <div class="folder__phone"><img src="../assets/img/developer-profile/cover-insights.png" alt="The Insights tab, scrolled to the developer's latest updates and most appreciated projects" width="346" height="769" loading="lazy" decoding="async"></div>
+                <div class="folder__seg" aria-hidden="true"><span>Projects</span><span class="is-on">Insights</span></div>
               </div>
+            </div>
               <div class="folder__body">
                 <span class="folder__tab" aria-hidden="true"></span>
                 <svg class="folder__curve" viewBox="0 0 40 24" preserveAspectRatio="none" aria-hidden="true">

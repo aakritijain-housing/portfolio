@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/styles.css?v=20261207b">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=20261212t">
   <script>document.documentElement.classList.add('js')</script>
-  <script src="./assets/js/main.js?v=20261207b" defer></script>
+  <script src="./assets/js/main.js?v=20261212t" defer></script>
 </head>
 <body id="top">
 
@@ -80,9 +80,11 @@
           <!-- Developer profile case study (dummy content until written up) -->
           <a class="folder folder--lavender reveal" href="./case-studies/developer-profile-redesign.html" aria-label="Developer profile redesign case study">
             <div class="folder__media">
-              <div class="folder__phones">
-                <img src="./assets/img/developer-profile/hero-projects.png" alt="Developer profile on mobile, Projects tab" width="560" height="1049" loading="lazy" decoding="async">
-                <img src="./assets/img/developer-profile/hero-insights.png" alt="Developer profile on mobile, Insights tab" width="560" height="1049" loading="lazy" decoding="async">
+              <!-- The two tabs: Projects on the profile, Insights scrolled to its updates -->
+              <div class="folder__scene folder__tabs">
+                <div class="folder__phone"><img src="./assets/img/developer-profile/cover-projects.png" alt="Developer profile on mobile, Projects tab" width="346" height="769" loading="lazy" decoding="async"></div>
+                <div class="folder__phone"><img src="./assets/img/developer-profile/cover-insights.png" alt="The Insights tab, scrolled to the developer's latest updates and most appreciated projects" width="346" height="769" loading="lazy" decoding="async"></div>
+                <div class="folder__seg" aria-hidden="true"><span>Projects</span><span class="is-on">Insights</span></div>
               </div>
             </div>
             <div class="folder__body">
@@ -114,9 +116,12 @@
           <!-- Cross-border discovery case study -->
           <a class="folder folder--pistachio reveal" href="./case-studies/cross-border-discovery.html" aria-label="Cross-border discovery case study">
             <div class="folder__media">
-              <div class="folder__duo">
-                <div class="folder__phone"><img src="./assets/img/Intnl-Inventory/S1.png" alt="India home page on mobile with the ‘Invest beyond India’ card" width="360" height="800" loading="lazy" decoding="async"></div>
-                <div class="folder__phone"><img src="./assets/img/Intnl-Inventory/S6-720.png" alt="The Dubai home page it opens" width="720" height="1740" loading="lazy" decoding="async"></div>
+              <!-- India home to the Dubai home, one tap apart -->
+              <div class="folder__scene folder__hop">
+                <div class="folder__phone folder__hop-from"><img src="./assets/img/Intnl-Inventory/S1.png" alt="India home page on mobile with the ‘Invest beyond India’ card" width="360" height="800" loading="lazy" decoding="async"></div>
+                <svg class="folder__hop-arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M33 34 C 40 14, 50 12, 57 16" vector-effect="non-scaling-stroke"/></svg>
+                <span class="folder__chip folder__hop-tap" aria-hidden="true">1 tap</span>
+                <div class="folder__phone folder__hop-to"><img src="./assets/img/Intnl-Inventory/S6-720.png" alt="The Dubai home page it opens" width="720" height="1740" loading="lazy" decoding="async"></div>
               </div>
             </div>
             <div class="folder__body">
@@ -148,10 +153,11 @@
           <!-- Hotspots case study -->
           <a class="folder folder--red reveal" href="./case-studies/hotspots.html" aria-label="Hotspots case study">
             <div class="folder__media">
-              <!-- Two framed phone screens (frames are part of the PNGs) -->
-              <div class="folder__duo">
+              <!-- One map, with the signals that make a hotspot floating off it -->
+              <div class="folder__scene folder__solo">
                 <img class="folder__framed" src="./assets/img/hotspots/Thumb1-376.png" alt="Hotspots in Gurgaon on a phone map, with the S. Peripheral Road hotspot outlined" width="376" height="816" loading="lazy" decoding="async">
-                <img class="folder__framed" src="./assets/img/hotspots/Thumb2-376.png" alt="The search page on a phone, with a Hotspots row of locality cards showing year-on-year growth" width="376" height="816" loading="lazy" decoding="async">
+                <span class="folder__chip folder__solo-a" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.79,51.48a221.25,221.25,0,0,0-41.67-34.34,8,8,0,0,0-8.24,0A221.25,221.25,0,0,0,82.21,51.48C54.59,80.48,40,112.47,40,144a88,88,0,0,0,176,0C216,112.47,201.41,80.48,173.79,51.48ZM96,184c0-27.67,22.53-47.28,32-54.3,9.48,7,32,26.63,32,54.3a32,32,0,0,1-64,0Z"/></svg>Hotspots</span>
+                <span class="folder__chip folder__solo-b" aria-hidden="true"><b>New Gurgaon</b><em><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M215.39,163.06A8,8,0,0,1,208,168H48a8,8,0,0,1-5.66-13.66l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,215.39,163.06Z"/></svg>26.7% YoY</em></span>
               </div>
             </div>
             <div class="folder__body">
@@ -179,6 +185,37 @@
               </div>
             </div>
           </a>
+          <!-- Compare case study -->
+          <a class="folder folder--copper reveal" href="./case-studies/compare.html" aria-label="Compare case study">
+            <div class="folder__media">
+              <!-- Two screens squaring up to each other -->
+              <div class="folder__scene folder__vs">
+                <div class="folder__phone"><img src="./assets/img/compare/screens/cmp-verdict.png" alt="Compare page on a phone, with an overall verdict and value scores for two projects" width="720" height="1600" loading="lazy" decoding="async"></div>
+                <span class="folder__vs-badge" aria-hidden="true">vs</span>
+                <div class="folder__phone"><img src="./assets/img/compare/screens/cmp-budget.png" alt="Budget impact on the compare page, showing what each project costs this buyer" width="720" height="1600" loading="lazy" decoding="async"></div>
+              </div>
+            </div>
+            <div class="folder__body">
+              <span class="folder__tab" aria-hidden="true"></span>
+              <svg class="folder__curve" viewBox="0 0 40 24" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 0 C 20 0, 20 24, 40 24 L 0 24 Z" fill="currentColor"/>
+              </svg>
+              <div class="folder__head">
+                <b>Compare</b>
+                <span>PROPTECH | GROWTH | CASE STUDY</span>
+              </div>
+              <div class="folder__more">
+                <div>
+                  <h3 class="folder__title">Turned project comparison from a table of differences into a verdict for each buyer.</h3>
+                </div>
+              </div>
+              <div class="folder__foot">
+                <div class="folder__stat folder__stat--end">
+                  <b>Ready for engineering</b>
+                </div>
+              </div>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -191,9 +228,8 @@
           <p>Open to conversations about product design, design systems and proptech.</p>
         </div>
         <div class="ctas">
-          <a class="btn" href="#work">See work</a>
-          <!-- TODO: add contact link (email / LinkedIn) -->
-          <a class="btn btn--solid" href="#">Get in touch</a>
+          <a class="btn" href="https://www.linkedin.com/in/aakriti-jain-designer" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24ZM96,176a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0ZM88,96a12,12,0,1,1,12-12A12,12,0,0,1,88,96Zm96,80a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140Z"/></svg>LinkedIn</a>
+          <a class="btn btn--solid" href="mailto:aakritijain.official@gmail.com"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z"/></svg>Email me</a>
         </div>
       </div>
     </section>

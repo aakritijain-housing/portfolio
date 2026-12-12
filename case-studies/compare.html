@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare — Aakriti Jain</title>
+  <meta name="description" content="A compare page for new projects on Housing.com that answers ‘which one is better for me, and why’, with ways in from Home, saved homes, project pages and developer pages.">
+  <link rel="preload" href="../assets/fonts/GoogleSansFlex.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261212t">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="../assets/js/main.js?v=20261212t" defer></script>
+</head>
+<body id="top">
+
+  <nav class="nav" aria-label="Primary">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#work" aria-current="page">Work</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+    <header class="hero hero--case hero--wide-visual">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <a class="back label" href="../index.html#work"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg> Back to work</a>
+          <div><span class="tag">Proptech · Growth</span></div>
+          <h1 class="hero__title">Compare<span class="muted">: a verdict, not a spec sheet</span></h1>
+          <p class="hero__intro">Turned project comparison from a table of differences into an answer: which project is better for this buyer, and why.</p>
+          <p class="hero__status label">Ready for engineering</p>
+          <dl class="meta hero__meta">
+            <div>
+              <dt class="label">Role</dt>
+              <dd>Principal Product Designer</dd>
+            </div>
+            <div>
+              <dt class="label">Platform</dt>
+              <dd>Web (Desktop + Mobile), Android</dd>
+            </div>
+            <div>
+              <dt class="label">Company</dt>
+              <dd>Housing.com</dd>
+            </div>
+          </dl>
+        </div>
+        <!-- Hero: the compare page on a laptop (scrolling), a phone overlapping it -->
+        <div class="hero__visual hero-combo">
+          <div class="hero-combo__laptop">
+            <div class="hero-combo__desk"><img class="hero-combo__scroll" src="../assets/img/compare/hero-laptop-full.jpg" alt="Compare page on desktop, scrolling slowly from the two projects side by side through the overall verdict, value score, budget impact, price trends and trade-off summary" width="1512" height="2745" decoding="async"></div>
+          </div>
+          <div class="hero-combo__phone">
+            <div class="hero-combo__screen">
+              <img class="hero-combo__img" src="../assets/img/compare/screens/cmp-verdict.png" alt="Compare page on a phone: the two projects up top, then an overall verdict in three plain sentences and value scores of 7.0 and 8.2" width="720" height="1600" decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTEXT -->
+    <section class="section section--context">
+      <div class="container">
+        <div class="context__label reveal"><span class="tag">Context</span></div>
+        <blockquote class="context reveal">
+          <p><strong>Buyers compare anyway. They just leave to do it.</strong></p>
+          <p>People buying a new project visit several over many sessions before they enquire. Comparison tools across the industry line up price, area, amenities and possession, and stop there. So buyers build the answer themselves, across tabs, portals and spreadsheets.</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 30-SECOND VERSION -->
+    <section class="section">
+      <div class="container">
+        <div class="head reveal">
+          <svg class="head__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg>
+          <h2 class="head__accent">The 30-second version</h2>
+        </div>
+        <ol class="star">
+          <li class="reveal">
+            <a class="star__link" href="#problem">
+              <span class="label">S · Situation</span>
+              <b>Comparing meant leaving</b>
+              <p>Buyers compared projects across tabs, not on Housing.com.</p>
+              <svg class="icon star__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+            </a>
+          </li>
+          <li class="reveal">
+            <a class="star__link" href="#solution">
+              <span class="label">T · Task</span>
+              <b>Answer ‘which is better for me’</b>
+              <p>Not just ‘how are these different’, at the point of decision.</p>
+              <svg class="icon star__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+            </a>
+          </li>
+          <li class="reveal">
+            <a class="star__link" href="#process">
+              <span class="label">A · Action</span>
+              <b>A verdict page, four entry points</b>
+              <p>One compare page, accessible from Home, saved homes, projects and developers.</p>
+              <svg class="icon star__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+            </a>
+          </li>
+          <li class="reveal is-result">
+            <a class="star__link" href="#result">
+              <span class="label">R · Result</span>
+              <b>Ready for engineering</b>
+              <p>Measured by compare taps, page visits and resulting leads.</p>
+              <svg class="icon star__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 01 PROBLEM -->
+    <div class="chapter" id="problem">
+      <div class="container reveal">
+        <span class="chapter__num">01</span>
+        <span class="tag">Problem</span>
+        <h2>From ‘how are these different’ to ‘which is better for me’.</h2>
+        <p>A table answers the first question. Buyers were asking the second, and had to answer it themselves.</p>
+        <ul class="chapter__qs">
+          <li>
+            <b>Which is better value?</b>
+            <span>For my budget, counting EMI, stamp duty and registration.</span>
+          </li>
+          <li>
+            <b>Which will grow more?</b>
+            <span>Price trends, rental demand and what’s being built nearby.</span>
+          </li>
+          <li>
+            <b>What am I giving up?</b>
+            <span>More space here, earlier possession there.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="head reveal">
+          <span class="tag tag--neutral">Problem space</span>
+          <h2>Why the old compare held it back</h2>
+        </div>
+        <div class="probs-split probs-split--two probs-split--three">
+          <figure class="shot reveal">
+            <figcaption class="label state state--before">Old compare page</figcaption>
+            <img src="../assets/img/compare/iterations/cmp-legacy-annotated.png" alt="The old compare page on mobile, annotated: 1, the two prices, ₹2 Cr and ₹3.5 Cr, with nothing to weigh them; 2, the Property Details rows for size, kitchen, materials and bedrooms" width="510" height="800" loading="lazy" decoding="async">
+          </figure>
+          <div class="probs probs--stack">
+            <div class="prob prob--split reveal">
+              <div class="prob__head">
+                <span class="prob__no">01</span>
+                <b>No sense of value</b>
+              </div>
+              <p>₹2 Cr against ₹3.5 Cr, with no price per sq.ft., EMI or total cost to say which is better value.</p>
+            </div>
+            <div class="prob prob--split reveal">
+              <div class="prob__head">
+                <span class="prob__no">02</span>
+                <b>Specs, not outcomes</b>
+              </div>
+              <p>Every attribute sat in rows, from kitchen to materials. Buyers were left to work out what the differences meant.</p>
+            </div>
+            <div class="prob prob--split reveal">
+              <div class="prob__head">
+                <span class="prob__no">03</span>
+                <b>Hard to find, and siloed</b>
+              </div>
+              <p>Nothing prompted buyers to compare while they browsed, and resale buyers rarely saw new projects.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 THE SOLUTION -->
+    <div class="chapter" id="solution">
+      <div class="container reveal">
+        <span class="chapter__num">02</span>
+        <span class="tag">The solution</span>
+        <h2>A verdict, offered in context</h2>
+        <p>A compare page that says which project is better for this buyer, with hooks where they browse and again when they return.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="story">
+          <div class="story__head reveal">
+            <span class="story__no">01</span>
+            <h3>A verdict first, then the why</h3>
+          </div>
+          <p class="story__lede reveal">Read top to bottom, or jump by tab. Five sections, each opening with one line in words.</p>
+            <div class="morph" data-morph>
+              <div class="morph__stage">
+              <div class="prob surface surface--wide reveal">
+              <div class="surface__intro">
+                <span class="pill">Compare page</span>
+                <b>Verdict, value, budget, future</b>
+                <p>Each section answers one buyer question:</p>
+              </div>
+              <div class="surface__shots surface__shots--three">
+                <figure>
+                  <div class="callouts"><img class="shot__framed" src="../assets/img/compare/screens/cmp-verdict.png" alt="Compare (2/3): Sobha City and Prestige Falcon side by side, an overall verdict in three sentences, tabs for Value score, Budget, Price trends and Summary, and value scores of 7.0 and 8.2 with a ‘Better’ tag" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 94; --y: 39.3%" aria-hidden="true"><span class="callout__no">1</span></span><span class="callout" style="--x: 90; --y: 83%" aria-hidden="true"><span class="callout__no">2</span></span></div>
+                  <figcaption>
+                    <b class="surface__title">Verdict and value</b>
+                    <ol class="surface__cues surface__cues--numbered" start="1">
+                      <li><b>The verdict up top.</b> Three sentences on where each project comes out ahead.</li>
+                      <li><b>One score each.</b> A value score out of 10, with the higher one tagged ‘Better’.</li>
+                    </ol>
+                  </figcaption>
+                </figure>
+                <figure>
+                  <div class="callouts"><img class="shot__framed" src="../assets/img/compare/screens/cmp-budget.png" alt="Budget tab: ‘You save ₹12 lakh over loan tenure’, then total cost, booking amount and EMI side by side, with a green dot on the lower figure" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 78; --y: 51.3%" aria-hidden="true"><span class="callout__no">3</span></span><span class="callout" style="--x: 96; --y: 69.1%" aria-hidden="true"><span class="callout__no">4</span></span></div>
+                  <figcaption>
+                    <b class="surface__title">Budget impact</b>
+                    <ol class="surface__cues surface__cues--numbered" start="3">
+                      <li><b>The saving, in rupees.</b> Over the whole loan, not per sq.ft.</li>
+                      <li><b>A dot for the better figure.</b> Easier to scan than colouring whole rows.</li>
+                    </ol>
+                  </figcaption>
+                </figure>
+                <figure>
+                  <div class="callouts"><img class="shot__framed" src="../assets/img/compare/screens/cmp-trends.png" alt="Price trends: ‘Sec 63 appreciating faster, up 3.2% over 3 years’, a line chart of both projects with a dashed projection to 2029 and rental yield; then a trade-off summary: if possession matters most choose Sobha City, if value per sq ft matters most choose Prestige Falcon" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 93; --y: 17%" aria-hidden="true"><span class="callout__no">5</span></span><span class="callout" style="--x: 93; --y: 82%" aria-hidden="true"><span class="callout__no">6</span></span></div>
+                  <figcaption>
+                    <b class="surface__title">Future and trade-offs</b>
+                    <ol class="surface__cues surface__cues--numbered" start="5">
+                      <li><b>A trend, then the chart.</b> Which area is growing faster, then both lines to date and projected.</li>
+                      <li><b>Trade-offs instead of a table.</b> ‘If possession matters most, choose…’</li>
+                    </ol>
+                  </figcaption>
+                </figure>
+              </div>
+              <figure class="desk morph__desk">
+                <figcaption><span class="pill">Desktop</span><p>The same order on a wider page. Desktop compares up to four projects; mobile stops at three to fit the width.</p></figcaption>
+                <img class="shot__framed" src="../assets/img/compare/screens/desk-compare-3of4.png" alt="Desktop compare page with three of four slots filled: three projects side by side, an Add button for a fourth, then the overall verdict and the tabbed sections" width="1512" height="1100" loading="lazy" decoding="async">
+              </figure>
+              </div>
+              </div>
+            </div>
+
+            <div class="prob surface surface--wide reveal">
+              <div class="surface__intro">
+                <b>Details on demand</b>
+                <p>The page stays short. Everything else opens in place:</p>
+              </div>
+              <div class="surface__shots surface__shots--three">
+                <figure>
+                  <div class="callouts"><img class="shot__framed" src="../assets/img/compare/screens/cmp-score-sheet.png" alt="Value score breakdown sheet: a composite rating across 7 factors, with both projects scored on price competitiveness, location quality, developer reputation, amenities, possession risk, connectivity and appreciation potential" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 92; --y: 23%" aria-hidden="true"><span class="callout__no">7</span></span></div>
+                  <figcaption>
+                    <b class="surface__title">Score breakdown</b>
+                    <ol class="surface__cues surface__cues--numbered" start="7">
+                      <li><b>Seven factors behind one score.</b> Weighted for buyers in this micro-market.</li>
+                    </ol>
+                  </figcaption>
+                </figure>
+                <figure>
+                  <div class="callouts"><img class="shot__framed" src="../assets/img/compare/screens/cmp-bhk.png" alt="Configuration dropdown open under Sobha City: 2 BHK, 2.5 BHK, 3 BHK and 4 BHK options with their areas" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 49; --y: 64%" aria-hidden="true"><span class="callout__no">8</span></span></div>
+                  <figcaption>
+                    <b class="surface__title">Pick the unit</b>
+                    <ol class="surface__cues surface__cues--numbered" start="8">
+                      <li><b>Per project.</b> A 2 BHK here against a 3 BHK there, which no competitor allowed.</li>
+                    </ol>
+                  </figcaption>
+                </figure>
+                <figure>
+                  <div class="callouts"><img class="shot__framed" src="../assets/img/compare/screens/cmp-add.png" alt="Add to compare (1/3) search: saved projects, recently viewed projects, trending projects and hotspots with yearly growth" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 46; --y: 23.3%" aria-hidden="true"><span class="callout__no">9</span></span></div>
+                  <figcaption>
+                    <b class="surface__title">Add a project</b>
+                    <ol class="surface__cues surface__cues--numbered" start="9">
+                      <li><b>Suggestions before search.</b> Saved first, then recently viewed, trending and hotspots.</li>
+                    </ol>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+        </div>
+
+        <hr class="divider divider--gap">
+
+        <div class="story">
+          <div class="story__head reveal">
+            <span class="story__no">02</span>
+            <h3>Entry points: compare while browsing</h3>
+          </div>
+          <p class="story__lede reveal">Hooks sit where a buyer shows interest in another project, so comparing is offered in context, not hidden in a menu.</p>
+          <div class="surfaces">
+            <div class="prob surface surface--home reveal">
+              <div class="surface__intro">
+                <span class="pill">Project page</span>
+                <b>This project is already one side</b>
+                <p>Nearby projects, ready to compare:</p>
+                <ol class="surface__cues surface__cues--numbered">
+                  <li><b>A check on each card.</b> ‘Compare with similar properties’ shows nearby projects with a Compare checkbox.</li>
+                  <li><b>Straight to the result.</b> ‘View full comparison’ counts what’s picked, up to three.</li>
+                  <li><b>The same tray on See all.</b> Checking projects in the full list fills a tray at the bottom.</li>
+                </ol>
+              </div>
+              <div class="surface__shots">
+                <figure>
+                  <div class="callouts"><img class="shot__framed" src="../assets/img/compare/screens/ep-pdp.png" alt="Project page section ‘Compare with similar properties’: a Sobha City card with a ticked Compare checkbox and a ‘View full comparison (3/3)’ link" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 67; --y: 75.2%" aria-hidden="true"><span class="callout__no">1</span></span><span class="callout" style="--x: 76; --y: 81.8%" aria-hidden="true"><span class="callout__no">2</span></span></div>
+                </figure>
+                <figure>
+                  <div class="callouts"><img class="shot__framed" src="../assets/img/compare/screens/ep-seeall.png" alt="See all list from the project page with Add to compare checkboxes and a tray: ‘Compare projects (2/3)’, two projects, an Add 1 more slot and a Compare button" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 93; --y: 33.6%" aria-hidden="true"><span class="callout__no">3</span></span></div>
+                </figure>
+              </div>
+            </div>
+
+            <div class="prob surface surface--home reveal">
+              <div class="surface__intro">
+                <span class="pill">Search · Developer page</span>
+                <b>Compare the moment a second one appears</b>
+                <p>Two more hooks in the browsing flow:</p>
+                <ol class="surface__cues surface__cues--numbered">
+                  <li><b>On the second save.</b> A snackbar names the project it pairs with, and when it was saved.</li>
+                  <li><b>A tray, not a new page.</b> On a developer’s project list, picks collect at the bottom, with a slot for a third.</li>
+                </ol>
+              </div>
+              <div class="surface__shots">
+                <figure>
+                  <div class="callouts"><img class="shot__framed" src="../assets/img/compare/screens/ep-save.png" alt="Search results with a snackbar after saving: ‘Shortlisted and ready to compare with Sobha City, saved yesterday’ and a Compare link" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 89; --y: 88.5%" aria-hidden="true"><span class="callout__no">1</span></span></div>
+                  <figcaption>
+                    <b>Search results</b>
+                    <span>Shortlisted and ready to compare.</span>
+                  </figcaption>
+                </figure>
+                <figure>
+                  <div class="callouts"><img class="shot__framed" src="../assets/img/compare/screens/ep-dev.png" alt="Runwal Realty developer page on mobile: a project card for Runwal Runway, and a tray at the bottom reading ‘Compare projects (2/3)’ with a ‘Compare 2 projects’ button" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 88; --y: 82.5%" aria-hidden="true"><span class="callout__no">2</span></span></div>
+                  <figcaption>
+                    <b>Developer page</b>
+                    <span>One builder’s projects, side by side.</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="divider divider--gap">
+
+        <div class="story">
+          <div class="story__head reveal">
+            <span class="story__no">03</span>
+            <h3>Re-entry points: compare when they return</h3>
+          </div>
+          <p class="story__lede reveal">Buyers come back over many sessions, through what they viewed and saved. The comparison waits for them there.</p>
+          <div class="surfaces">
+            <div class="prob surface surface--wide reveal">
+              <div class="surface__intro">
+                <span class="pill">Home · Saved homes</span>
+                <b>Their history is already the comparison</b>
+                <p>No picking from scratch:</p>
+              </div>
+              <div class="surface__shots surface__shots--three">
+                <figure>
+                  <div class="callouts"><img class="shot__framed" src="../assets/img/compare/screens/ep-home.png" alt="Housing.com home on mobile: under recent searches, a Last viewed row of three projects with a ‘Compare these 3’ link" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 93; --y: 71.3%" aria-hidden="true"><span class="callout__no">1</span></span></div>
+                  <figcaption>
+                    <b class="surface__title">Back on Home</b>
+                    <ol class="surface__cues surface__cues--numbered" start="1">
+                      <li><b>‘Compare these 3’.</b> A text link on the Last viewed row, not another banner.</li>
+                    </ol>
+                  </figcaption>
+                </figure>
+                <figure>
+                  <div class="callouts"><img class="shot__framed" src="../assets/img/compare/screens/ep-saved-nudge.png" alt="Saved properties with a card on top: ‘Can’t decide? Compare last 3 saved projects.’ and a Compare button" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 80; --y: 35.8%" aria-hidden="true"><span class="callout__no">2</span></span></div>
+                  <figcaption>
+                    <b class="surface__title">In saved homes</b>
+                    <ol class="surface__cues surface__cues--numbered" start="2">
+                      <li><b>Pre-selected.</b> ‘Can’t decide?’ compares the last three saved, with no picking.</li>
+                    </ol>
+                  </figcaption>
+                </figure>
+                <figure>
+                  <div class="callouts"><img class="shot__framed" src="../assets/img/compare/screens/ep-saved-select.png" alt="Saved properties in select mode: ‘Compare up to 3’, an Add to compare checkbox on each card, and a tray at the bottom with two projects and an empty slot" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 91; --y: 53.2%" aria-hidden="true"><span class="callout__no">3</span></span></div>
+                  <figcaption>
+                    <b class="surface__title">Or pick your own</b>
+                    <ol class="surface__cues surface__cues--numbered" start="3">
+                      <li><b>A tray that fills up.</b> Check up to three. The tray keeps an empty slot for the next one.</li>
+                    </ol>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 03 WHAT I DID -->
+    <div class="chapter" id="process">
+      <div class="container reveal">
+        <span class="chapter__num">03</span>
+        <span class="tag">What I did</span>
+        <h2>Research first, then a verdict</h2>
+        <p>Three audits before any screen: how products compare, where comparing starts, and how buyers come back to it.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="story">
+          <div class="story__head reveal">
+            <span class="story__no">01</span>
+            <h3>Three audits, one gap</h3>
+          </div>
+          <p class="story__lede reveal">22 compare flows, 12 entry points and 20 return journeys, across property, car, phone and retail.</p>
+          <div class="rules">
+            <div class="prob rule reveal">
+              <span class="prob__no">Propsoch</span>
+              <b>One-line verdicts</b>
+              <p>A scorecard, and who should and shouldn’t buy. One-liners give buyers confidence.</p>
+            </div>
+            <div class="prob rule reveal">
+              <span class="prob__no">Squareyards</span>
+              <b>Key takeaways</b>
+              <p>Best on price, possession and lifestyle, summed up before the table.</p>
+            </div>
+            <div class="prob rule reveal">
+              <span class="prob__no">CarDekho</span>
+              <b>Highlight differences</b>
+              <p>Better than hiding similarities. Its rich sticky header takes too much space.</p>
+            </div>
+            <div class="prob rule reveal">
+              <span class="prob__no">Cars24 · Nanoreview</span>
+              <b>Show, don’t list</b>
+              <p>Charts for area, ratings and trends are quicker to read than rows of numbers.</p>
+            </div>
+          </div>
+          <div class="takeaway reveal">
+            <span class="label">The gaps</span>
+            <p class="takeaway__lead">In real estate, buyers come back to a comparison <mark>through their shortlist</mark>, not a saved comparison.</p>
+            <p>None of the 20 had a personal ‘Recently compared’ view. None offered a compare on the second save, let buyers pick the unit first, or opened a comparison from an alert.</p>
+          </div>
+        </div>
+
+        <hr class="divider divider--gap">
+
+        <div class="story">
+          <div class="story__head reveal">
+            <span class="story__no">02</span>
+            <h3>Four rules for the compare page</h3>
+          </div>
+          <p class="story__lede reveal">Set from the research, before any screen.</p>
+
+          <div class="rules">
+            <div class="prob rule reveal">
+              <span class="prob__no">01</span>
+              <b>Verdict first</b>
+              <p>Say who wins on what in plain sentences, then show the numbers behind it.</p>
+            </div>
+            <div class="prob rule reveal">
+              <span class="prob__no">02</span>
+              <b>Value, not specs</b>
+              <p>Budget impact, future value and a value score, not area against area.</p>
+            </div>
+            <div class="prob rule reveal">
+              <span class="prob__no">03</span>
+              <b>Trade-offs in words</b>
+              <p>‘If possession matters most, choose this one’ beats a table of rows.</p>
+            </div>
+            <div class="prob rule reveal">
+              <span class="prob__no">04</span>
+              <b>Compare where you decide</b>
+              <p>Offer it at the moment a buyer has two in mind, not in a menu.</p>
+            </div>
+          </div>
+        </div>
+
+        <hr class="divider divider--gap">
+
+        <div class="story">
+          <div class="story__head reveal">
+            <span class="story__no">03</span>
+            <h3>From the old table to a verdict</h3>
+          </div>
+          <p class="story__lede reveal">Five versions, from the old table to final. Each one dropped something the last one tried.</p>
+            <div class="reel reveal" data-reel data-nozoom>
+              <div class="reel__view">
+                <ol class="reel__track">
+                  <li class="reel__slide is-active" data-arrow="200"><span class="reel__label">Before</span><div class="reel__phone"><img src="../assets/img/compare/iterations/cmp-legacy.png" alt="The old compare page: a long table of property details, kitchen, bedrooms, amenities and more, row by row" loading="lazy" decoding="async"></div></li>
+                  <li class="reel__slide" data-arrow="300"><span class="reel__label">Iteration A</span><div class="reel__phone"><img src="../assets/img/compare/iterations/cmp-iter-a.png" alt="Wireframe ‘For you’: Sobha City fits 2 of 5 priorities at 40%, Prestige Falcon 4 of 5 at 80%, then a table of priorities" loading="lazy" decoding="async"></div></li>
+                  <li class="reel__slide" data-arrow="250"><span class="reel__label">Iteration B</span><div class="reel__phone"><img src="../assets/img/compare/iterations/cmp-iter-b.png" alt="Wireframe ‘For you’ leading with ‘Prestige Falcon is the closer fit’, then why it fits and what to watch" loading="lazy" decoding="async"></div></li>
+                  <li class="reel__slide" data-arrow="380"><span class="reel__label">Wireframe</span><div class="reel__phone"><img src="../assets/img/compare/iterations/cmp-wire.png" alt="Consolidated wireframe: projects side by side, an overall verdict, then tabs for value score, budget, price value and amenities" loading="lazy" decoding="async"></div></li>
+                  <li class="reel__slide" data-arrow="380"><span class="reel__label">Final</span><div class="reel__phone"><img src="../assets/img/compare/screens/cmp-verdict.png" alt="Final compare page with the overall verdict and value scores" loading="lazy" decoding="async"></div></li>
+                </ol>
+              </div>
+              <div class="reel__notes">
+                <article class="iter__note is-active" data-label="Before">
+                  <span class="iter__tag iter__tag--concept">Before</span>
+                  <h4>A long spec table</h4>
+                  <p><span class="label">What stood out</span>Every attribute in rows, from kitchen to amenities, with no view on which was better.</p>
+                  <p class="iter__call"><span class="label">Decision</span>Replace the table with an answer, then the reasons.</p>
+                </article>
+                <article class="iter__note" data-label="Iteration A">
+                  <span class="iter__tag iter__tag--explored">Explored</span>
+                  <h4>A match score</h4>
+                  <p><span class="label">What stood out</span>A percentage fit against the buyer’s priorities, then a table per priority.</p>
+                  <p class="iter__call"><span class="label">Decision</span>A percentage needed the table to make sense. Words came first next.</p>
+                </article>
+                <article class="iter__note" data-label="Iteration B">
+                  <span class="iter__tag iter__tag--explored">Explored</span>
+                  <h4>Verdict first</h4>
+                  <p><span class="label">What stood out</span>‘Prestige Falcon is the closer fit’, then why, and what to watch.</p>
+                  <p class="iter__call"><span class="label">Decision</span>Kept leading with a verdict, as plain sentences on both projects.</p>
+                </article>
+                <article class="iter__note" data-label="Wireframe">
+                  <span class="iter__tag iter__tag--explored">Explored</span>
+                  <h4>One page, in sections</h4>
+                  <p><span class="label">What stood out</span>Verdict, value score, budget, price and trade-offs, with tabs to jump between them.</p>
+                  <p class="iter__call"><span class="label">Decision</span>A side-by-side sticky header with a fixed left and right. A repeated ‘leads on 3 of 5’ line was cut.</p>
+                </article>
+                <article class="iter__note" data-label="Final">
+                  <span class="iter__tag iter__tag--final">Final</span>
+                  <h4>A verdict, then the why</h4>
+
+                  <p class="iter__call"><span class="label">Where it landed</span>Three verdict lines, a value score with its breakdown, budget, price trends and trade-offs, with the unit picked per project.</p>
+                </article>
+              </div>
+            </div>
+          <p class="story__lede reveal">The calls I made along the way:</p>
+          <div class="challenges">
+            <article class="challenge reveal">
+              <div class="challenge__top">
+                <span class="pill pill--dot">Challenge 01</span>
+                <h4>Point at the winner, or say it once</h4>
+                <p class="challenge__problem">Prototypes marked the better value in every row: green cells, then green checks, then a purple dot.</p>
+              </div>
+              <p class="challenge__answer">Every row still shouted. The judgement moved into one short verdict, and the table stayed neutral.</p>
+            </article>
+            <article class="challenge reveal">
+              <div class="challenge__top">
+                <span class="pill pill--dot">Challenge 02</span>
+                <h4>How many projects at once</h4>
+                <p class="challenge__problem">More columns sound useful, but sideways scrolling overwhelms on a phone.</p>
+              </div>
+              <p class="challenge__answer">Buyers seriously weigh two or three finalists, so mobile stops at three. Desktop has the width for four.</p>
+            </article>
+            <article class="challenge reveal">
+              <div class="challenge__top">
+                <span class="pill pill--dot">Challenge 03</span>
+                <h4>Which ways in come first</h4>
+                <p class="challenge__problem">16 ideas, from a prompt on the second save to ‘vs’ searches. Some only helped findability.</p>
+              </div>
+              <p class="challenge__answer">I ranked them by intent. Developer pages dropped a tier, since they limit a comparison to one builder’s projects.</p>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 04 THE RESULT -->
+    <div class="chapter" id="result">
+      <div class="container reveal">
+        <span class="chapter__num">04</span>
+        <span class="tag">The result</span>
+        <h2>Built to be measured</h2>
+        <p>The compare page and its entry points are ready for engineering.</p>
+        <p>Success is buyers who compare going on to explore and enquire about new projects.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="takeaway reveal">
+          <span class="label">North star</span>
+          <p class="takeaway__lead">New project leads from <mark>buyers who used compare</mark>.</p>
+          <p>It tracks the goal itself: a decision made on Housing.com, not in a spreadsheet. The rest show where it works.</p>
+        </div>
+        <div class="insights">
+          <div class="prob reveal">
+            <span class="prob__no">01</span>
+            <b>Started</b>
+            <p>Compare CTR, tagged with the entry point each tap came from.</p>
+          </div>
+          <div class="prob reveal">
+            <span class="prob__no">02</span>
+            <b>Reached</b>
+            <p>Visits to the compare page itself.</p>
+          </div>
+          <div class="prob reveal">
+            <span class="prob__no">03</span>
+            <b>Explored</b>
+            <p>Project page visits that start from a comparison.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFLECTION -->
+    <section class="section">
+      <div class="container">
+        <div class="head reveal">
+          <span class="tag tag--neutral">Reflection</span>
+          <h2>Say less, earn more trust</h2>
+          <p>What I’d carry into the next decision tool.</p>
+        </div>
+        <div class="insights insights--two">
+          <div class="prob reveal">
+            <span class="prob__no">01</span>
+            <b>A verdict is only as good as its data</b>
+            <p>Plain sentences carry weight, so every claim needs data behind it. Next time I’d confirm what the data can back before designing the score.</p>
+          </div>
+          <div class="prob reveal">
+            <span class="prob__no">02</span>
+            <b>The decision happens between visits</b>
+            <p>I started with the page and ended up designing the way back. Next time I’d map the return journey first.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT'S NEXT -->
+    <section class="section">
+      <div class="container">
+        <div class="next reveal">
+          <div class="next__intro">
+            <span class="next__tag">What’s next</span>
+            <h2>Wider, then smarter</h2>
+            <p>Planned for the next rounds.</p>
+          </div>
+          <ol class="next__list">
+            <li>
+              <span class="next__no">01</span>
+              <div>
+                <b>Resale against new</b>
+                <p>Show resale buyers how a brand-new project nearby compares on cost, amenities and future value.</p>
+              </div>
+            </li>
+            <li>
+              <span class="next__no">02</span>
+              <div>
+                <b>Pick up where they left off</b>
+                <p>Keep an unfinished comparison waiting, and flag when something in it changes, like a price.</p>
+              </div>
+            </li>
+            <li>
+              <span class="next__no">03</span>
+              <div>
+                <b>Decide together</b>
+                <p>A shareable comparison, so family can weigh in on the same verdict.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- UP NEXT -->
+    <section class="upnext">
+      <div class="container">
+        <span class="tag reveal">Up next</span>
+        <div class="upnext__folder">
+          <a class="folder folder--red reveal" href="./hotspots.html" aria-label="Hotspots case study">
+              <div class="folder__media">
+              <!-- One map, with the signals that make a hotspot floating off it -->
+              <div class="folder__scene folder__solo">
+                <img class="folder__framed" src="../assets/img/hotspots/Thumb1-376.png" alt="Hotspots in Gurgaon on a phone map, with the S. Peripheral Road hotspot outlined" width="376" height="816" loading="lazy" decoding="async">
+                <span class="folder__chip folder__solo-a" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.79,51.48a221.25,221.25,0,0,0-41.67-34.34,8,8,0,0,0-8.24,0A221.25,221.25,0,0,0,82.21,51.48C54.59,80.48,40,112.47,40,144a88,88,0,0,0,176,0C216,112.47,201.41,80.48,173.79,51.48ZM96,184c0-27.67,22.53-47.28,32-54.3,9.48,7,32,26.63,32,54.3a32,32,0,0,1-64,0Z"/></svg>Hotspots</span>
+                <span class="folder__chip folder__solo-b" aria-hidden="true"><b>New Gurgaon</b><em><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M215.39,163.06A8,8,0,0,1,208,168H48a8,8,0,0,1-5.66-13.66l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,215.39,163.06Z"/></svg>26.7% YoY</em></span>
+              </div>
+            </div>
+              <div class="folder__body">
+                <span class="folder__tab" aria-hidden="true"></span>
+                <svg class="folder__curve" viewBox="0 0 40 24" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0 0 C 20 0, 20 24, 40 24 L 0 24 Z" fill="currentColor"/>
+                </svg>
+                <div class="folder__head">
+                  <b>Hotspots</b>
+                  <span>PROPTECH | GROWTH | CASE STUDY</span>
+                </div>
+                <div class="folder__more">
+                  <div>
+                    <h3 class="folder__title">Showed buyers the localities everyone is searching, with the data to back each one.</h3>
+                  </div>
+                </div>
+                <div class="folder__foot">
+                  <div class="folder__stat">
+                    <b>06</b>
+                    <span>weeks</span>
+                  </div>
+                  <div class="folder__stat folder__stat--end">
+                    <b>Partially developed</b>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+          <a class="folder folder--pistachio reveal" href="./cross-border-discovery.html" aria-label="Cross-border discovery case study">
+              <div class="folder__media">
+              <!-- India home to the Dubai home, one tap apart -->
+              <div class="folder__scene folder__hop">
+                <div class="folder__phone folder__hop-from"><img src="../assets/img/Intnl-Inventory/S1.png" alt="India home page on mobile with the ‘Invest beyond India’ card" width="360" height="800" loading="lazy" decoding="async"></div>
+                <svg class="folder__hop-arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M33 34 C 40 14, 50 12, 57 16" vector-effect="non-scaling-stroke"/></svg>
+                <span class="folder__chip folder__hop-tap" aria-hidden="true">1 tap</span>
+                <div class="folder__phone folder__hop-to"><img src="../assets/img/Intnl-Inventory/S6-720.png" alt="The Dubai home page it opens" width="720" height="1740" loading="lazy" decoding="async"></div>
+              </div>
+            </div>
+              <div class="folder__body">
+                <span class="folder__tab" aria-hidden="true"></span>
+                <svg class="folder__curve" viewBox="0 0 40 24" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0 0 C 20 0, 20 24, 40 24 L 0 24 Z" fill="currentColor"/>
+                </svg>
+                <div class="folder__head">
+                  <b>Cross-border discovery</b>
+                  <span>PROPTECH | GROWTH | CASE STUDY</span>
+                </div>
+                <div class="folder__more">
+                  <div>
+                    <h3 class="folder__title">Surfaced Dubai and Abu Dhabi homes inside the India rent and buy journey, without a storefront.</h3>
+                  </div>
+                </div>
+                <div class="folder__foot">
+                  <div class="folder__stat">
+                    <b>01</b>
+                    <span>week</span>
+                  </div>
+                  <div class="folder__stat folder__stat--end">
+                    <b>In development</b>
+                  </div>
+                </div>
+              </div>
+            </a>
+        </div>
+        <div class="ctas">
+          <a class="btn" href="../index.html#work">All work</a>
+          <a class="btn btn--solid" href="../index.html#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner label">
+      <span>© 2026 Aakriti Jain</span>
+      <a href="#top">Back to top <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,165.66a8,8,0,0,1-11.32,0L128,91.31,53.66,165.66a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,213.66,165.66Z"/></svg></a>
+    </div>
+  </footer>
+
+</body>
+</html>

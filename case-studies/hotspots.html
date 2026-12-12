@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261207b">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261212t">
   <script>document.documentElement.classList.add('js')</script>
-  <script src="../assets/js/main.js?v=20261207b" defer></script>
+  <script src="../assets/js/main.js?v=20261212t" defer></script>
 </head>
 <body id="top">
 
@@ -24,39 +24,26 @@
   <main>
 
     <!-- HERO -->
-    <header class="hero hero--case hero--wide-visual">
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <a class="back label" href="../index.html#work"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg> Back to work</a>
-          <div><span class="tag">Proptech · Growth</span></div>
+    <header class="hero hero--case hero--glow">
+      <div class="hglow" aria-hidden="true"><div class="hglow__cols"><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="container hglow__body">
+        <a class="hglow__back" href="../index.html#work"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg>Work</a>
+        <div class="hglow__copy">
+          <span class="tag">Proptech · Growth</span>
           <h1 class="hero__title">Hotspots<span class="muted">: showing buyers where to look</span></h1>
-          <p class="hero__intro">Turned a signal hidden in one search tab into a discovery layer across the buy journey, with the data to back every area it suggests.</p>
-          <div class="stats">
-            <div class="stat">
-              <b>5</b>
-              <small>Touchpoints: Home, search, city, locality and hotspot results</small>
-            </div>
-            <div class="stat">
-              <b>4</b>
-              <small>Platforms: Mweb, Dweb, Android and iOS</small>
-            </div>
-          </div>
-          <p class="hero__status label">Partially developed</p>
-          <dl class="meta hero__meta">
-            <div>
-              <dt class="label">Role</dt>
-              <dd>Principal Product Designer</dd>
-            </div>
-            <div>
-              <dt class="label">Platform</dt>
-              <dd>Web (Desktop + Mobile), Android, iOS</dd>
-            </div>
-            <div>
-              <dt class="label">Company</dt>
-              <dd>Housing.com</dd>
-            </div>
-          </dl>
+          <p class="hglow__sub">Turned a signal hidden in one search tab into a discovery layer across the buy journey, with the data to back every area it suggests.</p>
         </div>
+        <dl class="hglow__meta">
+          <div><dt>Role</dt><dd>Principal Product Designer</dd></div>
+          <div><dt>Company</dt><dd>Housing.com</dd></div>
+          <div><dt>Platforms</dt><dd>Mweb, Dweb, Android and iOS</dd></div>
+          <div><dt>Touchpoints</dt><dd>Home, search, city, locality and hotspot results</dd></div>
+          <div><dt>Status</dt><dd>Partially developed</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="hglow__band">
+      <div class="container">
         <!-- Hero: the home page with hotspots on a laptop, a phone overlapping it -->
         <div class="hero__visual hero-combo">
           <div class="hero-combo__laptop">
@@ -105,7 +92,7 @@
           </div>
         </div>
       </div>
-    </header>
+    </div>
 
     <!-- CONTEXT -->
     <section class="section section--context">
@@ -326,51 +313,65 @@
                 <h3 class="stop__title">Start with a shortlist, not a blank search.</h3>
               </div>
             </div>
-            <dl class="stop__brief">
+            <dl class="stop__brief stop__brief--strip">
               <div><dt class="label">The buyer</dt><dd>Has opened the app with a city in mind, but no area yet.</dd></div>
+              <span class="stop__brief-sep" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></span>
               <div><dt class="label">Hotspots’ job</dt><dd>Put a few promising areas in view before the first search.</dd></div>
             </dl>
           </div>
-          <div class="prob surface surface--home reveal">
-            <div class="surface__intro">
-              <b>A row under recent searches</b>
-              <p>Two things on the screen:</p>
-              <ol class="surface__cues surface__cues--numbered">
-                <li><b>Right under recent searches.</b> A ‘Hotspots nearby’ row for the city the buyer is searching in.</li>
-                <li><b>Supply, price and momentum.</b> Each card shows properties, price per sq.ft. and 3-year growth.</li>
-              </ol>
-            </div>
-            <div class="surface__shots">
-                <figure>
-                  <div class="callouts"><img class="shot__framed" src="../assets/img/hotspots/screens/home.png" alt="Housing.com app home: under recent searches, a ‘Hotspots nearby’ row with S. Peripheral Road, 36 properties, ₹30.2K per sq.ft. and up 26.7% in 3 years" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 41; --y: 55.1%" aria-hidden="true"><span class="callout__no">1</span></span><span class="callout" style="--x: 61; --y: 70.9%" aria-hidden="true"><span class="callout__no">2</span></span></div>
-                </figure>
+          <div class="spot reveal">
+            <p class="spot__kicker"><b>A row under recent searches</b> Two things on the screen</p>
+            <div class="spot__stage">
+              <div class="spot__phone">
+                <img class="shot__framed" src="../assets/img/hotspots/screens/home.png" alt="Housing.com app home: under recent searches, a ‘Hotspots nearby’ row with S. Peripheral Road, 36 properties, ₹30.2K per sq.ft. and up 26.7% in 3 years" width="720" height="1600" loading="lazy" decoding="async">
+                <span class="spot__pin spot__pin--l" style="--x: 3; --y: 55.1" aria-hidden="true"></span>
+                <span class="spot__pin spot__pin--r" style="--x: 61; --y: 69" aria-hidden="true"></span>
+              </div>
+              <div class="spot__note spot__note--l" style="--y: 55.1">
+                <span class="spot__no">1</span>
+                <div><b>Right under recent searches</b><p>A ‘Hotspots nearby’ row for the city the buyer is searching in.</p></div>
+              </div>
+              <div class="spot__note spot__note--r" style="--y: 69">
+                <span class="spot__no">2</span>
+                <div><b>Supply, price and momentum</b><p>Each card shows properties, price per sq.ft. and 3-year growth.</p></div>
+              </div>
             </div>
           </div>
           <div class="stop__label reveal"><span class="label">How it got here</span><span class="stop__sub">7 versions, from first concept to final</span></div>
-          <div class="iter reveal" data-iter>
-            <div class="iter__stage">
-              <div class="iter__phone iter__phone--compose" data-nozoom style="aspect-ratio: 360 / 800">
-                <div class="hc">
-                  <img class="hc__top" src="../assets/img/hotspots/screens/home-base-top.png" alt="" decoding="async">
-                  <div class="hc__slot">
-                  <img data-i="0" class="hc__band is-active" src="../assets/img/hotspots/iterations/home-band-concept.png" alt="Early concept of Home with a ‘Hotspots in Delhi’ row: New Gurgaon and Southern Peripheral Road with a reason and a price range" decoding="async">
-                  <img data-i="1" class="hc__band" src="../assets/img/hotspots/iterations/home-band-v1.png" alt="Home with an ‘Explore Hotspots’ row where each card has a small map tile" decoding="async">
-                  <img data-i="2" class="hc__band" src="../assets/img/hotspots/iterations/home-band-v2.png" alt="Home with ‘Unsure about where to buy?’ above hotspot cards that lead with yearly growth" decoding="async">
-                  <img data-i="3" class="hc__band" src="../assets/img/hotspots/iterations/home-band-v3.png" alt="Home with a large ‘Introducing Hotspots in Gurgaon’ headline" decoding="async">
-                  <img data-i="4" class="hc__band" src="../assets/img/hotspots/iterations/home-band-v5.png?v=2" alt="Home with an ‘Explore Hotspots’ header decorated with a fire icon and a skyline drawing" decoding="async">
-                  <img data-i="5" class="hc__band" src="../assets/img/hotspots/iterations/home-band-v6.png?v=2" alt="Home with a ‘Gurgaon’s rising neighbourhoods’ headline" decoding="async">
-                  <img data-i="6" class="hc__band" src="../assets/img/hotspots/iterations/home-band-final.png" alt="Final Home: ‘Hotspots nearby’ right under recent searches" decoding="async">
-                  </div>
-                  <div class="hc__rec" aria-hidden="true">
+          <div class="reel reveal" data-reel data-nozoom>
+            <div class="reel__view">
+              <ol class="reel__track">
+                <li class="reel__slide is-active"><span class="reel__label">Concept</span><div class="reel__phone reel__phone--compose"><div class="hc"><img class="hc__top" src="../assets/img/hotspots/screens/home-base-top.png" alt="" decoding="async"><img class="hc__band-fixed" src="../assets/img/hotspots/iterations/home-band-concept.png" alt="Early concept of Home with a ‘Hotspots in Delhi’ row: New Gurgaon and Southern Peripheral Road with a reason and a price range" decoding="async"><div class="hc__rec" aria-hidden="true">
                     <div class="hc__rec-head"><div><b>Recommendations for you</b><span class="hc__rec-sub">Personalised property suggestions in Delhi</span></div><em>See All</em></div>
                     <div class="hc__rec-row"><img src="../assets/img/hotspots/iterations/rec-1.png" alt="" decoding="async"><img src="../assets/img/hotspots/iterations/rec-2.png" alt="" decoding="async"></div>
-                  </div>
-                </div>
-                <img class="hc__nav" src="../assets/img/hotspots/screens/home-nav-pill.png" alt="" decoding="async">
-              </div>
+                  </div></div><img class="hc__nav" src="../assets/img/hotspots/screens/home-nav-pill.png" alt="" decoding="async"></div></li>
+                <li class="reel__slide"><span class="reel__label">V1</span><div class="reel__phone reel__phone--compose"><div class="hc"><img class="hc__top" src="../assets/img/hotspots/screens/home-base-top.png" alt="" decoding="async"><img class="hc__band-fixed" src="../assets/img/hotspots/iterations/home-band-v1.png" alt="Home with an ‘Explore Hotspots’ row where each card has a small map tile" decoding="async"><div class="hc__rec" aria-hidden="true">
+                    <div class="hc__rec-head"><div><b>Recommendations for you</b><span class="hc__rec-sub">Personalised property suggestions in Delhi</span></div><em>See All</em></div>
+                    <div class="hc__rec-row"><img src="../assets/img/hotspots/iterations/rec-1.png" alt="" decoding="async"><img src="../assets/img/hotspots/iterations/rec-2.png" alt="" decoding="async"></div>
+                  </div></div><img class="hc__nav" src="../assets/img/hotspots/screens/home-nav-pill.png" alt="" decoding="async"></div></li>
+                <li class="reel__slide"><span class="reel__label">V2</span><div class="reel__phone reel__phone--compose"><div class="hc"><img class="hc__top" src="../assets/img/hotspots/screens/home-base-top.png" alt="" decoding="async"><img class="hc__band-fixed" src="../assets/img/hotspots/iterations/home-band-v2.png" alt="Home with ‘Unsure about where to buy?’ above hotspot cards that lead with yearly growth" decoding="async"><div class="hc__rec" aria-hidden="true">
+                    <div class="hc__rec-head"><div><b>Recommendations for you</b><span class="hc__rec-sub">Personalised property suggestions in Delhi</span></div><em>See All</em></div>
+                    <div class="hc__rec-row"><img src="../assets/img/hotspots/iterations/rec-1.png" alt="" decoding="async"><img src="../assets/img/hotspots/iterations/rec-2.png" alt="" decoding="async"></div>
+                  </div></div><img class="hc__nav" src="../assets/img/hotspots/screens/home-nav-pill.png" alt="" decoding="async"></div></li>
+                <li class="reel__slide"><span class="reel__label">V3</span><div class="reel__phone reel__phone--compose"><div class="hc"><img class="hc__top" src="../assets/img/hotspots/screens/home-base-top.png" alt="" decoding="async"><img class="hc__band-fixed" src="../assets/img/hotspots/iterations/home-band-v3.png" alt="Home with a large ‘Introducing Hotspots in Gurgaon’ headline" decoding="async"><div class="hc__rec" aria-hidden="true">
+                    <div class="hc__rec-head"><div><b>Recommendations for you</b><span class="hc__rec-sub">Personalised property suggestions in Delhi</span></div><em>See All</em></div>
+                    <div class="hc__rec-row"><img src="../assets/img/hotspots/iterations/rec-1.png" alt="" decoding="async"><img src="../assets/img/hotspots/iterations/rec-2.png" alt="" decoding="async"></div>
+                  </div></div><img class="hc__nav" src="../assets/img/hotspots/screens/home-nav-pill.png" alt="" decoding="async"></div></li>
+                <li class="reel__slide"><span class="reel__label">V5</span><div class="reel__phone reel__phone--compose"><div class="hc"><img class="hc__top" src="../assets/img/hotspots/screens/home-base-top.png" alt="" decoding="async"><img class="hc__band-fixed" src="../assets/img/hotspots/iterations/home-band-v5.png?v=2" alt="Home with an ‘Explore Hotspots’ header decorated with a fire icon and a skyline drawing" decoding="async"><div class="hc__rec" aria-hidden="true">
+                    <div class="hc__rec-head"><div><b>Recommendations for you</b><span class="hc__rec-sub">Personalised property suggestions in Delhi</span></div><em>See All</em></div>
+                    <div class="hc__rec-row"><img src="../assets/img/hotspots/iterations/rec-1.png" alt="" decoding="async"><img src="../assets/img/hotspots/iterations/rec-2.png" alt="" decoding="async"></div>
+                  </div></div><img class="hc__nav" src="../assets/img/hotspots/screens/home-nav-pill.png" alt="" decoding="async"></div></li>
+                <li class="reel__slide"><span class="reel__label">V6</span><div class="reel__phone reel__phone--compose"><div class="hc"><img class="hc__top" src="../assets/img/hotspots/screens/home-base-top.png" alt="" decoding="async"><img class="hc__band-fixed" src="../assets/img/hotspots/iterations/home-band-v6.png?v=2" alt="Home with a ‘Gurgaon’s rising neighbourhoods’ headline" decoding="async"><div class="hc__rec" aria-hidden="true">
+                    <div class="hc__rec-head"><div><b>Recommendations for you</b><span class="hc__rec-sub">Personalised property suggestions in Delhi</span></div><em>See All</em></div>
+                    <div class="hc__rec-row"><img src="../assets/img/hotspots/iterations/rec-1.png" alt="" decoding="async"><img src="../assets/img/hotspots/iterations/rec-2.png" alt="" decoding="async"></div>
+                  </div></div><img class="hc__nav" src="../assets/img/hotspots/screens/home-nav-pill.png" alt="" decoding="async"></div></li>
+                <li class="reel__slide"><span class="reel__label">Final</span><div class="reel__phone reel__phone--compose"><div class="hc"><img class="hc__top" src="../assets/img/hotspots/screens/home-base-top.png" alt="" decoding="async"><img class="hc__band-fixed" src="../assets/img/hotspots/iterations/home-band-final.png" alt="Final Home: ‘Hotspots nearby’ right under recent searches" decoding="async"><div class="hc__rec" aria-hidden="true">
+                    <div class="hc__rec-head"><div><b>Recommendations for you</b><span class="hc__rec-sub">Personalised property suggestions in Delhi</span></div><em>See All</em></div>
+                    <div class="hc__rec-row"><img src="../assets/img/hotspots/iterations/rec-1.png" alt="" decoding="async"><img src="../assets/img/hotspots/iterations/rec-2.png" alt="" decoding="async"></div>
+                  </div></div><img class="hc__nav" src="../assets/img/hotspots/screens/home-nav-pill.png" alt="" decoding="async"></div></li>
+              </ol>
             </div>
-            <div class="iter__panel">
-              <div class="iter__rail" role="tablist" aria-label="Versions"></div>
+            <div class="reel__notes">
               <article class="iter__note is-active" data-label="Concept">
                 <span class="iter__tag iter__tag--concept">Concept</span>
                 <h4>A row of cards with a reason</h4>
@@ -413,11 +414,6 @@
                 
                 <p class="iter__call"><span class="label">Where it landed</span>‘Hotspots nearby’ moved up from below the recommendations to sit right under recent searches. Price first, growth second.</p>
               </article>
-              <div class="iter__nav">
-                <button class="iter__btn" type="button" data-step="-1" aria-label="Previous version"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></button>
-                <span class="iter__count" aria-live="polite"></span>
-                <button class="iter__btn" type="button" data-step="1" aria-label="Next version"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button>
-              </div>
             </div>
           </div>
         </div>
@@ -434,45 +430,43 @@
                 <h3 class="stop__title">A better idea, right before you type.</h3>
               </div>
             </div>
-            <dl class="stop__brief">
+            <dl class="stop__brief stop__brief--strip">
               <div><dt class="label">The buyer</dt><dd>Is about to type a locality they already know.</dd></div>
+              <span class="stop__brief-sep" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></span>
               <div><dt class="label">Hotspots’ job</dt><dd>Offer an area they might be missing, before and while they type.</dd></div>
             </dl>
           </div>
-          <div class="prob surface surface--home reveal">
-            <div class="surface__intro">
-              <b>Before and while typing</b>
-              <p>Two moments:</p>
-              <ol class="surface__cues surface__cues--numbered">
-                <li><b>Before typing.</b> A hotspots row after recent searches: a name, a reason in words and the yearly trend.</li>
-                <li><b>While typing.</b> Suggestions that are hotspots carry a ‘Hotspot’ tag, so the signal shows up mid-search.</li>
-              </ol>
-            </div>
-            <div class="surface__shots">
-                <figure>
-                  <div class="callouts"><img class="shot__framed" src="../assets/img/hotspots/screens/search.png" alt="Search page before typing: below recent searches, a Hotspots row with New Gurgaon, rapid growth, up 26.7% year on year" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 34; --y: 50%" aria-hidden="true"><span class="callout__no">1</span></span></div>
-                </figure>
-                <figure>
-                  <div class="callouts"><img class="shot__framed" src="../assets/img/hotspots/screens/search-typing.png" alt="Search suggestions while typing: one locality suggestion is tagged ‘Locality | Hotspot’" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 48; --y: 46.5%" aria-hidden="true"><span class="callout__no">2</span></span></div>
-                </figure>
+          <div class="board reveal">
+            <p class="spot__kicker"><b>Before and while typing</b> Two moments</p>
+            <div class="board__row">
+              <figure class="board__step">
+                <figcaption><span class="board__n">1</span><div><b>Before typing</b><p>A hotspots row after recent searches: a name, a reason in words and the yearly trend.</p></div></figcaption>
+                <div class="callouts"><img class="shot__framed" src="../assets/img/hotspots/screens/search.png" alt="Search page before typing: below recent searches, a Hotspots row with New Gurgaon, rapid growth, up 26.7% year on year" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 34; --y: 50%" aria-hidden="true"><span class="callout__no">1</span></span></div>
+              </figure>
+              <div class="board__link" aria-hidden="true">
+                <span class="board__query"><span class="board__typed">2 BHK in Indra</span></span>
+                <span class="board__line"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></span>
+              </div>
+              <figure class="board__step">
+                <figcaption><span class="board__n">2</span><div><b>While typing</b><p>Suggestions that are hotspots carry a ‘Hotspot’ tag, so the signal shows up mid-search.</p></div></figcaption>
+                <div class="callouts"><img class="shot__framed" src="../assets/img/hotspots/screens/search-typed.png" alt="Search with ‘2 BHK in Indra’ typed: one locality suggestion is tagged ‘Locality | Hotspot’" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 48; --y: 46.5%" aria-hidden="true"><span class="callout__no">2</span></span></div>
+              </figure>
             </div>
           </div>
           <div class="stop__label reveal"><span class="label">How it got here</span><span class="stop__sub">7 versions, from first concept to final</span></div>
-          <div class="iter reveal" data-iter>
-            <div class="iter__stage">
-              <div class="iter__phone" style="aspect-ratio: 1 / 2.2222">
-              <div class="iter__shot is-active" data-focus="120" data-arrow="360"><img src="../assets/img/hotspots/iterations/search-concept.png" alt="Early search concept with a ‘Trending Hotspots in Delhi’ grid" loading="lazy" decoding="async"></div>
-              <div class="iter__shot" data-focus="230" data-arrow="340"><img src="../assets/img/hotspots/iterations/search-v1.png" alt="Search with hotspot cards showing project count and 3-year growth only" loading="lazy" decoding="async"></div>
-              <div class="iter__shot" data-focus="230" data-arrow="340"><img src="../assets/img/hotspots/iterations/search-v2.png" alt="Search with hotspot cards on a faint map texture" loading="lazy" decoding="async"></div>
-              <div class="iter__shot" data-focus="230" data-arrow="340"><img src="../assets/img/hotspots/iterations/search-v3.png" alt="Search with hotspot cards showing project count and yearly growth" loading="lazy" decoding="async"></div>
-              <div class="iter__shot" data-focus="0" data-arrow="232"><img src="../assets/img/hotspots/iterations/typing-v1-800.png" alt="Search suggestions with ‘City | New Gurgaon (Hotspot)’" loading="lazy" decoding="async"></div>
-              <div class="iter__shot" data-focus="0" data-arrow="232"><img src="../assets/img/hotspots/iterations/typing-v2-800.png" alt="Search suggestions with a Hotspot chip" loading="lazy" decoding="async"></div>
-              <div class="iter__shot" data-focus="230" data-arrow="340"><img src="../assets/img/hotspots/screens/search.png" alt="Final search page with the Hotspots row" loading="lazy" decoding="async"></div>
-              </div>
-              <p class="iter__hint">Scroll inside the screen</p>
+          <div class="reel reveal" data-reel data-nozoom>
+            <div class="reel__view">
+              <ol class="reel__track">
+                <li class="reel__slide is-active" data-arrow="360"><span class="reel__label">Concept</span><div class="reel__phone"><img src="../assets/img/hotspots/iterations/search-concept.png" alt="Early search concept with a ‘Trending Hotspots in Delhi’ grid" loading="lazy" decoding="async"></div></li>
+                <li class="reel__slide" data-arrow="340"><span class="reel__label">V1</span><div class="reel__phone"><img src="../assets/img/hotspots/iterations/search-v1.png" alt="Search with hotspot cards showing project count and 3-year growth only" loading="lazy" decoding="async"></div></li>
+                <li class="reel__slide" data-arrow="340"><span class="reel__label">V2</span><div class="reel__phone"><img src="../assets/img/hotspots/iterations/search-v2.png" alt="Search with hotspot cards on a faint map texture" loading="lazy" decoding="async"></div></li>
+                <li class="reel__slide" data-arrow="340"><span class="reel__label">V3</span><div class="reel__phone"><img src="../assets/img/hotspots/iterations/search-v3.png" alt="Search with hotspot cards showing project count and yearly growth" loading="lazy" decoding="async"></div></li>
+                <li class="reel__slide" data-arrow="232"><span class="reel__label">Typing 1</span><div class="reel__phone"><img src="../assets/img/hotspots/iterations/typing-v1-800.png" alt="Search suggestions with ‘City | New Gurgaon (Hotspot)’" loading="lazy" decoding="async"></div></li>
+                <li class="reel__slide" data-arrow="232"><span class="reel__label">Typing 2</span><div class="reel__phone"><img src="../assets/img/hotspots/iterations/typing-v2-800.png" alt="Search suggestions with a Hotspot chip" loading="lazy" decoding="async"></div></li>
+                <li class="reel__slide" data-arrow="340"><span class="reel__label">Final</span><div class="reel__phone"><img src="../assets/img/hotspots/screens/search.png" alt="Final search page with the Hotspots row" loading="lazy" decoding="async"></div></li>
+              </ol>
             </div>
-            <div class="iter__panel">
-              <div class="iter__rail" role="tablist" aria-label="Versions"></div>
+            <div class="reel__notes">
               <article class="iter__note is-active" data-label="Concept">
                 <span class="iter__tag iter__tag--concept">Concept</span>
                 <h4>Trending hotspots in a grid</h4>
@@ -515,11 +509,6 @@
                 
                 <p class="iter__call"><span class="label">Where it landed</span>Before typing: a reason in words and a trend that can go down as well as up. While typing: ‘Locality | Hotspot’, same weight as other labels.</p>
               </article>
-              <div class="iter__nav">
-                <button class="iter__btn" type="button" data-step="-1" aria-label="Previous version"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></button>
-                <span class="iter__count" aria-live="polite"></span>
-                <button class="iter__btn" type="button" data-step="1" aria-label="Next version"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button>
-              </div>
             </div>
           </div>
         </div>
@@ -536,8 +525,9 @@
                 <h3 class="stop__title">See the city, not just a list.</h3>
               </div>
             </div>
-            <dl class="stop__brief">
+            <dl class="stop__brief stop__brief--strip">
               <div><dt class="label">The buyer</dt><dd>Has picked a city but not an area, so is still open to exploring.</dd></div>
+              <span class="stop__brief-sep" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></span>
               <div><dt class="label">Hotspots’ job</dt><dd>Show which areas to look at, and where they sit in the city.</dd></div>
             </dl>
           </div>
@@ -547,9 +537,13 @@
             <div class="surface__intro">
               <b>A row above the listings, then a map</b>
               <p>Two entry points, then one hotspot at a time:</p>
-              <ol class="surface__cues surface__cues--numbered">
+              <p class="label route__group">On the results page</p>
+              <ol class="surface__cues surface__cues--numbered surface__cues--route">
                 <li><b>Map view.</b> Opens every hotspot on a map, one at a time.</li>
                 <li><b>First fold, above listings.</b> The same cards as Home, shown before the list narrows the buyer’s view.</li>
+              </ol>
+              <p class="label route__group">On the map</p>
+              <ol class="surface__cues surface__cues--numbered surface__cues--route" start="3">
                 <li><b>One hotspot, outlined.</b> One colour, one area at a time, with the buyer’s location for scale.</li>
                 <li><b>Price and one action.</b> The card keeps to the name, price and ‘View properties’.</li>
                 <li><b>Swipe to move.</b> The next card peeks in. A swipe moves the map to that hotspot.</li>
@@ -571,33 +565,29 @@
             </div>
           </div>
           <div class="stop__label reveal"><span class="label">How it got here</span><span class="stop__sub">12 versions, from first concept to final</span></div>
-          <div class="iter reveal" data-iter>
-            <div class="iter__stage">
-              <div class="iter__phone" style="aspect-ratio: 1 / 2.0732">
-              <div class="iter__shot is-active" data-focus="150" data-arrow="320"><img src="../assets/img/hotspots/iterations/city-concept.png" alt="Early city results concept with a ‘Hotspots in Gurgaon’ row" loading="lazy" decoding="async"></div>
-              <div class="iter__shot" data-focus="150" data-arrow="330"><img src="../assets/img/hotspots/iterations/city-concept-map.png" alt="Concept map of Delhi with hotspot clusters, labels and price chips" loading="lazy" decoding="async"></div>
-              <div class="iter__shot" data-focus="0" data-arrow="400"><img src="../assets/img/hotspots/iterations/city-heat.png" alt="Map with colour-coded hotspot clusters and a legend" loading="lazy" decoding="async"></div>
-              <div class="iter__shot" data-focus="0" data-arrow="410"><img src="../assets/img/hotspots/iterations/city-price.png" alt="Map with price bubbles over Peripheral Road and homes in a bottom sheet" loading="lazy" decoding="async"></div>
-              <div class="iter__shot" data-focus="250" data-arrow="760"><img src="../assets/img/hotspots/iterations/city-v1.png" alt="City results with the hotspot row after the first listing" loading="lazy" decoding="async"></div>
-              <div class="iter__shot" data-focus="250" data-arrow="760"><img src="../assets/img/hotspots/iterations/city-v8.png" alt="City results with a split hotspot module: copy and a mini map" loading="lazy" decoding="async"></div>
-              <div class="iter__shot" data-focus="250" data-arrow="770"><img src="../assets/img/hotspots/iterations/city-v9.png" alt="City results with a map preview card titled ‘Same budget range, more choices’" loading="lazy" decoding="async"></div>
-              <div class="iter__shot" data-focus="150" data-arrow="400"><img src="../assets/img/hotspots/iterations/city-visits.png" alt="City results with an ‘Introducing Hotspots nearby’ module for a first visit" loading="lazy" decoding="async"></div>
-              <div class="iter__shot" data-focus="0" data-arrow="420"><img src="../assets/img/hotspots/iterations/map-all.png" alt="Map with every hotspot outlined in a different colour and named" loading="lazy" decoding="async"></div>
-              <div class="iter__shot" data-focus="0" data-arrow="330"><img src="../assets/img/hotspots/iterations/map-zoom.png" alt="Map zoomed into the Sohna Road hotspot" loading="lazy" decoding="async"></div>
-              <div class="iter__shot iter__shot--proto" data-focus="0">
-                <div class="iter__proto" data-src="https://embed.figma.com/make/3QvDYAS1kaoWjFmrjLkQRx/Interactive-Map-Hotspot-Clusters?embed-host=share">
+          <div class="reel reveal" data-reel data-nozoom>
+            <div class="reel__view">
+              <ol class="reel__track">
+                <li class="reel__slide is-active" data-arrow="320"><span class="reel__label">Concept</span><div class="reel__phone"><img src="../assets/img/hotspots/iterations/city-concept.png" alt="Early city results concept with a ‘Hotspots in Gurgaon’ row" loading="lazy" decoding="async"></div></li>
+                <li class="reel__slide" data-arrow="330"><span class="reel__label">Map 1</span><div class="reel__phone"><img src="../assets/img/hotspots/iterations/city-concept-map.png" alt="Concept map of Delhi with hotspot clusters, labels and price chips" loading="lazy" decoding="async"></div></li>
+                <li class="reel__slide" data-arrow="400"><span class="reel__label">Map 2</span><div class="reel__phone"><img src="../assets/img/hotspots/iterations/city-heat.png" alt="Map with colour-coded hotspot clusters and a legend" loading="lazy" decoding="async"></div></li>
+                <li class="reel__slide" data-arrow="410"><span class="reel__label">Map 3</span><div class="reel__phone"><img src="../assets/img/hotspots/iterations/city-price.png" alt="Map with price bubbles over Peripheral Road and homes in a bottom sheet" loading="lazy" decoding="async"></div></li>
+                <li class="reel__slide" data-arrow="760"><span class="reel__label">V1</span><div class="reel__phone"><img src="../assets/img/hotspots/iterations/city-v1.png" alt="City results with the hotspot row after the first listing" loading="lazy" decoding="async"></div></li>
+                <li class="reel__slide" data-arrow="760"><span class="reel__label">V8</span><div class="reel__phone"><img src="../assets/img/hotspots/iterations/city-v8.png" alt="City results with a split hotspot module: copy and a mini map" loading="lazy" decoding="async"></div></li>
+                <li class="reel__slide" data-arrow="770"><span class="reel__label">V9</span><div class="reel__phone"><img src="../assets/img/hotspots/iterations/city-v9.png" alt="City results with a map preview card titled ‘Same budget range, more choices’" loading="lazy" decoding="async"></div></li>
+                <li class="reel__slide" data-arrow="400"><span class="reel__label">Visits</span><div class="reel__phone"><img src="../assets/img/hotspots/iterations/city-visits.png" alt="City results with an ‘Introducing Hotspots nearby’ module for a first visit" loading="lazy" decoding="async"></div></li>
+                <li class="reel__slide" data-arrow="420"><span class="reel__label">Map 4</span><div class="reel__phone"><img src="../assets/img/hotspots/iterations/map-all.png" alt="Map with every hotspot outlined in a different colour and named" loading="lazy" decoding="async"></div></li>
+                <li class="reel__slide" data-arrow="330"><span class="reel__label">Map 5</span><div class="reel__phone"><img src="../assets/img/hotspots/iterations/map-zoom.png" alt="Map zoomed into the Sohna Road hotspot" loading="lazy" decoding="async"></div></li>
+                <li class="reel__slide"><span class="reel__label">Prototype</span><div class="reel__phone reel__phone--proto"><div class="iter__proto" data-src="https://embed.figma.com/make/3QvDYAS1kaoWjFmrjLkQRx/Interactive-Map-Hotspot-Clusters?embed-host=share">
                   <span class="label">Live prototype</span>
                   <b>Clusters you can tap</b>
                   <button class="btn btn--solid iter__load" type="button">Load prototype</button>
                   <a class="iter__open" href="https://www.figma.com/make/3QvDYAS1kaoWjFmrjLkQRx/Interactive-Map-Hotspot-Clusters" target="_blank" rel="noopener">Open in Figma</a>
-                </div>
-              </div>
-              <div class="iter__shot" data-focus="120" data-arrow="410"><img src="../assets/img/hotspots/screens/city-srp-top.png" alt="Final city results with the Hotspots nearby row and Map view link" loading="lazy" decoding="async"></div>
-              </div>
-              <p class="iter__hint">Scroll inside the screen</p>
+                </div></div></li>
+                <li class="reel__slide" data-arrow="410"><span class="reel__label">Final</span><div class="reel__phone"><img src="../assets/img/hotspots/screens/city-srp-top.png" alt="Final city results with the Hotspots nearby row and Map view link" loading="lazy" decoding="async"></div></li>
+              </ol>
             </div>
-            <div class="iter__panel">
-              <div class="iter__rail" role="tablist" aria-label="Versions"></div>
+            <div class="reel__notes">
               <article class="iter__note is-active" data-label="Concept">
                 <span class="iter__tag iter__tag--concept">Concept</span>
                 <h4>A row above the listings</h4>
@@ -670,11 +660,6 @@
                 
                 <p class="iter__call"><span class="label">Where it landed</span>The row sits above the first listing with a ‘Map view’ link. The map shows one outlined hotspot at a time, its card below.</p>
               </article>
-              <div class="iter__nav">
-                <button class="iter__btn" type="button" data-step="-1" aria-label="Previous version"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></button>
-                <span class="iter__count" aria-live="polite"></span>
-                <button class="iter__btn" type="button" data-step="1" aria-label="Next version"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button>
-              </div>
             </div>
           </div>
         </div>
@@ -691,55 +676,53 @@
                 <h3 class="stop__title">Too pricey? See what’s close.</h3>
               </div>
             </div>
-            <dl class="stop__brief">
+            <dl class="stop__brief stop__brief--strip">
               <div><dt class="label">The buyer</dt><dd>Has chosen a locality, but it may cost too much or have little new supply.</dd></div>
+              <span class="stop__brief-sep" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></span>
               <div><dt class="label">Hotspots’ job</dt><dd>Show nearby hotspots against the locality, number for number.</dd></div>
             </dl>
           </div>
-          <div class="prob surface surface--home reveal">
-            <div class="surface__intro">
-              <b>A comparison after the listings</b>
-              <p>It appears after the 10th listing, once the buyer has felt the price gap:</p>
+          <div class="gap reveal">
+            <div class="gap__data">
+              <b class="gap__title">A comparison after the listings</b>
+              <p class="gap__lead">It appears after the 10th listing, once the buyer has felt the price gap.</p>
+              <figure class="gap__chart">
+                <figcaption class="label">Sec 79 vs nearby hotspots · price per sq.ft.</figcaption>
+                <p class="gap__big"><b>30%</b> <span>less per sq.ft. on Dwarka Expressway than in Sector 79</span></p>
+                <ul class="gap__bars">
+                  <li style="--v: 1"><span class="gap__name">Sector 79</span><span class="gap__bar"><i></i></span><b>₹14K</b><em>8.2%</em></li>
+                  <li style="--v: 0.814"><span class="gap__name">Sohna Road</span><span class="gap__bar"><i></i></span><b>₹11.4K</b><em>21%</em></li>
+                  <li class="is-best" style="--v: 0.7"><span class="gap__name">Dwarka Expressway</span><span class="gap__bar"><i></i></span><b>₹9.8K</b><em>26.7%</em></li>
+                </ul>
+                <p class="gap__key"><em>0%</em> Yearly growth</p>
+              </figure>
               <ol class="surface__cues surface__cues--numbered">
                 <li><b>Compare, don’t redirect.</b> The locality against its two nearest hotspots on price, growth, demand and supply.</li>
                 <li><b>Short actions.</b> ‘Explore’ under each hotspot, not ‘See all 18 projects in Saket’.</li>
               </ol>
             </div>
-            <div class="surface__shots">
-                <figure>
-                  <div class="callouts"><img class="shot__framed" src="../assets/img/hotspots/screens/locality-srp-table.png" data-full="../assets/img/hotspots/screens/locality-srp.png" alt="Sector 79 results, scrolled to a ‘Sec 79 vs nearby hotspots’ table comparing Sector 79, Dwarka Expressway and Sohna Road on price per sq.ft., yearly growth, search demand and properties, with Explore links" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 74; --y: 29.6%" aria-hidden="true"><span class="callout__no">1</span></span><span class="callout" style="--x: 85; --y: 77.4%" aria-hidden="true"><span class="callout__no">2</span></span></div>
-                </figure>
-            </div>
+            <figure class="gap__phone">
+              <div class="callouts"><img class="shot__framed" src="../assets/img/hotspots/screens/locality-srp-table.png" data-full="../assets/img/hotspots/screens/locality-srp.png" alt="Sector 79 results, scrolled to a ‘Sec 79 vs nearby hotspots’ table comparing Sector 79, Dwarka Expressway and Sohna Road on price per sq.ft., yearly growth, search demand and properties, with Explore links" width="720" height="1600" loading="lazy" decoding="async"><span class="callout" style="--x: 74; --y: 29.6%" aria-hidden="true"><span class="callout__no">1</span></span><span class="callout" style="--x: 85; --y: 77.4%" aria-hidden="true"><span class="callout__no">2</span></span></div>
+            </figure>
           </div>
           <div class="stop__label reveal"><span class="label">How it got here</span><span class="stop__sub">6 versions, from first concept to final</span></div>
-          <div class="iter reveal" data-iter>
-            <div class="iter__stage">
-              <div class="iter__phone iter__phone--compose" data-nozoom style="aspect-ratio: 360 / 800">
-                <div class="hc">
-                  <img class="hc__top" src="../assets/img/hotspots/screens/loc-base-top.png" alt="" decoding="async">
-                  <img class="hc__top" src="../assets/img/hotspots/screens/loc-base-tail.png" alt="" decoding="async">
-                  <div class="hc__slot">
-                    <img class="hc__band is-active" data-i="0" src="../assets/img/hotspots/iterations/loc-band-concept.png" alt="Concept locality results with a Malviya Nagar vs Saket comparison" decoding="async">
-                    <img class="hc__band" data-i="1" src="../assets/img/hotspots/iterations/loc-band-v1.png" alt="Locality results with ‘Sec 32 vs nearby hotspots’ rows and add-to-compare chips" decoding="async">
-                    <img class="hc__band" data-i="2" src="../assets/img/hotspots/iterations/loc-band-v2.png" alt="Locality results with hotspots stacked as tagged rows" decoding="async">
-                    <img class="hc__band" data-i="3" src="../assets/img/hotspots/iterations/loc-band-v3.png" alt="Locality results with a hotspots table, properties in the first row" decoding="async">
-                    <img class="hc__band" data-i="5" src="../assets/img/hotspots/iterations/loc-band-final.png" alt="Final locality results with the Sec 79 vs nearby hotspots table" decoding="async">
-                  </div>
-                  <img class="hc__rest" src="../assets/img/hotspots/screens/loc-base-rest.png" alt="" decoding="async">
-                </div>
-                <div class="iter__shot iter__shot--proto" data-i="4" data-focus="0">
-                <div class="iter__proto" data-src="https://embed.figma.com/make/2SVmZGQmNLsOoi0fEh4brq/Enhance-Hotspot-Comparison-Table?embed-host=share">
+          <div class="reel reveal" data-reel data-nozoom>
+            <div class="reel__view">
+              <ol class="reel__track">
+                <li class="reel__slide is-active"><span class="reel__label">Concept</span><div class="reel__phone reel__phone--compose"><div class="hc"><img class="hc__top" src="../assets/img/hotspots/screens/loc-base-top.png" alt="" decoding="async"><img class="hc__top" src="../assets/img/hotspots/screens/loc-base-tail.png" alt="" decoding="async"><img class="hc__band-fixed" src="../assets/img/hotspots/iterations/loc-band-concept.png" alt="Concept locality results with a Malviya Nagar vs Saket comparison" decoding="async"><img class="hc__rest" src="../assets/img/hotspots/screens/loc-base-rest.png" alt="" decoding="async"></div><img class="hc__nav hc__nav--bar" src="../assets/img/hotspots/screens/loc-base-nav.png" alt="" decoding="async"></div></li>
+                <li class="reel__slide"><span class="reel__label">V1</span><div class="reel__phone reel__phone--compose"><div class="hc"><img class="hc__top" src="../assets/img/hotspots/screens/loc-base-top.png" alt="" decoding="async"><img class="hc__top" src="../assets/img/hotspots/screens/loc-base-tail.png" alt="" decoding="async"><img class="hc__band-fixed" src="../assets/img/hotspots/iterations/loc-band-v1.png" alt="Locality results with ‘Sec 32 vs nearby hotspots’ rows and add-to-compare chips" decoding="async"><img class="hc__rest" src="../assets/img/hotspots/screens/loc-base-rest.png" alt="" decoding="async"></div><img class="hc__nav hc__nav--bar" src="../assets/img/hotspots/screens/loc-base-nav.png" alt="" decoding="async"></div></li>
+                <li class="reel__slide"><span class="reel__label">V2</span><div class="reel__phone reel__phone--compose"><div class="hc"><img class="hc__top" src="../assets/img/hotspots/screens/loc-base-top.png" alt="" decoding="async"><img class="hc__top" src="../assets/img/hotspots/screens/loc-base-tail.png" alt="" decoding="async"><img class="hc__band-fixed" src="../assets/img/hotspots/iterations/loc-band-v2.png" alt="Locality results with hotspots stacked as tagged rows" decoding="async"><img class="hc__rest" src="../assets/img/hotspots/screens/loc-base-rest.png" alt="" decoding="async"></div><img class="hc__nav hc__nav--bar" src="../assets/img/hotspots/screens/loc-base-nav.png" alt="" decoding="async"></div></li>
+                <li class="reel__slide"><span class="reel__label">V3</span><div class="reel__phone reel__phone--compose"><div class="hc"><img class="hc__top" src="../assets/img/hotspots/screens/loc-base-top.png" alt="" decoding="async"><img class="hc__top" src="../assets/img/hotspots/screens/loc-base-tail.png" alt="" decoding="async"><img class="hc__band-fixed" src="../assets/img/hotspots/iterations/loc-band-v3.png" alt="Locality results with a hotspots table, properties in the first row" decoding="async"><img class="hc__rest" src="../assets/img/hotspots/screens/loc-base-rest.png" alt="" decoding="async"></div><img class="hc__nav hc__nav--bar" src="../assets/img/hotspots/screens/loc-base-nav.png" alt="" decoding="async"></div></li>
+                <li class="reel__slide"><span class="reel__label">Prototype</span><div class="reel__phone reel__phone--proto"><div class="iter__proto" data-src="https://embed.figma.com/make/2SVmZGQmNLsOoi0fEh4brq/Enhance-Hotspot-Comparison-Table?embed-host=share">
                   <span class="label">Live prototype</span>
                   <b>A comparison you can change</b>
                   <button class="btn btn--solid iter__load" type="button">Load prototype</button>
                   <a class="iter__open" href="https://www.figma.com/make/2SVmZGQmNLsOoi0fEh4brq/Enhance-Hotspot-Comparison-Table" target="_blank" rel="noopener">Open in Figma</a>
-                </div>
-              </div>
-                <img class="hc__nav hc__nav--bar" src="../assets/img/hotspots/screens/loc-base-nav.png" alt="" decoding="async">
-              </div>
+                </div></div></li>
+                <li class="reel__slide"><span class="reel__label">Final</span><div class="reel__phone reel__phone--compose"><div class="hc"><img class="hc__top" src="../assets/img/hotspots/screens/loc-base-top.png" alt="" decoding="async"><img class="hc__top" src="../assets/img/hotspots/screens/loc-base-tail.png" alt="" decoding="async"><img class="hc__band-fixed" src="../assets/img/hotspots/iterations/loc-band-final.png" alt="Final locality results with the Sec 79 vs nearby hotspots table" decoding="async"><img class="hc__rest" src="../assets/img/hotspots/screens/loc-base-rest.png" alt="" decoding="async"></div><img class="hc__nav hc__nav--bar" src="../assets/img/hotspots/screens/loc-base-nav.png" alt="" decoding="async"></div></li>
+              </ol>
             </div>
-            <div class="iter__panel">
-              <div class="iter__rail" role="tablist" aria-label="Versions"></div>
+            <div class="reel__notes">
               <article class="iter__note is-active" data-label="Concept">
                 <span class="iter__tag iter__tag--concept">Concept</span>
                 <h4>Two modules on one page</h4>
@@ -776,31 +759,35 @@
                 
                 <p class="iter__call"><span class="label">Where it landed</span>Price per sq.ft. first, then growth, demand and supply, with ‘Explore’ under each hotspot.</p>
               </article>
-              <div class="iter__nav">
-                <button class="iter__btn" type="button" data-step="-1" aria-label="Previous version"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></button>
-                <span class="iter__count" aria-live="polite"></span>
-                <button class="iter__btn" type="button" data-step="1" aria-label="Next version"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
       <!-- STOP 05: HOTSPOT SRP -->
-      <section class="stop" id="stop-hotspot">
+      <section class="stop stop--dest" id="stop-hotspot">
         <div class="container">
           <div class="stop__head reveal">
             <div class="stop__heading">
               <span class="stop__num" aria-hidden="true">05</span>
               <div>
-                <span class="stop__no">Hotspot SRP <span class="label">Destination</span></span>
+                <span class="stop__no stop__no--dest"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z"/></svg>Hotspot SRP</span>
                 <h3 class="stop__title">Know why, then browse.</h3>
               </div>
             </div>
-            <dl class="stop__brief">
-              <div><dt class="label">The buyer</dt><dd>Tapped a hotspot from any of the four touchpoints above.</dd></div>
-              <div><dt class="label">Hotspots’ job</dt><dd>Explain the area in a glance, then get out of the way of the listings.</dd></div>
-            </dl>
+            <div class="arrive">
+              <ul class="arrive__from" aria-label="Touchpoints that lead here">
+                <li>Home</li><li>Search</li><li>City SRP</li><li>Locality SRP</li>
+              </ul>
+              <svg class="arrive__lines" viewBox="0 0 120 196" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 22 C 60 22, 60 98, 120 98"/><path d="M0 72 C 60 72, 60 98, 120 98"/><path d="M0 124 C 60 124, 60 98, 120 98"/><path d="M0 174 C 60 174, 60 98, 120 98"/>
+              </svg>
+              <span class="arrive__to"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z"/></svg>Hotspot SRP</span>
+              <dl class="arrive__brief">
+                <div><dt class="label">The buyer</dt><dd>Tapped a hotspot from any of the four touchpoints above.</dd></div>
+                <div><dt class="label">Hotspots’ job</dt><dd>Explain the area in a glance, then get out of the way of the listings.</dd></div>
+              </dl>
+            </div>
           </div>
           <div class="morph" data-morph>
             <div class="morph__stage">
@@ -847,32 +834,22 @@
             </div>
           </div>
           <div class="stop__label reveal"><span class="label">How it got here</span><span class="stop__sub">5 versions, from first concept to final</span></div>
-          <div class="iter reveal" data-iter>
-            <div class="iter__stage">
-              <div class="iter__phone iter__phone--compose" data-nozoom style="aspect-ratio: 360 / 800">
-                <div class="hc">
-                  <img class="hc__top" src="../assets/img/hotspots/screens/hs-base-top.png" alt="" decoding="async">
-                  <div class="hc__slot">
-                    <img class="hc__band is-active" data-i="0" src="../assets/img/hotspots/iterations/hs-band-concept.png" alt="Concept hotspot results with a bullet-point banner on top" decoding="async">
-                    <img class="hc__band" data-i="1" src="../assets/img/hotspots/iterations/hs-band-v1.png" alt="Hotspot results with a collapsed card and a ‘Best for: Investors’ label" decoding="async">
-                    <img class="hc__band" data-i="2" src="../assets/img/hotspots/iterations/hs-band-v2.png" alt="Hotspot card expanded with growth, price and properties" decoding="async">
-                    <img class="hc__band" data-i="4" src="../assets/img/hotspots/iterations/hs-band-final.png" alt="Final hotspot results with the summary expanded" decoding="async">
-                  </div>
-                  <img class="hc__rest" src="../assets/img/hotspots/screens/srp-base-rest.png" alt="" decoding="async">
-                </div>
-                <div class="iter__shot iter__shot--proto" data-i="3" data-focus="0">
-                <div class="iter__proto" data-src="https://embed.figma.com/make/VsTpdB4tu8kNSaOgfWltde/Redesign-Hotspot-Page-Header?embed-host=share">
+          <div class="reel reveal" data-reel data-nozoom>
+            <div class="reel__view">
+              <ol class="reel__track">
+                <li class="reel__slide is-active"><span class="reel__label">Concept</span><div class="reel__phone reel__phone--compose"><div class="hc"><img class="hc__top" src="../assets/img/hotspots/screens/hs-base-top.png" alt="" decoding="async"><img class="hc__band-fixed" src="../assets/img/hotspots/iterations/hs-band-concept.png" alt="Concept hotspot results with a bullet-point banner on top" decoding="async"><img class="hc__rest" src="../assets/img/hotspots/screens/srp-base-rest.png" alt="" decoding="async"></div><img class="hc__nav hc__nav--bar" src="../assets/img/hotspots/screens/hs-base-nav.png" alt="" decoding="async"></div></li>
+                <li class="reel__slide"><span class="reel__label">V1</span><div class="reel__phone reel__phone--compose"><div class="hc"><img class="hc__top" src="../assets/img/hotspots/screens/hs-base-top.png" alt="" decoding="async"><img class="hc__band-fixed" src="../assets/img/hotspots/iterations/hs-band-v1.png" alt="Hotspot results with a collapsed card and a ‘Best for: Investors’ label" decoding="async"><img class="hc__rest" src="../assets/img/hotspots/screens/srp-base-rest.png" alt="" decoding="async"></div><img class="hc__nav hc__nav--bar" src="../assets/img/hotspots/screens/hs-base-nav.png" alt="" decoding="async"></div></li>
+                <li class="reel__slide"><span class="reel__label">V2</span><div class="reel__phone reel__phone--compose"><div class="hc"><img class="hc__top" src="../assets/img/hotspots/screens/hs-base-top.png" alt="" decoding="async"><img class="hc__band-fixed" src="../assets/img/hotspots/iterations/hs-band-v2.png" alt="Hotspot card expanded with growth, price and properties" decoding="async"><img class="hc__rest" src="../assets/img/hotspots/screens/srp-base-rest.png" alt="" decoding="async"></div><img class="hc__nav hc__nav--bar" src="../assets/img/hotspots/screens/hs-base-nav.png" alt="" decoding="async"></div></li>
+                <li class="reel__slide"><span class="reel__label">Prototype</span><div class="reel__phone reel__phone--proto"><div class="iter__proto" data-src="https://embed.figma.com/make/VsTpdB4tu8kNSaOgfWltde/Redesign-Hotspot-Page-Header?embed-host=share">
                   <span class="label">Live prototype</span>
                   <b>A header you can open</b>
                   <button class="btn btn--solid iter__load" type="button">Load prototype</button>
                   <a class="iter__open" href="https://www.figma.com/make/VsTpdB4tu8kNSaOgfWltde/Redesign-Hotspot-Page-Header" target="_blank" rel="noopener">Open in Figma</a>
-                </div>
-              </div>
-                <img class="hc__nav hc__nav--bar" src="../assets/img/hotspots/screens/hs-base-nav.png" alt="" decoding="async">
-              </div>
+                </div></div></li>
+                <li class="reel__slide"><span class="reel__label">Final</span><div class="reel__phone reel__phone--compose"><div class="hc"><img class="hc__top" src="../assets/img/hotspots/screens/hs-base-top.png" alt="" decoding="async"><img class="hc__band-fixed" src="../assets/img/hotspots/iterations/hs-band-final.png" alt="Final hotspot results with the summary expanded" decoding="async"><img class="hc__rest" src="../assets/img/hotspots/screens/srp-base-rest.png" alt="" decoding="async"></div><img class="hc__nav hc__nav--bar" src="../assets/img/hotspots/screens/hs-base-nav.png" alt="" decoding="async"></div></li>
+              </ol>
             </div>
-            <div class="iter__panel">
-              <div class="iter__rail" role="tablist" aria-label="Versions"></div>
+            <div class="reel__notes">
               <article class="iter__note is-active" data-label="Concept">
                 <span class="iter__tag iter__tag--concept">Concept</span>
                 <h4>Bullets in a banner</h4>
@@ -903,11 +880,6 @@
                 
                 <p class="iter__call"><span class="label">Where it landed</span>Name, tags and who it suits. ‘View more details’ opens three stats, amenities, hospitals and project type.</p>
               </article>
-              <div class="iter__nav">
-                <button class="iter__btn" type="button" data-step="-1" aria-label="Previous version"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></button>
-                <span class="iter__count" aria-live="polite"></span>
-                <button class="iter__btn" type="button" data-step="1" aria-label="Next version"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button>
-              </div>
             </div>
           </div>
         </div>
@@ -995,11 +967,14 @@
         <div class="upnext__folder">
           <a class="folder folder--pistachio reveal" href="./cross-border-discovery.html" aria-label="Cross-border discovery case study">
               <div class="folder__media">
-                <div class="folder__duo">
-                  <div class="folder__phone"><img src="../assets/img/Intnl-Inventory/S1.png" alt="India home page on mobile with the ‘Invest beyond India’ card" width="360" height="800" loading="lazy" decoding="async"></div>
-                  <div class="folder__phone"><img src="../assets/img/Intnl-Inventory/S6-720.png" alt="The Dubai home page it opens" width="720" height="1740" loading="lazy" decoding="async"></div>
-                </div>
+              <!-- India home to the Dubai home, one tap apart -->
+              <div class="folder__scene folder__hop">
+                <div class="folder__phone folder__hop-from"><img src="../assets/img/Intnl-Inventory/S1.png" alt="India home page on mobile with the ‘Invest beyond India’ card" width="360" height="800" loading="lazy" decoding="async"></div>
+                <svg class="folder__hop-arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M33 34 C 40 14, 50 12, 57 16" vector-effect="non-scaling-stroke"/></svg>
+                <span class="folder__chip folder__hop-tap" aria-hidden="true">1 tap</span>
+                <div class="folder__phone folder__hop-to"><img src="../assets/img/Intnl-Inventory/S6-720.png" alt="The Dubai home page it opens" width="720" height="1740" loading="lazy" decoding="async"></div>
               </div>
+            </div>
               <div class="folder__body">
                 <span class="folder__tab" aria-hidden="true"></span>
                 <svg class="folder__curve" viewBox="0 0 40 24" preserveAspectRatio="none" aria-hidden="true">
