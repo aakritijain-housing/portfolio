@@ -9080,3 +9080,22 @@ a.upnext__card:hover {
   filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--grey-900) 30%, transparent));
 }
 
+/* Up next: three other case studies, sized as on the home grid. Two per
+   row on tablets (the third centred below), three in a row on desktop */
+@media (min-width: 768px) {
+  .upnext__folder .folder {
+    flex: 0 0 calc((100% - var(--space-2xl)) / 2);
+    max-width: none;
+  }
+}
+
+@media (min-width: 1100px) {
+  .upnext__folder {
+    flex-wrap: nowrap;
+  }
+
+  .upnext__folder .folder {
+    flex-basis: calc((100% - 2 * var(--space-2xl)) / 3);
+  }
+}
+
