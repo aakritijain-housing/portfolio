@@ -9099,3 +9099,31 @@ a.upnext__card:hover {
   }
 }
 
+
+/* Research cards: the decision each pattern led to, above its proof crop */
+.rule > p.rule__call {
+  display: grid;
+  gap: var(--space-xs);
+  align-self: stretch;
+  margin-bottom: var(--space-m);
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius-m);
+  background: var(--brand-50);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.rule__call .label {
+  color: var(--accent);
+}
+
+/* Research boards: a light frame, the board's own grey reads as the edge */
+.story .shot img[src*="/research/"] {
+  border-radius: var(--radius-l);
+}
+
+.rules + .shot {
+  margin-top: var(--space-3xl);
+}
