@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261226g">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261226i">
   <script>document.documentElement.classList.add('js')</script>
-  <script src="../assets/js/main.js?v=20261226g" defer></script>
+  <script src="../assets/js/main.js?v=20261226i" defer></script>
 </head>
 <body id="top">
 
@@ -42,20 +42,27 @@
         </dl>
       </div>
     </header>
-    <div class="hglow__band">
+    <div class="hglow__band hglow__band--snug">
       <div class="container">
-        <!-- Hero: the brochure strip below the price, and the sticky bar on scroll -->
-        <div class="hero__visual duo">
-          <figure class="duo__phone duo__phone--from">
-            <div class="duo__screen">
-              <img src="../assets/img/brochure/pdp-hero.jpg" alt="Sobha Aurum project page on a phone: below the price, a strip reading ‘Full project specs &amp; amenities list’ with a Brochure link, above the seller card" width="720" height="1600" decoding="async">
-            </div>
-          </figure>
-          <figure class="duo__phone duo__phone--to">
-            <div class="duo__screen">
-              <img src="../assets/img/brochure/sticky-bar.png" alt="The same page scrolled, with a sticky bar at the bottom: WhatsApp, Brochure and Contact Seller" width="720" height="1600" decoding="async">
-            </div>
-          </figure>
+        <!-- Hero: the brochure strip below the price and the sticky bar on scroll,
+             with the other places it shows up floating around them -->
+        <div class="broshow">
+          <div class="hero__visual duo">
+            <figure class="duo__phone duo__phone--from">
+              <div class="duo__screen">
+                <img src="../assets/img/brochure/pdp-hero.jpg" alt="Sobha Aurum project page on a phone: below the price, a strip reading ‘Full project specs &amp; amenities list’ with a Brochure link, above the seller card" width="720" height="1600" decoding="async">
+              </div>
+            </figure>
+            <figure class="duo__phone duo__phone--to">
+              <div class="duo__screen">
+                <img src="../assets/img/brochure/sticky-bar.png" alt="The same page scrolled, with a sticky bar at the bottom: WhatsApp, Brochure and Contact Seller" width="720" height="1600" decoding="async">
+              </div>
+            </figure>
+          </div>
+          <img class="broshow__f broshow__f--payment" data-nozoom src="../assets/img/brochure/float-payment.png" alt="" width="720" height="552" decoding="async">
+          <img class="broshow__f broshow__f--learn" data-nozoom src="../assets/img/brochure/float-learn.png" alt="" width="658" height="80" decoding="async">
+          <img class="broshow__f broshow__f--seller" data-nozoom src="../assets/img/brochure/float-seller.png" alt="" width="720" height="126" decoding="async">
+          <img class="broshow__f broshow__f--preview" data-nozoom src="../assets/img/brochure/brochure-section.jpg" alt="" width="720" height="580" decoding="async">
         </div>
       </div>
     </div>

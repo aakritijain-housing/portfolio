@@ -8422,6 +8422,45 @@ a.upnext__card:hover {
   }
 }
 
+/* Download brochure hero: two phones, with the other brochure prompts
+   floating around them. Sizes are in % of the stage so it scales as one */
+.broshow { position: relative; max-width: 1040px; margin: 0 auto; }
+.broshow__f { display: none; }
+
+@media (min-width: 900px) {
+  .hglow__band--snug { padding: var(--space-4xl) 0; }
+  .broshow .hero__visual.duo { width: 49.2%; max-width: none; aspect-ratio: 512 / 584; }
+  .broshow .duo__phone { width: 46%; }
+  .broshow .duo__phone--from { top: 10%; }
+
+  .broshow__f {
+    position: absolute;
+    display: block;
+    height: auto;
+    box-sizing: border-box;
+    background: var(--app-white);
+    border-radius: var(--radius-l);
+    box-shadow: 0 var(--space-l) var(--space-3xl) calc(var(--space-l) * -1)
+      color-mix(in srgb, var(--grey-900) 35%, transparent);
+    rotate: var(--r);
+    animation: bro-float 7s ease-in-out var(--d, 0s) infinite alternate;
+  }
+
+  .broshow__f--payment { left: -1%; top: 24%; width: 28%; --r: -3deg; }
+  .broshow__f--learn { left: -1%; top: 72%; width: 25%; padding: var(--space-xs); border-radius: var(--radius-l); --r: 2deg; --d: -3s; }
+  .broshow__f--seller { left: 76.4%; top: 13%; width: 23.6%; border-radius: var(--radius-m); --r: 2deg; --d: -5s; }
+  .broshow__f--preview { left: 72.4%; top: 37%; width: 28%; padding: var(--space-s) 0; --r: -2deg; --d: -1.5s; }
+}
+
+@keyframes bro-float {
+  from { translate: 0 -4px; }
+  to { translate: 0 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .broshow__f { animation: none; }
+}
+
 /* The context section relies on the hero's bottom padding; after the band
    it needs its own */
 .hglow__band + .section--context {
