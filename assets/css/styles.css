@@ -10798,19 +10798,21 @@ a.upnext__card:hover {
 .play--hero .pc--snack { --x: 7em; --y: 31.4em; --r: -2deg; --d: 2; }
 .play--hero .pc--tag2 { --x: 14.6em; --y: 17.9em; --r: 3deg; --d: 8; }
 
-/* Desktop: the band is wide, so the pieces spread out across it */
+/* Desktop: a slim band, with the pieces in two loose rows across it */
 @media (min-width: 900px) {
-  .play--hero .play__in { height: 28em; font-size: 1.8cqw; }
-  .play--hero .pc--aa { --x: 0.1em; --y: 0; }
-  .play--hero .pc--btn { --x: 16em; --y: 2.4em; }
-  .play--hero .pc--tog { --x: 36em; --y: 1.4em; }
-  .play--hero .pc--heart { --x: 49em; --y: 2.6em; }
-  .play--hero .pc--chk { --x: 2em; --y: 13em; }
-  .play--hero .pc--inp { --x: 10.5em; --y: 13em; }
-  .play--hero .pc--tag { --x: 24.4em; --y: 5.4em; }
-  .play--hero .pc--tag2 { --x: 27em; --y: 11.2em; }
-  .play--hero .pc--dots { --x: 3em; --y: 22.4em; }
-  .play--hero .pc--snack { --x: 18em; --y: 21.6em; }
+  .hglow__band--slim { padding: var(--space-4xl) 0; }
+  .hglow__band--slim .hero__visual { max-width: 840px; }
+  .play--hero .play__in { height: 19.4em; font-size: 1.4cqw; }
+  .play--hero .pc--aa { --x: 0; --y: 0; }
+  .play--hero .pc--btn { --x: 17em; --y: 1em; }
+  .play--hero .pc--tog { --x: 41.5em; --y: 0.8em; }
+  .play--hero .pc--tag { --x: 31em; --y: 0.8em; }
+  .play--hero .pc--heart { --x: 65em; --y: 1.6em; }
+  .play--hero .pc--tag2 { --x: 31.4em; --y: 5.2em; }
+  .play--hero .pc--chk { --x: 1em; --y: 9em; }
+  .play--hero .pc--dots { --x: 0.4em; --y: 15em; }
+  .play--hero .pc--inp { --x: 16em; --y: 12.8em; }
+  .play--hero .pc--snack { --x: 42em; --y: 13.2em; }
 }
 
 @media (hover: hover) and (pointer: fine) {
