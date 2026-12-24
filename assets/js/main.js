@@ -185,12 +185,18 @@ var restore = (function () {
     var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
 
     function select(tab, focus) {
+      var panel = document.getElementById(tab.getAttribute('aria-controls'));
       tabs.forEach(function (t) {
-        var on = t === tab;
+        var on = t === tab, own = document.getElementById(t.getAttribute('aria-controls'));
         t.setAttribute('aria-selected', on ? 'true' : 'false');
         t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        // Tabs may share one panel that updates in place: never hide it, even
+        // for a moment, or its entrance animation replays
+        if (own !== panel) own.hidden = true;
       });
+      panel.hidden = false;
+      panel.setAttribute('aria-labelledby', tab.id);
+      root.dispatchEvent(new CustomEvent('tabselect', { detail: tab }));
       if (focus) tab.focus();
     }
 
@@ -280,8 +286,30 @@ var restore = (function () {
       return;
     }
 
+    // If the last two words start inside an inline element (a highlight, a
+    // link, bold text), cutting there would split that element in two. Keep
+    // it whole: wrap from its start if it's short, otherwise just make the
+    // space before the last word non-breaking.
+    var top = startNode;
+    while (top.parentNode && top.parentNode !== el) top = top.parentNode;
     var range = document.createRange();
-    range.setStart(startNode, startOffset);
+    if (top !== startNode && top.nodeType === 1) {
+      if (top.textContent.trim().length <= 32) {
+        range.setStartBefore(top);
+      } else {
+        for (var b = nodes.length - 1; b >= 0; b--) {
+          var tx = nodes[b].data;
+          var mm = /\s+(?=\S*\s*$)/.exec(tx.replace(/\s+$/, ''));
+          if (mm && mm.index > 0) {
+            nodes[b].data = tx.slice(0, mm.index) + '\u00a0' + tx.slice(mm.index + mm[0].length);
+            return;
+          }
+        }
+        return;
+      }
+    } else {
+      range.setStart(startNode, startOffset);
+    }
     range.setEnd(el, el.childNodes.length);
     var keep = document.createElement('span');
     keep.className = 'nowrap';
@@ -1126,3 +1154,285 @@ var restore = (function () {
   Array.prototype.forEach.call(boxes, function (b) { io.observe(b); });
 })();
 
+
+// Swap tabs: the rows pick which before/after pair shows, and move on by
+// themselves. Hover or focus pauses; a click picks a row and restarts the
+// timer. Reduced motion: no auto-advance, rows still work as tabs.
+(function () {
+  var boxes = document.querySelectorAll('[data-swapx]');
+  if (!boxes.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MS = 4500;
+  Array.prototype.forEach.call(boxes, function (box) {
+    var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
+    var timer = null, current = 0, paused = false, inView = false;
+    box.style.setProperty('--swapx-ms', MS + 'ms');
+    function show(i, focus) {
+      current = (i + tabs.length) % tabs.length;
+      tabs.forEach(function (t, j) {
+        var on = j === current;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        t.classList.toggle('is-on', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        panel.classList.toggle('is-on', on);
+        if (on) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', '');
+      });
+      if (focus) tabs[current].focus();
+      // restart the progress bar
+      var bar = tabs[current].querySelector('.swapx__progress');
+      if (bar) { bar.style.display = 'none'; void bar.offsetWidth; bar.style.display = ''; }
+    }
+    function stop() { clearInterval(timer); timer = null; }
+    function start() {
+      stop();
+      if (reduce || paused || !inView) return;
+      box.classList.add('is-auto');
+      timer = setInterval(function () { show(current + 1); }, MS);
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(i); start(); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key;
+        if (k === 'ArrowDown' || k === 'ArrowRight') { e.preventDefault(); show(current + 1, true); start(); }
+        else if (k === 'ArrowUp' || k === 'ArrowLeft') { e.preventDefault(); show(current - 1, true); start(); }
+        else if (k === 'Home') { e.preventDefault(); show(0, true); start(); }
+        else if (k === 'End') { e.preventDefault(); show(tabs.length - 1, true); start(); }
+      });
+    });
+    function pause() { paused = true; box.classList.add('is-paused'); stop(); }
+    function resume() { paused = false; box.classList.remove('is-paused'); start(); }
+    box.addEventListener('mouseenter', pause);
+    box.addEventListener('mouseleave', resume);
+    box.addEventListener('focusin', pause);
+    box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) resume(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          inView = e.isIntersecting;
+          if (inView) { show(current); start(); } else stop();
+        });
+      }, { threshold: 0.4 }).observe(box);
+    } else { inView = true; start(); }
+  });
+})();
+
+// InputField lab: the properties panel drives a real field, and typing in the
+// field updates the panel's State, as the component would in Figma.
+(function () {
+  var root = document.querySelector('[data-lab]');
+  if (!root) return;
+  var q = function (s) { return root.querySelector(s); };
+  var inp = q('.inp'), field = q('.inp input'), area = q('.inp textarea');
+  var type = q('#lab-type'), state = q('#lab-state'), text = q('#lab-text');
+  var START = { type: 'Text Field', state: 'Default', text: 'Label', label: true, lead: true, leadicon: 'Plus', trail: true, trailicon: 'CaretRight', help: true, req: true, status: true };
+  var p = {};
+
+  function active() { return p.type === 'Text Area' ? area : field; }
+  function glyph(slot, name) {
+    Array.prototype.forEach.call(q(slot).querySelectorAll('[data-glyph]'), function (g) { g.hidden = g.getAttribute('data-glyph') !== name; });
+  }
+  // A property the current variant doesn't use dims and stops responding
+  function rest(name, off) {
+    var row = q('[data-row="' + name + '"]');
+    row.classList.toggle('is-off', off);
+    row.querySelector('button, select').disabled = off;
+  }
+  function render() {
+    var isArea = p.type === 'Text Area', phone = p.type === 'Phone Number', err = p.state === 'Error', off = p.state === 'Disabled';
+    // While selected, the clear X is the trailing icon
+    var clear = p.state === 'Selected' && !isArea;
+    inp.setAttribute('data-type', p.type);
+    inp.setAttribute('data-state', p.state);
+    type.value = p.type; state.value = p.state;
+    if (text.value !== p.text) text.value = p.text;
+    q('[data-label]').textContent = p.text;
+    q('.inp__label').hidden = !p.label;
+    q('.inp__label').htmlFor = isArea ? 'lab-area' : 'lab-input';
+    q('[data-req]').hidden = !p.req;
+    q('[data-lead]').hidden = !p.lead || phone;
+    q('[data-code]').hidden = !phone;
+    q('[data-trail]').hidden = !p.trail || clear;
+    glyph('[data-lead]', p.leadicon); glyph('[data-trail]', p.trailicon);
+    q('#lab-leadicon').value = p.leadicon; q('#lab-trailicon').value = clear ? 'X' : p.trailicon;
+    q('[data-clear]').hidden = !clear || !p.trail;
+    // In Error the message and its icon are always on
+    q('[data-help]').hidden = !(p.help || err);
+    q('[data-helptext]').textContent = err ? 'Error message' : 'Supporting text';
+    q('[data-status]').hidden = err || !p.status;
+    q('[data-warn]').hidden = !err;
+    field.hidden = isArea; area.hidden = !isArea;
+    [field, area].forEach(function (f) {
+      f.disabled = off; f.required = p.req;
+      f.setAttribute('aria-invalid', err ? 'true' : 'false');
+      if (p.label) f.removeAttribute('aria-label'); else f.setAttribute('aria-label', p.text || 'Input');
+    });
+    field.inputMode = phone ? 'tel' : 'text';
+    Array.prototype.forEach.call(root.querySelectorAll('.lab__sw'), function (b) {
+      b.setAttribute('aria-checked', p[b.getAttribute('data-prop')] ? 'true' : 'false');
+    });
+    rest('lead', phone); rest('leadicon', phone || !p.lead);
+    rest('trailicon', !p.trail || clear);
+    rest('help', err); rest('status', err || !p.help);
+    q('[data-size]').textContent = inp.offsetWidth + ' \u00d7 ' + inp.offsetHeight + ' Hug';
+  }
+  function fill(v) { field.value = v; area.value = v; }
+  function reset() { p = {}; for (var k in START) p[k] = START[k]; fill(''); render(); }
+
+  area.id = 'lab-area';
+  type.addEventListener('change', function () {
+    p.type = type.value;
+    if (p.type === 'Phone Number' && /[^\d ]/.test(field.value)) fill('');
+    if (p.type === 'Phone Number' && (p.state === 'Filled' || p.state === 'Error') && !field.value) fill('98765 43210');
+    render();
+  });
+  state.addEventListener('change', function () {
+    p.state = state.value;
+    // Filled and Error need something to show; the empty states clear it
+    if (p.state === 'Filled' || p.state === 'Error') { if (!active().value) fill(p.type === 'Phone Number' ? '98765 43210' : 'Value'); }
+    else if (p.state !== 'Selected') fill('');
+    render();
+  });
+  ['leadicon', 'trailicon'].forEach(function (k) {
+    q('#lab-' + k).addEventListener('change', function (e) { p[k] = e.target.value; render(); });
+  });
+  text.addEventListener('input', function () { p.text = text.value; render(); });
+  Array.prototype.forEach.call(root.querySelectorAll('.lab__sw'), function (b) {
+    b.addEventListener('click', function () { var k = b.getAttribute('data-prop'); p[k] = !p[k]; render(); });
+  });
+  q('[data-reset]').addEventListener('click', reset);
+
+  [field, area].forEach(function (f) {
+    f.addEventListener('focus', function () { if (p.state !== 'Error') { p.state = 'Selected'; render(); } });
+    f.addEventListener('input', function () {
+      if (p.type === 'Phone Number') f.value = f.value.replace(/[^\d ]/g, '').slice(0, 11);
+      (f === field ? area : field).value = f.value;
+    });
+    f.addEventListener('blur', function () {
+      if (p.state !== 'Selected') return;
+      p.state = f.value ? 'Filled' : 'Default'; render();
+    });
+  });
+  // Keep focus in the field while clearing it
+  q('[data-clear]').addEventListener('mousedown', function (e) { e.preventDefault(); });
+  q('[data-clear]').addEventListener('click', function () { fill(''); active().focus(); });
+  window.addEventListener('resize', render);
+  reset();
+
+  // The viewer's cursor becomes a named one, exactly under the pointer
+  var cur = q('.lab__cur');
+  function track(e) {
+    if (e.pointerType !== 'mouse') return;
+    var r = root.getBoundingClientRect(), tag = cur.querySelector('em');
+    cur.style.transform = 'translate(' + (e.clientX - r.left) + 'px,' + (e.clientY - r.top) + 'px)';
+    // Near the right edge the name flips to the other side
+    tag.style.left = e.clientX - r.left + 24 + tag.offsetWidth > r.width ? -(tag.offsetWidth + 2) + 'px' : '';
+    root.classList.add('has-cur');
+  }
+  ['pointerenter', 'pointermove', 'pointerdown'].forEach(function (n) { root.addEventListener(n, track); });
+  root.addEventListener('pointerleave', function () { root.classList.remove('has-cur', 'is-down'); });
+  root.addEventListener('pointerdown', function () { root.classList.add('is-down'); });
+  window.addEventListener('pointerup', function () { root.classList.remove('is-down'); });
+})();
+
+// Layer stack: CSS does the sticking. This eases each covered card back a
+// touch as the next one lands on it, so the pile has depth.
+(function () {
+  var root = document.querySelector('[data-layers]');
+  if (!root) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cards = Array.prototype.slice.call(root.children), queued = false;
+  function update() {
+    queued = false;
+    var step = parseFloat(getComputedStyle(root).getPropertyValue('--step')) || 72;
+    var stuck = getComputedStyle(cards[0]).position === 'sticky';
+    cards.forEach(function (c, i) {
+      var depth = 0;
+      if (stuck) for (var j = i + 1; j < cards.length; j++) {
+        // 0 when the later card is clear of this one, 1 once it has landed
+        var from = c.offsetHeight - step * (j - i), gap = cards[j].offsetTop - c.offsetTop - step * (j - i);
+        depth += Math.max(0, Math.min(1, 1 - gap / from));
+      }
+      c.style.transform = depth ? 'scale(' + (1 - depth * 0.025) + ')' : '';
+    });
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  update();
+})();
+
+// Button spec: one button that eases from size to size, redlines counting along.
+(function () {
+  var spec = document.querySelector('[data-spec]');
+  if (!spec) return;
+  var root = spec.closest('[data-tabs]'), btn = spec.querySelector('.bs__btn'), stage = spec.querySelector('.bs__stage');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var KEYS = ['h', 'w', 'pv', 'ph', 'r', 'ic'], NAMES = ['pvn', 'phn', 'rn'];
+  var now = null, frame = 0;
+
+  function read(tab) {
+    var v = tab.getAttribute('data-size').split(' '), o = {};
+    KEYS.forEach(function (k, i) { o[k] = +v[i]; });
+    NAMES.forEach(function (k, i) { o[k] = v[KEYS.length + i]; });
+    return o;
+  }
+  function draw(v) {
+    now = v;
+    ['h', 'pv', 'ph', 'r', 'ic'].forEach(function (k) { btn.style.setProperty('--' + k, v[k]); });
+    spec.querySelectorAll('[data-n]').forEach(function (el) {
+      var t = String(Math.round(v[el.getAttribute('data-n')]));
+      if (el.textContent !== t) el.textContent = t;
+    });
+  }
+  function show(tab, instant) {
+    var to = read(tab), from = now, start = 0;
+    cancelAnimationFrame(frame);
+    stage.setAttribute('aria-label', tab.textContent + ' primary button with its measurements: ' + to.h + ' high, ' + to.pv + ' vertical and ' + to.ph + ' horizontal padding, 4 gap');
+    spec.querySelectorAll('[data-t]').forEach(function (el) {
+      var t = to[el.getAttribute('data-t')];
+      if (el.textContent === t) return;
+      el.textContent = t;
+      if (!instant && el.animate && !still.matches) el.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
+    });
+    if (instant || !from || still.matches) return draw(to);
+    frame = requestAnimationFrame(function step(time) {
+      start = start || time;
+      var p = Math.min(1, (time - start) / 480), e = 1 - Math.pow(1 - p, 4), v = {};
+      KEYS.forEach(function (k) { v[k] = p === 1 ? to[k] : from[k] + (to[k] - from[k]) * e; });
+      draw(v);
+      if (p < 1) frame = requestAnimationFrame(step);
+    });
+  }
+
+  show(root.querySelector('[aria-selected="true"]'), true);
+  root.addEventListener('tabselect', function (e) { show(e.detail); });
+})();
+
+// Bricks hero: pick a piece up and it springs back; the toggle, checkbox and
+// heart switch on click. Decorative, so mouse only.
+(function () {
+  var root = document.querySelector('[data-play]');
+  if (!root || !window.PointerEvent) return;
+  root.querySelectorAll('.pc').forEach(function (pc) {
+    var x = 0, y = 0, moved = false;
+    var flips = pc.matches('.pc--tog, .pc--chk, .pc--heart');
+    pc.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button) return;
+      e.preventDefault();
+      x = e.clientX; y = e.clientY; moved = false;
+      pc.setPointerCapture(e.pointerId);
+      pc.classList.add('is-held');
+    });
+    pc.addEventListener('pointermove', function (e) {
+      if (!pc.classList.contains('is-held')) return;
+      var dx = e.clientX - x, dy = e.clientY - y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+      pc.style.translate = dx + 'px ' + dy + 'px';
+    });
+    function drop() { pc.classList.remove('is-held'); pc.style.translate = ''; }
+    pc.addEventListener('pointerup', drop);
+    pc.addEventListener('pointercancel', drop);
+    pc.addEventListener('click', function () { if (flips && !moved) pc.classList.toggle('is-off'); });
+  });
+})();

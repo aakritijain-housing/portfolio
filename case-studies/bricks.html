@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bricks design system — Aakriti Jain</title>
+  <meta name="description" content="Bricks, the Housing.com design system: a shared visual language, an AI guideline for building components, and a move into Git that helped the team ship 1.7× faster.">
+  <link rel="preload" href="../assets/fonts/GoogleSansFlex.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261225g">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="../assets/js/main.js?v=20261225g" defer></script>
+</head>
+<body id="top">
+
+  <nav class="nav" aria-label="Primary">
+    <a href="../index.html">Home</a>
+    <a href="../index.html#work" aria-current="page">Work</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+    <header class="hero hero--case">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <a class="back label" href="../index.html#work"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg> Back to work</a>
+          <div><span class="tag">Design systems · AI</span></div>
+          <h1 class="hero__title">Bricks<span class="muted">: one visual language, built once</span></h1>
+          <p class="hero__intro">A design system for Housing.com that began as a rethink of the platform, learned to build with AI, then moved into Git.</p>
+          <p class="hero__status label">1.7× faster shipping</p>
+          <dl class="meta hero__meta">
+            <div>
+              <dt class="label">Role</dt>
+              <dd>Principal Product Designer</dd>
+            </div>
+            <div>
+              <dt class="label">Focus</dt>
+              <dd>Components, AI guideline, Git</dd>
+            </div>
+            <div>
+              <dt class="label">Company</dt>
+              <dd>Housing.com</dd>
+            </div>
+          </dl>
+        </div>
+        <!-- Hero: Bricks components, loose and playable -->
+        <div class="hero__visual" role="img" aria-label="Bricks components scattered playfully: a button being moved by a designer, a toggle, a search field, tags, a checkbox, a snackbar and the brand colours"><div class="play play--hero" data-play aria-hidden="true"><div class="play__in"><span class="pc pc--aa">Aa</span><span class="pc pc--inp"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><span>Gurgaon</span></span><span class="pc pc--snack"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><circle cx="128" cy="128" r="104"/><path d="M128 124v52" stroke="#fff" stroke-width="18" stroke-linecap="round"/><circle cx="128" cy="84" r="13" fill="#fff"/></svg><span>Saved to shortlist</span><b>View</b><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></span><span class="pc pc--tag"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Z"/><path d="M88 134l28 28 54-56" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>RERA</span><span class="pc pc--tag2">Possession: Dec 2026</span><span class="pc pc--dots"><i></i><i></i><i></i><i></i><i></i></span><span class="pc pc--chk"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M44 134l54 54L214 72" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="pc pc--tog"><i></i></span><span class="pc pc--heart"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/></svg></span><span class="pc pc--btn"><b><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>Button<svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></b><i class="pc__h"></i><i class="pc__h"></i><i class="pc__h"></i><i class="pc__h"></i><em class="pc__cur"><svg viewBox="0 0 16 16"><path d="M1 1 L15 6 L8.5 8.5 L6 15 Z" fill="currentColor"/></svg><u>Designer</u></em></span></div></div></div>
+      </div>
+    </header>
+
+    <!-- CONTEXT -->
+    <section class="section section--context">
+      <div class="container">
+        <div class="context__label reveal"><span class="tag">Context</span></div>
+        <blockquote class="context reveal">
+          <p><strong>Bricks didn’t start as a design system.</strong></p>
+          <p>It started as a rethink of the platform: new layouts, new interactions, and a hard look at whether the old visual language still worked. The system grew out of the answer.</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 30-SECOND VERSION -->
+    <section class="section">
+      <div class="container">
+        <div class="head reveal">
+          <svg class="head__icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg>
+          <h2 class="head__accent">The 30-second version</h2>
+        </div>
+        <ol class="star">
+          <li class="reveal">
+            <a class="star__link" href="#problem">
+              <span class="label">S · Situation</span>
+              <b>New product, many teams</b>
+              <p>Every team was building the new experience at once.</p>
+              <svg class="icon star__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+            </a>
+          </li>
+          <li class="reveal">
+            <a class="star__link" href="#solution">
+              <span class="label">T · Task</span>
+              <b>One language, fast</b>
+              <p>Keep it consistent, without slowing anyone or lowering the bar.</p>
+              <svg class="icon star__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+            </a>
+          </li>
+          <li class="reveal">
+            <a class="star__link" href="#process">
+              <span class="label">A · Action</span>
+              <b>A system AI can build with</b>
+              <p>Foundations, core components, an AI guideline, then the whole system in Git.</p>
+              <svg class="icon star__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+            </a>
+          </li>
+          <li class="reveal is-result">
+            <a class="star__link" href="#result">
+              <span class="label">R · Result</span>
+              <b>1.7× faster shipping</b>
+              <p>Averaged over three sprints of live work.</p>
+              <svg class="icon star__arrow" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 01 PROBLEM -->
+    <div class="chapter" id="problem">
+      <div class="container reveal">
+        <span class="chapter__num">01</span>
+        <span class="tag">Problem</span>
+        <h2>Many teams, no shared language.</h2>
+        <p>The product was being rebuilt across teams. Each needed a base to build on, and needed it soon.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="head reveal">
+          <span class="tag tag--neutral">Problem space</span>
+          <h2>What made it hard</h2>
+        </div>
+        <div class="insights">
+            <div class="prob reveal">
+              <span class="prob__no">01</span>
+              <b>Consistent, but not rigid</b>
+              <p>Screens had to feel like one product, while each team kept room to build for its own users.</p>
+            </div>
+            <div class="prob reveal">
+              <span class="prob__no">02</span>
+              <b>Fast, but not rough</b>
+              <p>It was needed quickly. Design quality couldn’t be the price.</p>
+            </div>
+            <div class="prob reveal">
+              <span class="prob__no">03</span>
+              <b>Drawn, then rebuilt</b>
+              <p>Every new component or token change was drawn in Figma, explained in handoff, then rebuilt by engineering.</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 THE SOLUTION -->
+    <div class="chapter" id="solution">
+      <div class="container reveal">
+        <span class="chapter__num">02</span>
+        <span class="tag">The solution</span>
+        <h2>Three layers, clear owners</h2>
+        <p>A small shared core, and room for each team to build on top of it.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="story">
+          <div class="story__head reveal">
+            <span class="story__no">01</span>
+            <h3>Who owns what</h3>
+          </div>
+          <p class="story__lede reveal">A component joins the core only if it’s generic and useful to more than one team.</p>
+          <ol class="layers" data-layers>
+            <li class="layer layer--1" style="--i: 0">
+              <div class="layer__head"><b>Foundations</b><p>The raw values everything else rests on.</p><span class="pill">Central system</span></div>
+              <div class="slab slab--base" aria-hidden="true">
+                <div class="slab__cell slab__cell--colour"><div class="slab__art"><div class="ramp"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ramp ramp--warm"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ramp ramp--accent"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><span>Colour</span></div>
+                <div class="slab__cell slab__cell--type"><div class="slab__art"><b>Aa</b><b>Aa</b><b>Aa</b><b>Aa</b></div><span>Type</span></div>
+                <div class="slab__cell slab__cell--space"><div class="slab__art"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>Spacing</span></div>
+                <div class="slab__cell slab__cell--radius"><div class="slab__art"><i></i><i></i><i></i><i></i><i></i></div><span>Radius</span></div>
+              </div>
+            </li>
+            <li class="layer layer--2" style="--i: 1">
+              <div class="layer__head"><b>Core components</b><p>Shared parts any team can pick up and use.</p><span class="pill">Central system</span></div>
+              <div class="slab slab--core" aria-hidden="true">
+                <div class="slab__cell slab__cell--input"><div class="slab__art"><img src="../assets/img/bricks/input-default.png" alt="" width="840" height="240" decoding="async" data-nozoom></div><span>Input</span></div>
+                <div class="slab__cell slab__cell--button"><div class="slab__art"><img src="../assets/img/bricks/button-primary.png" alt="" width="204" height="106" decoding="async" data-nozoom></div><span>Button</span></div>
+                <div class="slab__cell slab__cell--tag"><div class="slab__art"><img src="../assets/img/bricks/tag-m.png" alt="" width="243" height="68" decoding="async" data-nozoom></div><span>Tag</span></div>
+                <div class="slab__cell slab__cell--toggle"><div class="slab__art"><img src="../assets/img/bricks/toggle-on.png" alt="" width="116" height="76" decoding="async" data-nozoom></div><span>Toggle</span></div>
+                <div class="slab__cell slab__cell--snack"><div class="slab__art"><img src="../assets/img/bricks/snackbar.png" alt="" width="1080" height="180" decoding="async" data-nozoom></div><span>Snackbar</span></div>
+              </div>
+            </li>
+            <li class="layer layer--3" style="--i: 2">
+              <div class="layer__head"><b>Pod design kits</b><p>Built for one domain, like these buyer cards, from core parts.</p><span class="pill">Each pod team</span></div>
+              <div class="pods" role="img" aria-label="Three buyer components: a project card, a property card and a compare card. Labels show the core parts they use: tag, button and checkbox">
+                <div class="pod pod--project"><i class="pod__photo"></i><i class="pod__body"></i><span class="pod__tag" style="--y: 25.2%">Tag</span></div>
+                <div class="pod pod--card"><i class="pod__photo"></i><i class="pod__body"></i><span class="pod__tag" style="--y: 88.4%">Button</span></div>
+                <div class="pod pod--compare"><i class="pod__photo"></i><i class="pod__body"></i><span class="pod__tag" style="--y: 92.6%">Checkbox</span></div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <hr class="divider divider--gap">
+
+        <div class="story">
+          <div class="story__head reveal">
+            <span class="story__no">02</span>
+            <h3>Foundations</h3>
+          </div>
+          <p class="story__lede reveal">244 variables set the look. Primitives hold the raw values, tokens say where to use them.</p>
+          <div class="tabs reveal" data-tabs>
+            <div class="tabs__bar" role="tablist" aria-label="Foundations">
+              <button class="tabs__tab" type="button" role="tab" id="tab-colour" aria-controls="panel-colour" aria-selected="true">Colour</button>
+              <button class="tabs__tab" type="button" role="tab" id="tab-type" aria-controls="panel-type" aria-selected="false" tabindex="-1">Type</button>
+              <button class="tabs__tab" type="button" role="tab" id="tab-space" aria-controls="panel-space" aria-selected="false" tabindex="-1">Spacing</button>
+              <button class="tabs__tab" type="button" role="tab" id="tab-grid" aria-controls="panel-grid" aria-selected="false" tabindex="-1">Grids</button>
+            </div>
+
+            <div class="tabs__panel" role="tabpanel" id="panel-colour" aria-labelledby="tab-colour" tabindex="0">
+            <p class="tabs__intro">Purple leads, warm neutrals carry the surfaces, accents only point.</p>
+            <div class="art art--fan" role="img" aria-label="Figma variables for colour: 110 primitives and 64 tokens. The token surface/subtle points to warm_neutral/50 and is scoped to frames and shapes only"><div class="art__in" aria-hidden="true"><div class="fv fv--l"><div class="fv__table"><div class="fv__bar"><span class="fv__search"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>Search</span><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></div><div class="fv__row fv__row--h"><b>Name</b><b>Value</b></div><div class="fv__row"><span>50</span><span class="fv__val"><i class="fv__sw" style="--c: #F5F1FE"></i>F5F1FE</span></div><div class="fv__row"><span>100</span><span class="fv__val"><i class="fv__sw" style="--c: #E8DFFD"></i>E8DFFD</span></div><div class="fv__row"><span>200</span><span class="fv__val"><i class="fv__sw" style="--c: #D4C3FB"></i>D4C3FB</span></div><div class="fv__row"><span>300</span><span class="fv__val"><i class="fv__sw" style="--c: #B89DF5"></i>B89DF5</span></div><div class="fv__row"><span>400</span><span class="fv__val"><i class="fv__sw" style="--c: #9471EC"></i>9471EC</span></div><div class="fv__row"><span>500</span><span class="fv__val"><i class="fv__sw" style="--c: #7445E3"></i>7445E3</span></div><div class="fv__row"><span>600</span><span class="fv__val"><i class="fv__sw" style="--c: #5B2CD6"></i>5B2CD6</span></div><div class="fv__row"><span>700</span><span class="fv__val"><i class="fv__sw" style="--c: #4A16D9"></i>4A16D9</span></div><div class="fv__row"><span>800</span><span class="fv__val"><i class="fv__sw" style="--c: #3A11AD"></i>3A11AD</span></div><div class="fv__new"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>Create variable</div></div></div><div class="fv fv--r"><div class="fv__table"><div class="fv__bar"><span class="fv__search"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>Search</span><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></div><div class="fv__row fv__row--h"><b>Name</b><b>Value</b></div><div class="fv__row"><span>50</span><span class="fv__val"><i class="fv__sw" style="--c: #EEF4FF"></i>EEF4FF</span></div><div class="fv__row"><span>100</span><span class="fv__val"><i class="fv__sw" style="--c: #DCE9FF"></i>DCE9FF</span></div><div class="fv__row"><span>200</span><span class="fv__val"><i class="fv__sw" style="--c: #B7D0FF"></i>B7D0FF</span></div><div class="fv__row"><span>300</span><span class="fv__val"><i class="fv__sw" style="--c: #7BA8F7"></i>7BA8F7</span></div><div class="fv__row"><span>400</span><span class="fv__val"><i class="fv__sw" style="--c: #578CEF"></i>578CEF</span></div><div class="fv__row"><span>500</span><span class="fv__val"><i class="fv__sw" style="--c: #3F7DEE"></i>3F7DEE</span></div><div class="fv__row"><span>600</span><span class="fv__val"><i class="fv__sw" style="--c: #2F6FEA"></i>2F6FEA</span></div><div class="fv__row"><span>700</span><span class="fv__val"><i class="fv__sw" style="--c: #285FCB"></i>285FCB</span></div><div class="fv__row"><span>800</span><span class="fv__val"><i class="fv__sw" style="--c: #214EAD"></i>214EAD</span></div><div class="fv__new"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>Create variable</div></div></div><div class="fv fv--main"><div class="fv__side"><div class="fv__bar"><b>Variables</b></div><div class="fv__cap"><b>Collections</b><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></div><ul><li class="is-on"><span>color_tokens</span><i>64</i></li><li><span>color_primitives</span><i>110</i></li><li><span>spacing</span><i>15</i></li><li><span>radius</span><i>9</i></li><li><span>typography</span><i>34</i></li><li><span>grid</span><i>12</i></li></ul><div class="fv__cap fv__cap--line"><b>Groups</b></div><ul><li class="is-sel"><span>All</span><i>64</i></li><li class="is-sub"><span>surface</span><i>6</i></li><li class="is-sub"><span>border</span><i>5</i></li><li class="is-sub"><span>text</span><i>5</i></li><li class="is-sub"><span>semantic_surface</span><i>4</i></li><li class="is-sub"><span>semantic_border</span><i>4</i></li></ul></div><div class="fv__table"><div class="fv__bar"><span class="fv__search"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>Search</span><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></div><div class="fv__row fv__row--h"><b>Name</b><b>Value</b></div><div class="fv__group">surface</div><div class="fv__row"><span>white</span><span class="fv__val"><i class="fv__sw" style="--c: #FFFFFF"></i>warm_neutral/0</span></div><div class="fv__row is-on"><span>subtle</span><span class="fv__val"><i class="fv__sw" style="--c: #FAF9F5"></i>warm_neutral/50</span></div><div class="fv__row"><span>default</span><span class="fv__val"><i class="fv__sw" style="--c: #F6F4ED"></i>warm_neutral/100</span></div><div class="fv__row"><span>brand</span><span class="fv__val"><i class="fv__sw" style="--c: #4A16D9"></i>purple/700</span></div><div class="fv__row"><span>brand_subtle</span><span class="fv__val"><i class="fv__sw" style="--c: #F5F1FE"></i>purple/50</span></div><div class="fv__row"><span>disabled</span><span class="fv__val"><i class="fv__sw" style="--c: #EEEEEE"></i>grey_neutral/100</span></div><div class="fv__new"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>Create variable</div></div><div class="fv__scope "><div class="fv__tabs"><span>Details</span><b>Scope</b><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></div><strong>Colour scope</strong><ul><li class="">Show in all supported properties</li><li class="">Fill</li><li class="is-in is-on">Frame</li><li class="is-in is-on">Shape</li><li class="is-in ">Text</li><li class="">Stroke</li><li class="">Effects</li></ul></div></div></div></div>
+            <div class="specs">
+              <figure class="spec spec--wide">
+                <img class="shot__framed" src="../assets/img/bricks/color-purple.png" alt="Primary purple palette, ten steps from P-50 to P-900, with P-700 #4A16D9 starred as the brand colour" width="2022" height="200" loading="lazy" decoding="async">
+                <figcaption><b>Primary purple</b><span>Smooth tonal steps. Modern, without going neon.</span></figcaption>
+              </figure>
+              <figure class="spec spec--wide">
+                <img class="shot__framed" src="../assets/img/bricks/color-neutral.png" alt="Warm neutral palette, eleven steps from N-0 white to N-900" width="2022" height="176" loading="lazy" decoding="async">
+                <figcaption><b>Warm neutrals</b><span>For surfaces and borders. Never mixed with the greys.</span></figcaption>
+              </figure>
+              <figure class="spec spec--wide">
+                <img class="shot__framed" src="../assets/img/bricks/color-accents.png" alt="Accent palettes: Pistachio Sand, Lavender Mist and Soft Butter, six steps each" width="2040" height="856" loading="lazy" decoding="async">
+                <figcaption><b>Accents</b><span>Pistachio, lavender and butter, each with a soft and a strong step for tags.</span></figcaption>
+              </figure>
+            </div>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="panel-type" aria-labelledby="tab-type" tabindex="0" hidden>
+            <p class="tabs__intro">One family, Google Sans Flex, with a web and a mobile size for each style.</p>
+            <div class="specs specs--side">
+              <figure class="spec ">
+                <img class="shot__framed" src="../assets/img/bricks/type-top.png" data-full="../assets/img/bricks/type-full.png" alt="The Bricks type scale on web, from Display large at 56/64 down to Heading 2 at 28/36" width="1210" height="932" loading="lazy" decoding="async">
+                <figcaption><b>The web scale</b><span>Named by role, size and weight.</span></figcaption>
+              </figure>
+              <div class="art art--ctx" role="img" aria-label="The same page on web and on a phone, drawn to the same scale. Display large goes from 56 on web to 40 on mobile, Heading 1 from 32 to 28, Body from 16 to 14. Labels stay at 12"><div class="art__in" aria-hidden="true"><div class="ty__web"><div class="ty__chrome"><i></i><i></i><i></i></div><div class="ty__page"><div class="ty__line ty__line--label" style="--px: 12; --lh: 16"><span>NEW LAUNCH</span><em>12 / 16</em></div><div class="ty__line ty__line--display" style="--px: 56; --lh: 64"><span>Find a home that fits</span><em>56 / 64</em></div><div class="ty__line ty__line--h1" style="--px: 32; --lh: 40"><span>New projects in Noida</span><em>32 / 40</em></div><div class="ty__line ty__line--body" style="--px: 16; --lh: 22"><span>Compare prices, floor plans and possession dates, all in one place.</span><em>16 / 22</em></div><u>Explore homes</u></div></div><div class="ty__row"><div class="ty__key"><strong>Web <svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg> mobile</strong><ul><li><b>Display large</b><span>56</span><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg><i>40</i></li><li><b>Heading 1</b><span>32</span><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg><i>28</i></li><li><b>Body</b><span>16</span><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg><i>14</i></li><li><b>Label</b><span>12</span><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg><i>12</i></li></ul></div><div class="ty__phone"><div class="ty__page"><div class="ty__line ty__line--label" style="--px: 12; --lh: 16"><span>NEW LAUNCH</span></div><div class="ty__line ty__line--display" style="--px: 40; --lh: 48"><span>Find a home that fits</span></div><div class="ty__line ty__line--h1" style="--px: 28; --lh: 36"><span>New projects in Noida</span></div><div class="ty__line ty__line--body" style="--px: 14; --lh: 20"><span>Compare prices, floor plans and possession dates, all in one place.</span></div><u>Explore homes</u></div></div></div></div></div>
+            </div>
+            <div class="art art--typevars" role="img" aria-label="Figma variables for typography: one font family, Google Sans Flex, in four weights, shown beside the letters Aa in regular, medium, semibold and bold"><div class="art__in" aria-hidden="true"><div class="fv fv--solo"><div class="fv__side"><div class="fv__bar"><b>Variables</b></div><div class="fv__cap"><b>Collections</b><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></div><ul><li><span>color_tokens</span><i>64</i></li><li><span>color_primitives</span><i>110</i></li><li><span>spacing</span><i>15</i></li><li><span>radius</span><i>9</i></li><li class="is-on"><span>typography</span><i>34</i></li><li><span>grid</span><i>12</i></li></ul><div class="fv__cap fv__cap--line"><b>Groups</b></div><ul><li class="is-sel"><span>All</span><i>34</i></li><li class="is-sub"><span>font_family</span><i>1</i></li><li class="is-sub"><span>font_weight</span><i>4</i></li><li class="is-sub"><span>font_size</span><i>13</i></li><li class="is-sub"><span>font_height</span><i>13</i></li><li class="is-sub"><span>letter_spacing</span><i>3</i></li></ul></div><div class="fv__table"><div class="fv__bar"><span class="fv__search"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>Search</span><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></div><div class="fv__row fv__row--h"><b>Name</b><b>Value</b></div><div class="fv__row is-on"><span>font_family/primary</span><span class="fv__val">Google Sans Flex</span></div><div class="fv__row"><span>font_weight/regular</span><span class="fv__val">Regular</span></div><div class="fv__row"><span>font_weight/medium</span><span class="fv__val">Medium</span></div><div class="fv__row"><span>font_weight/semibold</span><span class="fv__val">SemiBold</span></div><div class="fv__row"><span>font_weight/bold</span><span class="fv__val">Bold</span></div><div class="fv__new"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>Create variable</div></div></div><div class="wt"><div style="--wt: 400"><b>Aa</b><span>Regular</span></div><div style="--wt: 500"><b>Aa</b><span>Medium</span></div><div style="--wt: 600"><b>Aa</b><span>SemiBold</span></div><div style="--wt: 700"><b>Aa</b><span>Bold</span></div></div></div></div>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="panel-space" aria-labelledby="tab-space" tabindex="0" hidden>
+            <p class="tabs__intro">Two scales on a 4px base. Each token works only on the property it was made for.</p>
+            <div class="art art--pair" role="img" aria-label="Figma variables for spacing and radius. Spacing is scoped to width, height and gap; radius only to corner radius"><div class="art__in" aria-hidden="true"><div class="fv fv--pa"><div class="fv__table"><div class="fv__bar"><span class="fv__search"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>Search</span><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></div><div class="fv__row fv__row--h"><b>Name</b><b>Value</b></div><div class="fv__group">spacing</div><div class="fv__row"><span>none</span><span class="fv__val">0</span></div><div class="fv__row"><span>3xs</span><span class="fv__val">2</span></div><div class="fv__row"><span>2xs</span><span class="fv__val">4</span></div><div class="fv__row"><span>xs</span><span class="fv__val">8</span></div><div class="fv__row is-on"><span>s</span><span class="fv__val">12</span></div><div class="fv__row"><span>m</span><span class="fv__val">16</span></div><div class="fv__row"><span>l</span><span class="fv__val">20</span></div><div class="fv__row"><span>xl</span><span class="fv__val">24</span></div><div class="fv__new"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>Create variable</div></div><div class="fv__scope "><div class="fv__tabs"><span>Details</span><b>Scope</b><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></div><strong>Number scope</strong><ul><li class="">Corner radius</li><li class="is-on">Width and height</li><li class="is-on">Gap</li><li class="">Text content</li></ul></div></div><div class="fv fv--pb"><div class="fv__table"><div class="fv__bar"><span class="fv__search"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>Search</span><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></div><div class="fv__row fv__row--h"><b>Name</b><b>Value</b></div><div class="fv__group">radius</div><div class="fv__row"><span>none</span><span class="fv__val">0</span></div><div class="fv__row"><span>xs</span><span class="fv__val">4</span></div><div class="fv__row"><span>s</span><span class="fv__val">8</span></div><div class="fv__row is-on"><span>m</span><span class="fv__val">12</span></div><div class="fv__row"><span>l</span><span class="fv__val">16</span></div><div class="fv__row"><span>xl</span><span class="fv__val">20</span></div><div class="fv__row"><span>2xl</span><span class="fv__val">24</span></div><div class="fv__row"><span>3xl</span><span class="fv__val">32</span></div><div class="fv__new"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>Create variable</div></div><div class="fv__scope "><div class="fv__tabs"><span>Details</span><b>Scope</b><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></div><strong>Number scope</strong><ul><li class="is-on">Corner radius</li><li class="">Width and height</li><li class="">Gap</li><li class="">Text content</li></ul></div></div></div></div>
+            <div class="specs">
+              <figure class="spec spec--wide"><div class="scalebox"><ul class="scale" aria-label="Spacing tokens in pixels"><li><i style="--h: 0px"></i><b>none</b><span>0</span></li><li><i style="--h: 2px"></i><b>3xs</b><span>2</span></li><li><i style="--h: 4px"></i><b>2xs</b><span>4</span></li><li><i style="--h: 8px"></i><b>xs</b><span>8</span></li><li><i style="--h: 12px"></i><b>s</b><span>12</span></li><li><i style="--h: 16px"></i><b>m</b><span>16</span></li><li><i style="--h: 20px"></i><b>l</b><span>20</span></li><li><i style="--h: 24px"></i><b>xl</b><span>24</span></li><li><i style="--h: 32px"></i><b>2xl</b><span>32</span></li><li><i style="--h: 40px"></i><b>3xl</b><span>40</span></li><li><i style="--h: 48px"></i><b>4xl</b><span>48</span></li><li><i style="--h: 64px"></i><b>5xl</b><span>64</span></li><li><i style="--h: 80px"></i><b>6xl</b><span>80</span></li><li><i style="--h: 96px"></i><b>7xl</b><span>96</span></li><li><i style="--h: 128px"></i><b>8xl</b><span>128</span></li></ul></div>
+                <figcaption><b>Spacing, 15 tokens</b><span>For width, height and gap.</span></figcaption></figure>
+              <figure class="spec spec--wide"><div class="scalebox"><ul class="scale scale--radius" aria-label="Radius tokens in pixels"><li><i style="--r: 0px"></i><b>none</b><span>0</span></li><li><i style="--r: 4px"></i><b>xs</b><span>4</span></li><li><i style="--r: 8px"></i><b>s</b><span>8</span></li><li><i style="--r: 12px"></i><b>m</b><span>12</span></li><li><i style="--r: 16px"></i><b>l</b><span>16</span></li><li><i style="--r: 20px"></i><b>xl</b><span>20</span></li><li><i style="--r: 24px"></i><b>2xl</b><span>24</span></li><li><i style="--r: 32px"></i><b>3xl</b><span>32</span></li><li><i style="--r: 999px"></i><b>full</b><span>999</span></li></ul></div>
+                <figcaption><b>Radius, 9 tokens</b><span>For corners only: 12 on buttons and inputs, 20 on cards.</span></figcaption></figure>
+            </div>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="panel-grid" aria-labelledby="tab-grid" tabindex="0" hidden>
+            <p class="tabs__intro">Three layouts. Pick one per page and use it as is.</p>
+            <div class="lays">
+              <figure class="lay">
+                <div class="lay__art lay--c" aria-hidden="true"><i>Content</i></div>
+                <figcaption><b>Centered</b><span>Empty space on both sides. For project pages and articles.</span><code>12 columns, 1200 to 1280 container</code></figcaption>
+              </figure>
+              <figure class="lay">
+                <div class="lay__art lay--f" aria-hidden="true"><i>Content</i></div>
+                <figcaption><b>Full width</b><span>Stretches across, with padding inside. For dashboards and search results.</span><code>12 columns, 40 edge padding</code></figcaption>
+              </figure>
+              <figure class="lay">
+                <div class="lay__art lay--m" aria-hidden="true"><i>Main</i><i class="is-side">Side</i></div>
+                <figcaption><b>Mixed</b><span>Main content with a side panel, on the same columns.</span><code>8 columns + 4 columns</code></figcaption>
+              </figure>
+            </div>
+            <p class="tabs__intro tabs__intro--sub">On a phone, cards swipe but still land on the grid.</p>
+            <div class="snaps">
+              <figure class="snap snap--a">
+                <div class="snap__art" aria-hidden="true"><div class="snap__screen"><b>Section title</b><em>16 margin</em><div class="snap__track"><span><strong>Card 1</strong>Fully visible</span><span><strong>Card 2</strong></span></div></div></div>
+                <figcaption><b>At rest</b><span>The first card sits 16 in. The next one peeks.</span></figcaption>
+              </figure>
+              <figure class="snap snap--b">
+                <div class="snap__art" aria-hidden="true"><div class="snap__screen"><b>Section title</b><em>0 edge</em><div class="snap__track"><span><strong>Card 1</strong>Scrolling out</span><span><strong>Card 2</strong></span></div></div></div>
+                <figcaption><b>Mid-swipe</b><span>Cards run to the screen edge, with no margin.</span></figcaption>
+              </figure>
+              <figure class="snap snap--c">
+                <div class="snap__art" aria-hidden="true"><div class="snap__screen"><b>Section title</b><em>Snap to 16</em><div class="snap__track"><span><strong>Card 2</strong>Snapped</span><span><strong>Card 3</strong></span></div></div></div>
+                <figcaption><b>Settled</b><span>The new card lands on 16 again.</span></figcaption>
+              </figure>
+            </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="divider divider--gap">
+
+        <div class="story">
+          <div class="story__head reveal">
+            <span class="story__no">03</span>
+            <h3>Core components</h3>
+          </div>
+          <p class="story__lede reveal">Every variant, size and state is defined up front, so nobody has to guess.</p>
+          <div class="kit">
+            <figure class="kit__lead reveal">
+              <figcaption><b>One button, 90 variants</b><span>Six styles, three sizes, five states. Hover, press and loading are part of the component.</span></figcaption>
+              <img src="../assets/img/bricks/button-states.png" alt="Primary button in small, medium and large, each in default, hover, pressed, disabled and loading states" width="1408" height="622" loading="lazy" decoding="async">
+            </figure>
+            <figure class="kit__row reveal">
+              <figcaption><b>Every measure is a token</b><span>Pick a size: height, padding, gap and radius all point back to the foundations.</span></figcaption>
+              <div class="tabs" data-tabs>
+                <div class="tabs__bar" role="tablist" aria-label="Button size"><button class="tabs__tab" type="button" role="tab" id="tab-bs-s" aria-controls="panel-bs" aria-selected="false" tabindex="-1" data-size="32 111 8 12 8 16 xs s s">Small</button><button class="tabs__tab" type="button" role="tab" id="tab-bs-m" aria-controls="panel-bs" aria-selected="true" data-size="40 119 12 16 12 16 s m m">Medium</button><button class="tabs__tab" type="button" role="tab" id="tab-bs-l" aria-controls="panel-bs" aria-selected="false" tabindex="-1" data-size="48 131 12 20 12 18 s l m">Large</button></div>
+                <div class="tabs__panel" role="tabpanel" id="panel-bs" aria-labelledby="tab-bs-m" tabindex="0"><div class="bs" data-spec><div class="bs__stage" role="img" aria-label="Medium primary button with its measurements: 40 high, 12 vertical and 16 horizontal padding, 4 gap"><div class="bs__wrap" aria-hidden="true"><span class="bs__btn" style="--h: 40; --pv: 12; --ph: 16; --r: 12; --ic: 16"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg><b>Button</b><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></span><span class="bs__m bs__m--h" data-n="h">40</span><span class="bs__m bs__m--w">Hug <i data-n="w">119</i></span><span class="bs__m bs__m--g">gap 2xs · 4</span><span class="bs__m bs__m--pl"><i data-t="phn">m</i> · <i data-n="ph">16</i></span><span class="bs__m bs__m--pr"><i data-t="phn">m</i> · <i data-n="ph">16</i></span><span class="bs__m bs__m--pt"><i data-t="pvn">s</i> · <i data-n="pv">12</i></span><span class="bs__m bs__m--pb"><i data-t="pvn">s</i> · <i data-n="pv">12</i></span></div></div><dl class="bs__list"><div><dt>Height</dt><dd>Hug <i data-n="h">40</i>px</dd></div><div><dt>Fill</dt><dd><i class="fv__sw" style="--c: var(--purple-700)"></i><code>surface/brand</code></dd></div><div><dt>Padding</dt><dd><code data-t="pvn">s</code><small>vertical</small><code data-t="phn">m</code><small>horizontal</small></dd></div><div><dt>Gap</dt><dd><code>2xs</code></dd></div><div><dt>Corner radius</dt><dd><code data-t="rn">m</code></dd></div><div><dt>Icons</dt><dd><i data-n="ic">16</i>px</dd></div></dl></div></div>
+              </div>
+            </figure>
+            <figure class="kit__split reveal">
+              <div class="lab" data-lab role="group" aria-label="Live InputField component with its properties">
+                <div class="lab__canvas">
+                  <div class="lab__box">
+                    <div class="inp" data-type="Text Field" data-state="Default">
+                      <label class="inp__label" for="lab-input"><span data-label>Label</span><i data-req>*</i></label>
+                      <div class="inp__box">
+                        <span class="inp__lead" data-lead><span data-glyph="Plus" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></span><span data-glyph="CaretRight" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></span><span data-glyph="CaretDown" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span><span data-glyph="MagnifyingGlass" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></span><span data-glyph="X" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></span></span>
+                        <span class="inp__code" data-code hidden>+91 <svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span>
+                        <input id="lab-input" type="text" placeholder="Placeholder" autocomplete="off" spellcheck="false" aria-describedby="lab-help">
+                        <textarea placeholder="Placeholder" autocomplete="off" spellcheck="false" aria-describedby="lab-help" hidden></textarea>
+                        <span class="inp__trail" data-trail><span data-glyph="Plus" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></span><span data-glyph="CaretRight" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></span><span data-glyph="CaretDown" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span><span data-glyph="MagnifyingGlass" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></span><span data-glyph="X" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></span></span>
+                        <button class="inp__clear" type="button" aria-label="Clear the field" data-clear hidden><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+                      </div>
+                      <div class="inp__help" id="lab-help" data-help><span data-status><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg></span><span data-warn hidden><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-8,56a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm8,104a12,12,0,1,1,12-12A12,12,0,0,1,128,184Z"/></svg></span><span data-helptext>Supporting text</span></div>
+                    </div>
+                    <i class="lab__h" aria-hidden="true"></i><i class="lab__h" aria-hidden="true"></i><i class="lab__h" aria-hidden="true"></i><i class="lab__h" aria-hidden="true"></i>
+                    <span class="lab__size" aria-hidden="true" data-size>280 × 80 Hug</span>
+                  </div>
+                </div>
+                <div class="lab__panel">
+                  <div class="lab__top"><strong>InputField</strong><button class="lab__reset" type="button" data-reset>Reset</button></div>
+                  <div class="lab__src">Bricks Design System <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg></div>
+                  <div class="lab__row"><label for="lab-type">Type</label><span class="lab__sel"><select id="lab-type" data-prop="type"><option>Text Field</option><option>Text Area</option><option>Phone Number</option></select><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span></div>
+                  <div class="lab__row"><label for="lab-state">State</label><span class="lab__sel"><select id="lab-state" data-prop="state"><option>Default</option><option>Hover</option><option>Selected</option><option>Filled</option><option>Error</option><option>Disabled</option></select><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span></div>
+                  <div class="lab__row" data-row="label"><span id="lab-label">Show Label</span><button class="lab__sw" type="button" role="switch" aria-checked="true" aria-labelledby="lab-label" data-prop="label"></button></div>
+                  <div class="lab__row" data-row="lead"><span id="lab-lead">Show Leading Icon</span><button class="lab__sw" type="button" role="switch" aria-checked="true" aria-labelledby="lab-lead" data-prop="lead"></button></div>
+                  <div class="lab__row" data-row="leadicon"><label for="lab-leadicon">Leading Icon</label><span class="lab__sel lab__sel--swap"><i class="lab__gem" aria-hidden="true"></i><select id="lab-leadicon" data-prop="leadicon"><option>Plus</option><option>CaretRight</option><option>CaretDown</option><option>MagnifyingGlass</option><option>X</option></select><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span></div>
+                  <div class="lab__row" data-row="trail"><span id="lab-trail">Show Trailing Icon</span><button class="lab__sw" type="button" role="switch" aria-checked="true" aria-labelledby="lab-trail" data-prop="trail"></button></div>
+                  <div class="lab__row" data-row="trailicon"><label for="lab-trailicon">Trailing Icon</label><span class="lab__sel lab__sel--swap"><i class="lab__gem" aria-hidden="true"></i><select id="lab-trailicon" data-prop="trailicon"><option>Plus</option><option>CaretRight</option><option>CaretDown</option><option>MagnifyingGlass</option><option>X</option></select><svg class="icon" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></span></div>
+                  <div class="lab__row" data-row="help"><span id="lab-help">Show Supporting Content</span><button class="lab__sw" type="button" role="switch" aria-checked="true" aria-labelledby="lab-help" data-prop="help"></button></div>
+                  <div class="lab__row" data-row="req"><span id="lab-req">Required</span><button class="lab__sw" type="button" role="switch" aria-checked="true" aria-labelledby="lab-req" data-prop="req"></button></div>
+                  <div class="lab__row"><label for="lab-text">Label</label><input class="lab__txt" id="lab-text" type="text" value="Label" maxlength="24" autocomplete="off"></div>
+                  <div class="lab__row" data-row="status"><span id="lab-status">Status Icon</span><button class="lab__sw" type="button" role="switch" aria-checked="true" aria-labelledby="lab-status" data-prop="status"></button></div>
+                </div>
+                <span class="lab__cur" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1 1 L15 6 L8.5 8.5 L6 15 Z" fill="currentColor"/></svg><em>Designer</em></span>
+              </div>
+              <figcaption><b>One component, switched</b><span>Type, state, icons and helper text are properties, not new drawings. Try it: flip a switch, or type in the field.</span></figcaption>
+            </figure>
+            <figure class="kit__side reveal">
+              <figcaption><b>Rules live with it</b><span>One primary action per section.</span></figcaption>
+              <img src="../assets/img/bricks/button-pairs.png" alt="Do: a secondary Cancel beside a primary Save changes. Don’t: two primary buttons, Save and Discard, side by side" width="1344" height="292" loading="lazy" decoding="async">
+            </figure>
+            <figure class="kit__side reveal">
+              <figcaption><b>Errors are designed in</b><span>Colour, icon and message change together.</span></figcaption>
+              <div class="kit__pair"><img src="../assets/img/bricks/input-default.png" alt="Input field with a label, placeholder and supporting text" width="840" height="240" loading="lazy" decoding="async"><img src="../assets/img/bricks/input-error.png" alt="The same input in its error state, with a red border, icon and message" width="840" height="240" loading="lazy" decoding="async"></div>
+            </figure>
+            <figure class="kit__row reveal">
+              <figcaption><b>Same modal, four messages</b><span>The semantic colours carry the meaning: info, success, warning, danger.</span></figcaption>
+              <div class="kit__modals"><img src="../assets/img/bricks/modal-info.png" alt="Info modal with an Okay button" width="740" height="540" loading="lazy" decoding="async"><img src="../assets/img/bricks/modal-success.png" alt="Success modal with Cancel and Submit" width="740" height="540" loading="lazy" decoding="async"><img src="../assets/img/bricks/modal-warning.png" alt="Warning modal with Cancel and Continue" width="740" height="490" loading="lazy" decoding="async"><img src="../assets/img/bricks/modal-danger.png" alt="Destructive modal with Cancel and a red Delete button" width="740" height="540" loading="lazy" decoding="async"></div>
+            </figure>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 03 WHAT I DID -->
+    <div class="chapter" id="process">
+      <div class="container reveal">
+        <span class="chapter__num">03</span>
+        <span class="tag">What I did</span>
+        <h2>Automate the repetition, keep the judgement</h2>
+        <p>I helped set the visual language and shape the core components. Then came the bigger question: how to scale it without redrawing everything.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="story">
+          <div class="story__head reveal">
+            <span class="story__no">01</span>
+            <h3>A guideline, not a prompt</h3>
+          </div>
+          <p class="story__lede reveal">Prompting AI from scratch gave a different answer each time. A written guideline gave it our rules.</p>
+          <div class="reveal"><div class="art art--lib" role="img" aria-label="The Bricks library in Figma, tokens, atoms and molecules, with three designers working in it at once"><div class="art__in" aria-hidden="true"><div class="lib__card lib__card--tokens"><b>Tokens</b><ul><li class="is-on">Colors</li><li>Typography</li><li>Spacings</li><li>Radius</li><li>Elevation</li><li>Grids</li></ul></div><div class="lib__card lib__card--atoms"><b>Atoms</b><ul><li>Buttons</li><li>Input Fields</li><li>Badge</li><li>Tooltip</li><li class="is-on">Toggle</li><li>OTP field</li><li>Icon Button</li><li>Checkbox</li></ul></div><div class="lib__card lib__card--molecules"><b>Molecules</b><ul><li>Overlay</li><li>Tabs</li><li>Dropdown</li><li>Pagination</li><li>Breadcrumb</li><li class="is-on">Accordion</li><li>Snackbar</li></ul></div><span class="cur cur--green" style="left: 21%; top: 27%"><svg viewBox="0 0 16 16"><path d="M1 1 L15 6 L8.5 8.5 L6 15 Z" fill="currentColor"/></svg><b>Designer 3</b></span><span class="cur cur--purple" style="left: 53%; top: 62%"><svg viewBox="0 0 16 16"><path d="M1 1 L15 6 L8.5 8.5 L6 15 Z" fill="currentColor"/></svg><b>Designer 1</b></span><span class="cur cur--butter" style="left: 80%; top: 64%"><svg viewBox="0 0 16 16"><path d="M1 1 L15 6 L8.5 8.5 L6 15 Z" fill="currentColor"/></svg><b>Designer 2</b></span></div></div></div>
+          <div class="rules">
+            <div class="prob rule reveal">
+              <span class="prob__no">01</span>
+              <b>Define the rules</b>
+              <p>Design principles, do’s and don’ts, properties, states and behaviour.</p>
+            </div>
+            <div class="prob rule reveal">
+              <span class="prob__no">02</span>
+              <b>Guide the AI</b>
+              <p>What it should ask when a prompt is incomplete, instead of assuming.</p>
+            </div>
+            <div class="prob rule reveal">
+              <span class="prob__no">03</span>
+              <b>Build with it</b>
+              <p>Designers paired it with their prompts to draft the first core components.</p>
+            </div>
+            <div class="prob rule reveal">
+              <span class="prob__no">04</span>
+              <b>Review by hand</b>
+              <p>Designers refined each one before it joined the core.</p>
+            </div>
+          </div>
+          <div class="takeaway reveal">
+            <span class="label">The aim</span>
+            <p class="takeaway__lead">Not to automate design. To automate the <mark>repetitive decisions</mark>, so designers could focus on quality.</p>
+          </div>
+        </div>
+
+        <hr class="divider divider--gap">
+
+        <div class="story">
+          <div class="story__head reveal">
+            <span class="story__no">02</span>
+            <h3>From Figma into Git</h3>
+          </div>
+          <p class="story__lede reveal">A system that lives only in Figma still gets rebuilt by hand. So Git became the source of truth.</p>
+          <ol class="pipe reveal">
+            <li class="pipe__step"><b>Figma foundations</b><span>Colour, type, spacing, radius</span></li>
+            <li class="pipe__caret" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></li>
+            <li class="pipe__step is-key"><b>Tokens + DESIGN.md</b><span>Committed to Git</span></li>
+            <li class="pipe__caret" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></li>
+            <li class="pipe__step"><b>Coded components</b><span>Built once, reused</span></li>
+            <li class="pipe__caret" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></li>
+            <li class="pipe__step"><b>Vibe-coded prototype</b><span>Claude and Cursor</span></li>
+            <li class="pipe__caret" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></li>
+            <li class="pipe__step"><b>Go-ahead</b><span>Clickable, not static</span></li>
+            <li class="pipe__caret" aria-hidden="true"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></li>
+            <li class="pipe__step"><b>Ship</b><span>Less rebuilding</span></li>
+          </ol>
+          <div class="reveal"><div class="art art--repo" role="img" aria-label="The Bricks repository: the DESIGN.md guideline, a branch for each designer off main, and two pull requests, one for an accordion molecule and one for icon button docs"><div class="art__in" aria-hidden="true"><div class="rp rp--doc"><div class="rp__bar"><b>DESIGN.md</b><span>2,701 lines</span></div><h5>Bricks Design System</h5><h6>1. Identity</h6><p></p><p></p><h6>2. Colour</h6><table><tr><th>Token</th><th>Hex</th></tr><tr><td>surface/brand</td><td><i class="fv__sw" style="--c: #4A16D9"></i>#4A16D9</td></tr><tr><td>surface/default</td><td><i class="fv__sw" style="--c: #F6F4ED"></i>#F6F4ED</td></tr><tr><td>border/subtle</td><td><i class="fv__sw" style="--c: #EDEBDF"></i>#EDEBDF</td></tr><tr><td>border/selected</td><td><i class="fv__sw" style="--c: #211D19"></i>#211D19</td></tr></table></div><div class="rp rp--br"><div class="rp__bar"><b>Branches</b></div><ul><li><code>main</code><span>Default</span></li><li><code>Aakriti</code><span>Designer</span></li><li><code>designer-2</code><span>Designer</span></li><li><code>designer-3</code><span>Designer</span></li></ul></div><div class="rp__pr rp__pr--a"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M104,64A32,32,0,1,0,64,95v66a32,32,0,1,0,16,0V95A32.06,32.06,0,0,0,104,64ZM56,64A16,16,0,1,1,72,80,16,16,0,0,1,56,64ZM88,192a16,16,0,1,1-16-16A16,16,0,0,1,88,192Zm120-31V110.63a23.85,23.85,0,0,0-7-17L163.31,56H192a8,8,0,0,0,0-16H144a8,8,0,0,0-8,8V96a8,8,0,0,0,16,0V67.31L189.66,105a8,8,0,0,1,2.34,5.66V161a32,32,0,1,0,16,0Zm-8,47a16,16,0,1,1,16-16A16,16,0,0,1,200,208Z"/></svg><b>#3</b>feat/accordion-molecule</div><div class="rp__pr rp__pr--b"><svg class="icon" viewBox="0 0 256 256" fill="currentColor"><path d="M104,64A32,32,0,1,0,64,95v66a32,32,0,1,0,16,0V95A32.06,32.06,0,0,0,104,64ZM56,64A16,16,0,1,1,72,80,16,16,0,0,1,56,64ZM88,192a16,16,0,1,1-16-16A16,16,0,0,1,88,192Zm120-31V110.63a23.85,23.85,0,0,0-7-17L163.31,56H192a8,8,0,0,0,0-16H144a8,8,0,0,0-8,8V96a8,8,0,0,0,16,0V67.31L189.66,105a8,8,0,0,1,2.34,5.66V161a32,32,0,1,0,16,0Zm-8,47a16,16,0,1,1,16-16A16,16,0,0,1,200,208Z"/></svg><b>#4</b>feat/icon-button-docs</div></div></div></div>
+          <ul class="facts reveal">
+            <li><b>2,701</b><span>lines in DESIGN.md, written for people and AI to read</span></li>
+            <li><b>1 branch</b><span>per designer, so everyone builds in parallel</span></li>
+            <li><b>1 PR</b><span>per component, reviewed before it merges</span></li>
+          </ul>
+          <div class="shift">
+            <div class="shift__col prob reveal">
+              <span class="label state state--before">Before</span>
+              <b>Design, hand off, rebuild</b>
+              <ul><li>Components redrawn for every project</li><li>Mockups that only looked like the product</li><li>Sign-off on screenshots, surprises in build</li></ul>
+            </div>
+            <div class="shift__col shift__col--after prob reveal">
+              <span class="label state state--after">After</span>
+              <b>Pull, prototype, ship</b>
+              <ul><li>Real tokens and components, straight from the repo</li><li>Prototypes in hours, close to production</li><li>Sign-off on something people can click</li></ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 04 THE RESULT -->
+    <div class="chapter" id="result">
+      <div class="container reveal">
+        <span class="chapter__num">04</span>
+        <span class="tag">The result</span>
+        <h2>Three sprints to prove it</h2>
+        <p>We ran the new way on live features, with real deadlines and the regular team.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="takeaway reveal">
+          <span class="label">The outcome</span>
+          <p class="takeaway__lead">The team shipped <mark>1.7× faster</mark>, averaged over three sprints.</p>
+          <p>Compared with our usual way of shipping, with the same team. Stakeholders approved prototypes they could use, so builds started with fewer unknowns.</p>
+        </div>
+        <div class="insights">
+            <div class="prob reveal">
+              <span class="prob__no">01</span>
+              <b>One visual language</b>
+              <p>Type, spacing, components and interactions now match across products.</p>
+            </div>
+            <div class="prob reveal">
+              <span class="prob__no">02</span>
+              <b>Faster components</b>
+              <p>The guideline gives a consistent start. Decisions and review stay with designers.</p>
+            </div>
+            <div class="prob reveal">
+              <span class="prob__no">03</span>
+              <b>Built to grow</b>
+              <p>Teams have a shared base to extend as new needs come up.</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UP NEXT -->
+    <section class="upnext">
+      <div class="container">
+        <span class="tag reveal">Up next</span>
+        <div class="upnext__folder">
+          <a class="folder folder--butter reveal" href="./cage-page-redesign.html" aria-label="Cage page redesign case study">
+            <div class="folder__media">
+              <img src="../assets/img/cage-page/cage-page-cover.png" alt="Redesigned cage page on laptop and mobile" width="848" height="744" loading="lazy" decoding="async">
+            </div>
+            <div class="folder__body">
+              <span class="folder__tab" aria-hidden="true"></span>
+              <svg class="folder__curve" viewBox="0 0 40 24" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 0 C 20 0, 20 24, 40 24 L 0 24 Z" fill="currentColor"/>
+              </svg>
+              <div class="folder__head">
+                <b>Cage page redesign</b>
+                <span>PROPTECH | C2C | CASE STUDY</span>
+              </div>
+              <div class="folder__more">
+                <div>
+                  <h3 class="folder__title">Turned a high-converting landing page into a premium product developers pay for.</h3>
+                </div>
+              </div>
+              <div class="folder__foot">
+                <div class="folder__stat">
+                  <b>02</b>
+                  <span>weeks</span>
+                </div>
+                <div class="folder__stat folder__stat--end">
+                  <b>In development</b>
+                </div>
+              </div>
+            </div>
+          </a>
+          <a class="folder folder--lavender reveal" href="./developer-profile-redesign.html" aria-label="Developer profile redesign case study">
+            <div class="folder__media">
+              <!-- The two tabs: Projects on the profile, Insights scrolled to its updates -->
+              <div class="folder__scene folder__tabs">
+                <div class="folder__phone"><img src="../assets/img/developer-profile/cover-projects.png" alt="Developer profile on mobile, Projects tab" width="346" height="769" loading="lazy" decoding="async"></div>
+                <div class="folder__phone"><img src="../assets/img/developer-profile/cover-insights.png" alt="The Insights tab, scrolled to the developer's latest updates and most appreciated projects" width="346" height="769" loading="lazy" decoding="async"></div>
+                <div class="folder__seg" aria-hidden="true"><span>Projects</span><span class="is-on">Insights</span></div>
+              </div>
+            </div>
+            <div class="folder__body">
+              <span class="folder__tab" aria-hidden="true"></span>
+              <svg class="folder__curve" viewBox="0 0 40 24" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 0 C 20 0, 20 24, 40 24 L 0 24 Z" fill="currentColor"/>
+              </svg>
+              <div class="folder__head">
+                <b>Developer profile redesign</b>
+                <span>PROPTECH | C2C | CASE STUDY</span>
+              </div>
+              <div class="folder__more">
+                <div>
+                  <h3 class="folder__title">Revamped developer profiles to put their projects front and centre.</h3>
+                </div>
+              </div>
+              <div class="folder__foot">
+                <div class="folder__stat">
+                  <b>02</b>
+                  <span>weeks</span>
+                </div>
+                <div class="folder__stat folder__stat--end">
+                  <b>In development</b>
+                </div>
+              </div>
+            </div>
+          </a>
+          <a class="folder folder--pistachio reveal" href="./cross-border-discovery.html" aria-label="Cross-border discovery case study">
+            <div class="folder__media">
+              <!-- India home to the Dubai home, one tap apart -->
+              <div class="folder__scene folder__hop">
+                <div class="folder__phone folder__hop-from"><img src="../assets/img/Intnl-Inventory/S1.png" alt="India home page on mobile with the ‘Invest beyond India’ card" width="360" height="800" loading="lazy" decoding="async"></div>
+                <svg class="folder__hop-arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M33 34 C 40 14, 50 12, 57 16" vector-effect="non-scaling-stroke"/></svg>
+                <span class="folder__chip folder__hop-tap" aria-hidden="true">1 tap</span>
+                <div class="folder__phone folder__hop-to"><img src="../assets/img/Intnl-Inventory/S6-720.png" alt="The Dubai home page it opens" width="720" height="1740" loading="lazy" decoding="async"></div>
+              </div>
+            </div>
+            <div class="folder__body">
+              <span class="folder__tab" aria-hidden="true"></span>
+              <svg class="folder__curve" viewBox="0 0 40 24" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 0 C 20 0, 20 24, 40 24 L 0 24 Z" fill="currentColor"/>
+              </svg>
+              <div class="folder__head">
+                <b>Cross-border discovery</b>
+                <span>PROPTECH | GROWTH | CASE STUDY</span>
+              </div>
+              <div class="folder__more">
+                <div>
+                  <h3 class="folder__title">Surfaced Dubai and Abu Dhabi homes inside the India rent and buy journey, without a storefront.</h3>
+                </div>
+              </div>
+              <div class="folder__foot">
+                <div class="folder__stat">
+                  <b>01</b>
+                  <span>week</span>
+                </div>
+                <div class="folder__stat folder__stat--end">
+                  <b>In development</b>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="ctas">
+          <a class="btn" href="../index.html#work">All work</a>
+          <a class="btn btn--solid" href="../index.html#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner label">
+      <span>© 2026 Aakriti Jain</span>
+      <a href="#top">Back to top <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M213.66,165.66a8,8,0,0,1-11.32,0L128,91.31,53.66,165.66a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,213.66,165.66Z"/></svg></a>
+    </div>
+  </footer>
+
+</body>
+</html>
