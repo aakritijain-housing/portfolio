@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261225g">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261226e">
   <script>document.documentElement.classList.add('js')</script>
-  <script src="../assets/js/main.js?v=20261225g" defer></script>
+  <script src="../assets/js/main.js?v=20261226e" defer></script>
 </head>
 <body id="top">
 
@@ -24,44 +24,31 @@
   <main>
 
     <!-- HERO -->
-    <header class="hero hero--case">
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <a class="back label" href="../index.html#work"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg> Back to work</a>
-          <div><span class="tag">Proptech · C2C</span></div>
-          <h1 class="hero__title">Cage page<span class="muted">: making a high-converting page work harder</span></h1>
-          <p class="hero__intro">A high-performing Cage page was converting well, but its structure and visual language no longer reflected the product it was selling.</p>
-          <div class="stats">
-            <div class="stat">
-              <b>33%</b>
-              <small>Higher conversion than the core project page</small>
-            </div>
-            <div class="stat">
-              <b>60%</b>
-              <small>Lower cost per lead than the core page</small>
-            </div>
-          </div>
-          <p class="hero__status label">In development</p>
-          <dl class="meta hero__meta">
-            <div>
-              <dt class="label">Role</dt>
-              <dd>Principal Product Designer</dd>
-            </div>
-            <div>
-              <dt class="label">Platform</dt>
-              <dd>Web (Desktop + Mobile), Android</dd>
-            </div>
-            <div>
-              <dt class="label">Company</dt>
-              <dd>Housing.com</dd>
-            </div>
-          </dl>
+    <header class="hero hero--case hero--glow">
+      <div class="hglow" aria-hidden="true"><div class="hglow__cols"><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="container hglow__body">
+        <a class="hglow__back" href="../index.html#work"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg>Work</a>
+        <div class="hglow__copy">
+          <span class="tag">Proptech · C2C</span>
+          <h1 class="hero__title">Cage page<span class="muted">: making a <span class="nowrap">high-converting</span> page work harder</span></h1>
+          <p class="hglow__sub">A high-performing Cage page was converting well, but its structure and visual language no longer reflected the product it was selling.</p>
         </div>
+        <dl class="hglow__meta">
+          <div><dt>Role</dt><dd>Principal Product Designer</dd></div>
+          <div><dt>Company</dt><dd>Housing.com</dd></div>
+          <div><dt>Platforms</dt><dd>Web (Desktop + Mobile), Android</dd></div>
+          <div><dt>Timeline</dt><dd>2 weeks</dd></div>
+          <div><dt>Status</dt><dd>In development</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="hglow__band">
+      <div class="container">
         <div class="hero__visual hero__visual--device">
           <img src="../assets/img/cage-page/cage-page-hero.png" alt="Redesigned cage page shown on a tablet and a phone" width="1167" height="1269" decoding="async">
         </div>
       </div>
-    </header>
+    </div>
 
     <!-- SHORT VERSION -->
     <!-- CONTEXT -->
@@ -71,6 +58,16 @@
           <p><strong>Cage pages are focused project landing pages built to keep users within a single project journey.</strong></p>
           <p>By limiting navigation, they create a more intentional path to conversion than standard Project Detail Pages (PDPs). They power web and app marketing campaigns and consistently outperform PDPs in driving <strong>new project (NP) conversions</strong>.</p>
         </blockquote>
+        <div class="insights insights--two">
+          <div class="prob reveal">
+            <b class="prob__fig">33%</b>
+            <p>Higher conversion than the core project page</p>
+          </div>
+          <div class="prob reveal">
+            <b class="prob__fig">60%</b>
+            <p>Lower cost per lead than the core page</p>
+          </div>
+        </div>
       </div>
     </section>
 

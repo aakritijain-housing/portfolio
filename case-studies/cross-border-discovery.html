@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261225g">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261226e">
   <script>document.documentElement.classList.add('js')</script>
-  <script src="../assets/js/main.js?v=20261225g" defer></script>
+  <script src="../assets/js/main.js?v=20261226e" defer></script>
 </head>
 <body id="top">
 
@@ -24,39 +24,26 @@
   <main>
 
     <!-- HERO -->
-    <header class="hero hero--case">
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <a class="back label" href="../index.html#work"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg> Back to work</a>
-          <div><span class="tag">Proptech · Growth</span></div>
+    <header class="hero hero--case hero--glow">
+      <div class="hglow" aria-hidden="true"><div class="hglow__cols"><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="container hglow__body">
+        <a class="hglow__back" href="../index.html#work"><svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg>Work</a>
+        <div class="hglow__copy">
+          <span class="tag">Proptech · Growth</span>
           <h1 class="hero__title">Cross-border discovery<span class="muted">: a hook, not a storefront</span></h1>
-          <p class="hero__intro">Surfacing Dubai and Abu Dhabi investment homes inside Housing.com’s India rent and buy journey, without disrupting it.</p>
-          <div class="stats">
-            <div class="stat">
-              <b>6.5–7%</b>
-              <small>Gross rental yield in Dubai</small>
-            </div>
-            <div class="stat">
-              <b>2.5–3.5%</b>
-              <small>Gross rental yield in Mumbai</small>
-            </div>
-          </div>
-          <p class="hero__status label">In development</p>
-          <dl class="meta hero__meta">
-            <div>
-              <dt class="label">Role</dt>
-              <dd>Principal Product Designer</dd>
-            </div>
-            <div>
-              <dt class="label">Platform</dt>
-              <dd>Web (Desktop + Mobile), Android</dd>
-            </div>
-            <div>
-              <dt class="label">Company</dt>
-              <dd>Housing.com</dd>
-            </div>
-          </dl>
+          <p class="hglow__sub">Surfacing Dubai and Abu Dhabi investment homes inside Housing.com’s India rent and buy journey, without disrupting it.</p>
         </div>
+        <dl class="hglow__meta">
+          <div><dt>Role</dt><dd>Principal Product Designer</dd></div>
+          <div><dt>Company</dt><dd>Housing.com</dd></div>
+          <div><dt>Platforms</dt><dd>Web (Desktop + Mobile), Android</dd></div>
+          <div><dt>Timeline</dt><dd>1 week</dd></div>
+          <div><dt>Status</dt><dd>In development</dd></div>
+        </dl>
+      </div>
+    </header>
+    <div class="hglow__band">
+      <div class="container">
         <!-- Hero: India home with the hook -> Dubai home, one tap apart -->
         <div class="hero__visual duo">
           <figure class="duo__phone duo__phone--from">
@@ -76,7 +63,7 @@
           <span class="duo__tap" aria-hidden="true">1 tap</span>
         </div>
       </div>
-    </header>
+    </div>
 
     <!-- CONTEXT -->
     <section class="section section--context">
@@ -86,6 +73,16 @@
           <p><strong>Housing.com lists homes in Dubai and Abu Dhabi. Its users had no way of knowing.</strong></p>
           <p>An on-ground UAE team was ready to handle sourcing, viewings and handover. What was missing was a way in. The audience is narrow: most users want a home to live in, and this is for the few with money to invest.</p>
         </blockquote>
+        <div class="insights insights--two">
+          <div class="prob reveal">
+            <b class="prob__fig">6.5–7%</b>
+            <p>Gross rental yield in Dubai</p>
+          </div>
+          <div class="prob reveal">
+            <b class="prob__fig">2.5–3.5%</b>
+            <p>Gross rental yield in Mumbai</p>
+          </div>
+        </div>
         <div class="audience audience--context">
           <div class="prob prob--lead reveal">
             <span class="prob__no">Primary</span>

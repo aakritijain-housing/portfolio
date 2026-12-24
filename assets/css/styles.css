@@ -887,15 +887,6 @@ ul {
     color-mix(in srgb, var(--grey-900) 45%, transparent);
 }
 
-/* In the wide-visual hero, reach half-way into the column gap like the
-   developer profile hero, so the screens read at a useful size */
-@media (min-width: 900px) {
-  .hero--wide-visual .hero__visual.hero-combo {
-    width: calc(100% + var(--space-5xl) / 2);
-    margin-left: calc(var(--space-5xl) / -2);
-  }
-}
-
 .hero-combo__screen {
   position: relative;
   aspect-ratio: 360 / 800;
@@ -1261,25 +1252,6 @@ ul {
   .hero--case .hero__grid {
     grid-template-columns: 6fr 5fr;
     gap: var(--space-5xl);
-  }
-
-  /* Wide desktop + phone image: give the visual the larger column (20% wider) */
-  .hero--wide-visual .hero__grid {
-    grid-template-columns: 5fr 6fr;
-  }
-
-  /* Grow the image so its visible right edge (the PNG has a shadow margin:
-     opaque to 1477 of 1541px) meets the container edge like the cage hero,
-     and let it reach half-way into the column gap on the left */
-  .hero--wide-visual .hero__visual--wide {
-    aspect-ratio: auto;
-  }
-
-  .hero--wide-visual .hero__visual--wide img {
-    width: calc((100% + var(--space-5xl) / 2) * 1541 / 1477);
-    max-width: none;
-    height: auto;
-    margin-left: calc(var(--space-5xl) / -2);
   }
 
   /* Meta stacks label/value in tighter columns on the narrow side */
@@ -2162,6 +2134,10 @@ ul {
     padding: var(--space-3xl);
   }
 }
+
+/* Let the text wrap on very small phones instead of widening the card */
+.journey > *,
+.journey__idea > * { min-width: 0; }
 
 .journey__idea {
   display: grid;
@@ -8418,10 +8394,14 @@ a.upnext__card:hover {
   background: var(--warm-100);
 }
 
-.hglow__band .hero__visual.hero-combo {
+/* Each visual is centred and sized to land at a similar height */
+.hglow__band .hero__visual {
   max-width: 860px;
   margin: 0 auto;
 }
+
+.hglow__band .hero__visual.duo { max-width: 560px; }
+.hglow__band .hero__visual--device { max-width: 600px; }
 
 @media (min-width: 900px) {
   .hero--glow .hero__title {
@@ -10817,6 +10797,21 @@ a.upnext__card:hover {
 .play--hero .pc--dots { --x: 1.4em; --y: 26em; --r: 0deg; --d: 7; }
 .play--hero .pc--snack { --x: 7em; --y: 31.4em; --r: -2deg; --d: 2; }
 .play--hero .pc--tag2 { --x: 14.6em; --y: 17.9em; --r: 3deg; --d: 8; }
+
+/* Desktop: the band is wide, so the pieces spread out across it */
+@media (min-width: 900px) {
+  .play--hero .play__in { height: 28em; font-size: 1.8cqw; }
+  .play--hero .pc--aa { --x: 0.1em; --y: 0; }
+  .play--hero .pc--btn { --x: 16em; --y: 2.4em; }
+  .play--hero .pc--tog { --x: 36em; --y: 1.4em; }
+  .play--hero .pc--heart { --x: 49em; --y: 2.6em; }
+  .play--hero .pc--chk { --x: 2em; --y: 13em; }
+  .play--hero .pc--inp { --x: 10.5em; --y: 13em; }
+  .play--hero .pc--tag { --x: 24.4em; --y: 5.4em; }
+  .play--hero .pc--tag2 { --x: 27em; --y: 11.2em; }
+  .play--hero .pc--dots { --x: 3em; --y: 22.4em; }
+  .play--hero .pc--snack { --x: 18em; --y: 21.6em; }
+}
 
 @media (hover: hover) and (pointer: fine) {
   .play--hero .pc { cursor: grab; user-select: none; }

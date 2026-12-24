@@ -233,6 +233,27 @@ var restore = (function () {
 (function () {
   function isInline(el) { return getComputedStyle(el).display === 'inline'; }
 
+  // Two long words can be wider than a phone: let the pair break when it
+  // doesn't fit its block, checked again whenever the block changes size
+  // and once the fonts are in
+  var kept = [];
+  function fit(el) {
+    var k = el._keep, cs = getComputedStyle(el);
+    var room = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (!(room > 0)) return;
+    k.style.whiteSpace = '';
+    if (k.getBoundingClientRect().width > room + 1) k.style.whiteSpace = 'normal';
+  }
+  var fits = 'ResizeObserver' in window && new ResizeObserver(function (entries) {
+    entries.forEach(function (e) { fit(e.target); });
+  });
+  function refit() { kept.forEach(fit); }
+  window.addEventListener('load', refit);
+  if (document.fonts) {
+    document.fonts.ready.then(refit);
+    if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit);
+  }
+
   // Innermost blocks: not inline themselves, and nothing but inline content inside
   var blocks = Array.prototype.filter.call(
     document.querySelectorAll('main *, footer *'),
@@ -288,19 +309,32 @@ var restore = (function () {
 
     // If the last two words start inside an inline element (a highlight, a
     // link, bold text), cutting there would split that element in two. Keep
-    // it whole: wrap from its start if it's short, otherwise just make the
-    // space before the last word non-breaking.
+    // it whole: wrap from its start if it's only a word or two, otherwise
+    // keep only its last two words together.
     var top = startNode;
     while (top.parentNode && top.parentNode !== el) top = top.parentNode;
     var range = document.createRange();
     if (top !== startNode && top.nodeType === 1) {
-      if (top.textContent.trim().length <= 32) {
+      if (top.textContent.trim().split(/\s+/).length <= 2) {
         range.setStartBefore(top);
       } else {
         for (var b = nodes.length - 1; b >= 0; b--) {
           var tx = nodes[b].data;
           var mm = /\s+(?=\S*\s*$)/.exec(tx.replace(/\s+$/, ''));
           if (mm && mm.index > 0) {
+            // Both words sit in this text: wrap just them, so they can still
+            // let go of each other on a narrow screen
+            if (b === nodes.length - 1 && fits) {
+              var pair = document.createElement('span');
+              pair.className = 'nowrap';
+              var tail = nodes[b].splitText(tx.slice(0, mm.index).search(/\S+$/));
+              tail.parentNode.insertBefore(pair, tail);
+              pair.appendChild(tail);
+              el._keep = pair;
+              kept.push(el);
+              fits.observe(el);
+              return;
+            }
             nodes[b].data = tx.slice(0, mm.index) + '\u00a0' + tx.slice(mm.index + mm[0].length);
             return;
           }
@@ -315,6 +349,7 @@ var restore = (function () {
     keep.className = 'nowrap';
     keep.appendChild(range.extractContents());
     range.insertNode(keep);
+    if (fits) { el._keep = keep; kept.push(el); fits.observe(el); }
   });
 })();
 
